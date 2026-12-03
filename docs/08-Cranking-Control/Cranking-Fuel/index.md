@@ -13,9 +13,9 @@ While cranking, the fuel for each cylinder for each engine cycle is:
 > Cranking fuel = base fuel × CLT multiplier × duration multiplier × TPS multiplier
 
 - **Base fuel** is **Base fuel mass** when **Fuel Source For Cranking** is set to **Fixed**. When it's set to **Fuel Map**, it's the base fuel from the normal running calculation (the airmass from your fuel algorithm, divided by the target AFR), without any of the running corrections.
-- **CLT multiplier** comes from the **Fuel CLT multiplier** curve. See [Cranking Fuel CLT Multiplier](/Cranking-Control/Cranking-Fuel/Cranking-Fuel-CLT).
-- **Duration multiplier** comes from the **Fuel duration multiplier** curve, against the number of engine cycles since cranking began. See [Cranking Fuel Duration Multiplier](/Cranking-Control/Cranking-Fuel/Cranking-Duration).
-- **TPS multiplier** comes from the **Fuel TPS multiplier** curve (see below).
+- **CLT multiplier** comes from the **Fuel CLT multiplier** curve. See [CLT multiplier](#clt-multiplier).
+- **Duration multiplier** comes from the **Fuel duration multiplier** curve, against the number of engine cycles since cranking began. See [Duration multiplier](#duration-multiplier).
+- **TPS multiplier** comes from the **Fuel TPS multiplier** curve (see [Cranking TPS multiplier](#cranking-tps-multiplier)).
 
 None of the running corrections apply while cranking: not the warm-up CLT multiplier, IAT or barometric correction, and not after-start enrichment. Wall wetting compensation is off as well. The result is a fuel mass, which the injector model turns into a pulse width using the injector flow and dead time, the same as running fuel (see [Injector Configuration](/Fuel/Injectors/Injector-configuration)).
 
@@ -43,6 +43,22 @@ It fires at most once per start, with these safeguards against injecting on trig
 - It doesn't fire during flood clear, or while anything else is cutting fuel.
 
 If your trigger synchronises and gives an RPM reading within the first two teeth (a single-tooth trigger, for example), the engine is already cranking by the third tooth, so the pulse never fires and the option makes no difference.
+
+### CLT multiplier
+
+The **Fuel CLT multiplier** curve ("Cranking Coolant Temperature Multiplier", multiplier against coolant in C) adds fuel when the engine is cold and takes it away when it's warm. Between points the value is interpolated, and beyond the ends of the curve the end values are used. It only applies while cranking. Once the engine is running, the warm-up [CLT Multiplier](/Fuel/Fuel-Settings/CLT-Multiplier) takes over.
+
+To tune it, set **Base fuel mass** for a warm start first, so the warm end of the curve stays near 1. Then rise as temperature falls. Two to three times the warm value at -20 °C is a typical shape for petrol. The only real test of a cold point is a start after the engine has sat overnight, so tune the colder points as the weather allows. Watch **Fuel: cranking CLT mult** against **CLT** in a log.
+
+Ethanol vaporises much less readily than petrol when cold, so it needs a larger multiplier. With **Use Flex Fuel cranking table** on, a second curve, **Fuel CLT multiplier (Flex Fuel E85)**, appears in the **Cranking** menu. FOME blends between the two by ethanol content: the normal curve at 0%, the E85 curve at 85% and above, and in proportion between. If the flex sensor isn't reading, FOME uses its last good reading, or **Failed flex sensor ethanol content** if it has none stored (see [Flex Fuel](/Fuel/Fuel-Settings/Flex-Fuel)). Tune the normal curve on petrol (or your lowest ethanol blend) and the E85 curve on E85. The two curves share the same temperature points, so changing a temperature on one changes it on the other.
+
+### Duration multiplier
+
+The **Fuel duration multiplier** curve ("Cranking Duration Multiplier") adds extra fuel for the first few engine cycles, when fuel is wetting dry, cold ports and cylinders. Tapering it off stops the engine flooding if it keeps cranking. The curve has eight points. Keep the cycle numbers in ascending order.
+
+The cycle count is 1 at the first trigger sync after the engine starts turning, and goes up by one every engine cycle (two crank revolutions on a four-stroke). It goes back to zero whenever the engine stops, so every attempt starts at cycle 1 again. Between points the value is interpolated, and after the last point the last value is used for as long as cranking goes on. With **Start fuel on first motion** on, the cycle 1 fuel goes in as the first motion pulse and the normal injections use the value one cycle further on. The [cranking idle air](/Cranking-Control/Cranking-IAC) taper uses the same count, but isn't shifted this way.
+
+To tune it, set the cycle points to 1, 2, 3 and so on. Start with around 2 for cycle 1, a little above 1 for cycle 2, and 1 from cycle 3 onwards. Tune **Base fuel mass** and the CLT multiplier first, then adjust this curve if the engine is slow to fire on the first cycles or floods on a long crank. Log **Fuel: cranking duration mult**. It should start at the cycle 1 value (cycle 2 with **Start fuel on first motion**) and step down to your final value.
 
 ### Cranking TPS multiplier
 
@@ -122,12 +138,18 @@ A failed coolant sensor also skips the priming pulse, and makes after-start enri
 | Starts only with the pedal partly pressed | Too much cranking fuel, or too little cranking idle air. Opening the throttle adds air |
 | No fuel at all while cranking with the pedal down | Flood clear is working as designed |
 | **Fuel: Cranking cycle mass** is 0 | **Base fuel mass** is 0, or one of the multipliers is 0 at the current conditions |
-| Starts well warm, badly cold (or the reverse) | CLT multiplier curve shape |
+| Starts well warm, but slow to catch cold | CLT multiplier too low at cold temperatures |
+| Cold starts with wet plugs or a fuel smell, or that need flood clear | CLT multiplier too high at cold temperatures |
+| Flex fuel starts get worse as ethanol content rises | E85 CLT curve too low |
+| E85 curve isn't in the menu | **Use Flex Fuel cranking table** is off, or no flex sensor input is set |
+| Fires on the second or third attempt, but not the first | Too little fuel on the first cycles. Fuel left from earlier attempts makes up the difference |
+| Long cranks get harder to start, plugs wet | Final duration multiplier too high. Bring the later cycles to 1 or below |
+| Duration multiplier doesn't change during cranking | Cycle points not set to 1, 2, 3..., or every point the same value |
 
 ## Related
 
-- [Cranking Fuel CLT Multiplier](/Cranking-Control/Cranking-Fuel/Cranking-Fuel-CLT)
-- [Cranking Fuel Duration Multiplier](/Cranking-Control/Cranking-Fuel/Cranking-Duration)
+- [Flex Fuel](/Fuel/Fuel-Settings/Flex-Fuel)
+- [CLT Multiplier](/Fuel/Fuel-Settings/CLT-Multiplier)
 - [Priming Pulse](/Cranking-Control/Cranking-Fuel/Priming-Pulse)
 - [After-Start Enrichment](/Cranking-Control/Cranking-Fuel/After-Start-Enrichment)
 - [Cranking RPM Limit](/Cranking-Control/Cranking-RPM-Limit)

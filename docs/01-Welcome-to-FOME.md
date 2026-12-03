@@ -108,8 +108,8 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 
 #### Cranking fuel
 
-- [Cranking Duration](Cranking-Control/Cranking-Fuel/Cranking-Duration)
-- [Cranking Fuel coolant multiplier](Cranking-Control/Cranking-Fuel/Cranking-Fuel-CLT)
+- [Cranking Duration](Cranking-Control/Cranking-Fuel#duration-multiplier)
+- [Cranking Fuel coolant multiplier](Cranking-Control/Cranking-Fuel#clt-multiplier)
 - [Priming Pulse](Cranking-Control/Cranking-Fuel/Priming-Pulse)
 
 #### Idle control

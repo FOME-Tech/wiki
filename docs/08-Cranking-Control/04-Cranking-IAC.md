@@ -10,7 +10,7 @@ While the engine is cranking (below the **Cranking RPM limit**), the idle positi
 
 Once the engine is running, the position doesn't jump straight to the normal idle position. It moves in a straight line from the cranking position to the normal open loop position over **After cranking IAC taper duration** engine cycles. This holds the idle up for a moment after the start, while the engine is still cold and wet.
 
-The cycle count starts when the engine starts turning, not when it starts running, so the cranking cycles count towards the taper. It's the same count the cranking duration fuel multiplier uses. If the duration is shorter than the time spent cranking, there's no taper at all.
+The cycle count starts when the engine starts turning, not when it starts running, so the cranking cycles count towards the taper. It's the same engine cycle count the [cranking fuel duration multiplier](/Cranking-Control/Cranking-Fuel#duration-multiplier) is looked up with, except that with **Start fuel on first motion** on the fuel lookup runs one cycle ahead and the taper doesn't. If the duration is shorter than the time spent cranking, there's no taper at all.
 
 The taper carries on whatever the engine does. If you press the throttle during it, the position still tapers, towards the running position plus any dashpot air. If the engine drops into the idling phase during it, closed loop idle works on top of the tapering position. If the engine is above the idle exit threshold, or still inside **Inhibit idle after cranking**, it's in the crank-to-idle taper phase (3 in the **Idle: Phase** log channel). See [Idle phases](/Idle-Control/Idle-Settings#idle-phases).
 
@@ -54,5 +54,4 @@ A long taper (over a hundred cycles or so) takes longer for the RPM to drop to i
 - [Idle Settings](/Idle-Control/Idle-Settings)
 - [Advanced Idle](/Idle-Control/Advanced-Idle), for using the idle tables during the taper
 - [Cranking Fuel](/Cranking-Control/Cranking-Fuel)
-- [Cranking Duration](/Cranking-Control/Cranking-Fuel/Cranking-Duration)
 - [After-Start Enrichment](/Cranking-Control/Cranking-Fuel/After-Start-Enrichment)

@@ -313,6 +313,14 @@ const config: Config = {
             to: '/Cranking-Control/Cranking-Fuel/Priming-Pulse/',
           },
           {
+            from: '/r/boost-cut',
+            to: '/Limits-And-Protections/Boost-Cut/',
+          },
+          {
+            from: '/r/cyl-bank',
+            to: '/Fuel/Injectors/Cylinder-Bank-Selection/',
+          },
+          {
             from: '/r/map-sampling',
             to: '/Sensors-And-Gauges/Pressure-Sensors/MAP-Sampling-Angle/',
           },

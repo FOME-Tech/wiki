@@ -33,70 +33,45 @@ Wiring might entail additional pins and connectors depending on the Miata's mode
 ![image](<Knock Sensor/block overview 4.png>)
 ![image](<Knock Sensor/block overview 5.png>)
 
-## Tuner studio Setup
+## TunerStudio setup
 
-When knock occurs due to factors like advanced ignition timing or high cylinder pressures, the sensor detects these vibrations. The ECU then adjusts ignition timing to prevent further knock. This constant monitoring and adjustment help protect against damage. To set this up requires the following steps:
-
-__Summary of knock detection and protection:__
-
-1. Enable the knock sensor and calculate the knock frequency using an approximation formula.
-2. Remove ignition timing from the ignition map, adjust other parameters to prevent pre-detonation events.
-3. Record a log of engine performance and knock sensor levels across full RPM range.
-4. Restore the tune and maps to its original configuration.
-5. Review log data to create a baseline curve for knock detection.
-6. Adjust knock retard aggression to determine the level of response.
-7. Set up the Max Knock Retard table to define maximum allowable ignition timing retardation.
+For how knock control works and what each setting does, see [Knock Sensing](/Ignition/Knock-Control). This section covers the Miata specifics. The settings are under __Ignition > Knock sensing__.
 
 :::warning
-The following steps assumes your ECU is running the latest release of FOME (2312)
+The baseline log in step 2 must be free of knock. Make the engine safe first by taking a few degrees out of the ignition table, using good fuel and lowering boost.
 :::
 
-1. __Enable the knock sensor__, and calculate the estimated knock filter frequency (kHz). For now, configure the first setting “cylinder bore” as 0.00mm.
+1. __Enable the knock sensor__ and enter the __Cylinder bore__. Leave __Override knock filter frequency__ at 0.
+    - The ECU works out the filter frequency from the bore as 1140 / bore (mm) kHz. This already includes the doubling (second harmonic) that older guides tell you to calculate by hand. A 78 mm NA6 gives 14.6 kHz, and an 83 mm NA8 or NB gives about 13.7 kHz.
+    - Leave __Knock sampling duration__ at its default to start with.
+    - All Miata ECUs have a single knock input, so every cylinder reads from that input.
 
-   - An adequate approximation formula for Knock Frequency is “Knock Frequency = 900,000/(π {'*'} 0.5 {'*'} cylinder bore diameter )”
-   - Once the approximated knock frequency is calculated, use the second-order harmonics of the estimated frequency. The second-order frequency are multiples of the original calculated frequency. So twice the Knock Frequency. We do this to increase sensitivity, improve signal to noise ratio, and general “robustness” in frequency analysis.
-   - For now, Set knock detection window start to 0.00, This feature is for advanced users only.
+2. __Record a baseline log from idle to redline at light load.__ The better the data, the better the threshold curve. Log at 100 samples per second or more (under Communications/Data Rate). Either of these works:
+    - On jack stands with slight load applied, such as the brakes.
+    - Driving on the road in a controlled fashion.
 
-   - This formula is derived from the relationship between the speed of sound, the bore diameter, and the frequency of knock waves. It assumes that the speed of sound is approximately constant and that the knock waves travel at a specific angle through the combustion chamber. As an example, the NA6’s estimated knock frequency is 7300 Hz or 7.3kHz & its 2nd order harmonic would be 14.60Khz.
+3. __Restore the ignition timing__ you removed (for example, add the 3 degrees back).
 
-:::danger
-The next few steps assume your car is running well enough to take a low-load full rpm log to define the engine knock threshold curve.
-:::
-:::info
-An engine knock threshold curve shows how the sensitivity of knock sensors changes with engine speed. It's a graph where the horizontal axis represents engine speed (in RPM) and the vertical axis shows the knock sensor's sensitivity level (in dBV). Tuning this curve ensures the ECU reacts appropriately to protect the engine while maximizing performance.
-:::
+4. __Review the log in MegaLogViewer and make a scatter plot__ of __Knock: Current level__ against RPM. Ideally this shows the low-load noise of the engine across the whole RPM range, like the plot below.
+    - Filter out deceleration and high-load data with these expressions:
+        - Deceleration: `[RPM-4]<=[Field.RPM]&&[TPS]<50`
+        - High load: `[Ign: Load]>60`
 
-<!-- markdownlint-disable MD029 -->
-2. __Start by removing ignition timing__ from the ignition map, an approach is to remove 3 degrees of timing, increase octane rating, decrease boost and any other parameters that can contribute to pre-detonation events.
-
-3. __Record a log at a minimum of 100 Samples per second from idle to redline__ (Under Communications/Data Rate). This can be performed in a few ways. The better the Data, the better the Threshold curve:
-    - On Jack stands with slight load applied such as brakes
-    - Driving on the road in a controlled fashion
-
-4. __Restore the tune back to the previous configuration__ (for example, add 3 degrees of ignition timing).
-
-5. __Review the log in MegaLog Viewer and generate a scatter plot__ of the “Knock: Current Level” vs RPM:
-    - Ideally the plot is the low-load noise of the engine throughout the whole rpm range. It should look something like this below. 
-        - Further filtering can be applied in megalog viewer to remove high manifold pressure and deceleration noise. Use these expressions to help analysis the measured data.
-            - Deceleration : “ [RPM-4]{'<='}[Field.RPM]&&[TPS]{'<'}50 “
-            - High Load : “ [Ign: Load]>60 “
     ![image](<Knock Sensor/knock current vs rpm.png>)
-    - Once the above plot for your engine has been generated, we can use this data to create a plot that will be used in Tunerstudio’s table on the bottom right. This is a baseline curve, further logs can be taken and more data reduction can used to refine the curve.
-    - The curve used in Tunerstudio should fit over the top of the low-load noise and also be “tight” to the measured data. As shown below, the orange scater is all the data less than 60kpa and the grey is a curve can be used as a baseline threshold in Tunerstudio.
-        - An active system is better than one missing low level knocks
+
+5. __Set the threshold curve.__ Enter it in __Engine knock threshold RPM based__ (RPM against threshold in dBv). The curve should sit just over the top of the low-load noise and be tight to the measured data. In the plot below, the orange scatter is all data under 60 kPa and the grey line is a usable baseline curve. A system that occasionally reacts to noise is better than one that misses light knock. Take more logs to refine the curve.
+
     ![image](<Knock Sensor/knock threshold curve fitted.png>)
-    ![image](<Knock Sensor/Software knock.png>)
 
-6. __Set up the Response of the Knock controller’s parameter “Knock retard aggression”__ A generalized rule of thumb would be 5% is considered adequate where as 15% being very aggressive:
-    - The knock retardation amount is determined by calculating the distortion from the optimal ignition timing, multiplying it by the configured knock retard aggression percentage to determine the desired retardation, and then applying this retardation to the current knock retardation value.
+6. __Set the response.__ Each knock event retards the timing by __Retard aggression__ percent of the knocking cylinder's timing plus 20 degrees. About 5% is mild and 15% is very aggressive. __Retard reapply rate__ sets how fast the retard is removed again, in degrees per second.
 
-7. __Set up the Max Knock Retard table__:
-    - The max knock table defines the maximum allowable knock values that the knock controller can use to retard ignition timing, with the Y-axis representing ignition load, the X-axis engine speed in RPM, and the Z-axis indicating the degree of timing retardation permitted for each combination of load and speed.
+7. __Set up the Max knock retard table.__ It limits how much retard knock control can apply, with RPM on the X axis and ignition load on the Y axis. Allow the most retard at high load, and little or none where noise could cause false knock, such as idle and light load.
+
     ![image](<Knock Sensor/max retard allowable.png>)
 
 ## Conclusion
 
-Installing a knock sensor in a Mazda Miata involves accessing a threaded hole above the oil pressure sending unit under the intake manifold. For models NB and onwards, a factory-installed knock sensor is available, but upgrading to a Bosch KS4-P sensor broadens the frequency bandwidth for better knock detection. Installation requires creating clearance for the sensor and mounting it to the block, followed by wiring it into the correct pinout on the ECU. Once installed, the knock sensor continuously monitors knock events, allowing the ECU to adjust ignition timing and prevent damage from subsequent knock events. Setting up knock detection involves calculating the knock frequency, recording engine performance logs, and adjusting parameters such as knock retard aggression and the Max Knock Retard table to optimize engine protection and performance.
+Installing a knock sensor in a Mazda Miata involves accessing a threaded hole above the oil pressure sending unit under the intake manifold. NB models have a factory knock sensor, but a Bosch KS4-P sensor can offer a broader frequency bandwidth for better knock detection. Installation requires creating clearance for the sensor and mounting it to the block, then wiring it to the correct ECU pin. Once installed, set the bore, log a knock-free baseline to build the threshold curve, then set the retard aggression and the Max knock retard table.
 
 ## Knock Sensor Part list
 
