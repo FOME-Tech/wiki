@@ -2,7 +2,7 @@
 
 The idle controller works out an idle position from 0 to 100 %. These settings tell the ECU what kind of idle air valve you have and how to drive it, so that position turns into airflow. FOME supports PWM solenoid valves (one or two coils), stepper motor valves and electronic throttle idle.
 
-Settings are under **Idle > Idle hardware**. The dialog notes that an ECU reboot is needed to apply them. How the position itself is worked out is covered in [Idle Settings](/Idle-Control/Idle-Settings).
+Settings are under **Idle > Idle hardware**. Most of them take effect when you burn. The exception is driving the stepper from H-bridges or raw outputs and the pins for that, which need an ECU restart (TunerStudio prompts you to). How the position itself is worked out is covered in [Idle Settings](/Idle-Control/Idle-Settings).
 
 ## How it works
 
@@ -37,8 +37,8 @@ The **Idle Valve Hardware** panel below these has a **Solenoid** section and a *
 
 | Setting | Units | Description |
 | --- | --- | --- |
-| Drive stepper with dual H bridges | - | Drive the stepper's two coils from two H-bridges |
-| Drive stepper with PushPull outputs | - | Drive the stepper's coils directly from four outputs. Hidden when dual H-bridges are selected |
+| Drive stepper with dual H bridges | - | Drive the stepper's two coils from two H-bridges. Restart the ECU after changing |
+| Drive stepper with PushPull outputs | - | Drive the stepper's coils directly from four outputs. Hidden when dual H-bridges are selected. Restart the ECU after changing |
 | Stepper reaction time | ms | Pause for each step. Minimum 1 ms |
 | Stepper total steps | count | Number of steps from the parked position to 100 % |
 | Stepper parking extra steps, % | % | Extra steps to drive past the end when parking, as a % of **Stepper total steps** |
@@ -103,6 +103,8 @@ How long the ECU pauses for each step. A step/direction driver holds the step pi
 | Min. Duty Cycle | % | Coil drive while the stepper is holding still, to limit current. Micro-stepping only |
 | Max. Duty Cycle | % | Coil drive while stepping, to limit current. Micro-stepping only |
 
+Changing these pins, **Inverted driver pins** or the H-bridge **PWM Frequency** needs an ECU restart. The other stepper settings take effect on burn.
+
 The H-bridges use the **PWM Frequency** from the electronic throttle settings. For micro-stepping, make sure it's high enough. In full-step mode the coils are always fully driven, both while stepping and while holding, and the duty cycle limits don't apply.
 
 :::note
@@ -123,7 +125,7 @@ Set it so that a warm engine idles well below 100 % idle position, leaving room 
 
 1. Pick the valve type: **Use Stepper** for a stepper, otherwise a solenoid. Turn on **Double Solenoid Mode** for a two-coil valve.
 2. Set the output pins from your board's pinout, and the frequency or stepper settings.
-3. Burn and reboot the ECU.
+3. Burn. If you set up a stepper driven from H-bridges or push-pull outputs, restart the ECU as well.
 4. With the engine off, check the valve moves. For a solenoid, use the **Idle Air Valve** bench test and listen for it. For a stepper, watch or listen for it parking at power-up.
 5. Start the engine and change **Open loop base position**. RPM should rise when it goes up and fall when it goes down.
 

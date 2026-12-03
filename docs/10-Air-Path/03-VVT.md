@@ -58,8 +58,8 @@ VVT control is for continuously variable phasers. FOME has no on/off VVT mode fo
 | Activation Delay | ms | Time after the engine starts before VVT control begins, to let oil pressure build |
 | Do not control below RPM | RPM | VVT control stays off at or below this RPM |
 | Do not control below CLT | C | VVT control stays off at or below this coolant temperature |
-| VVT solenoid bank 1 intake, bank 1 exhaust, bank 2 intake, bank 2 exhaust | - | Output pin for each cam's solenoid. Power-cycle the ECU after changing |
-| PWM frequency | Hz | PWM frequency for all VVT solenoids. Power-cycle the ECU after changing |
+| VVT solenoid bank 1 intake, bank 1 exhaust, bank 2 intake, bank 2 exhaust | - | Output pin for each cam's solenoid. |
+| PWM frequency | Hz | PWM frequency for all VVT solenoids. |
 | VVT solenoid intake cams control direction | - | **advance** or **retard**: which way the intake cams move as duty increases. Usually **advance** |
 | VVT solenoid exhaust cams control direction | - | The same for the exhaust cams. Usually **retard**, with negative targets |
 | Intake target Y axis override (set Zero for no override) | - | Load axis for the intake target table. **Zero** uses fuel load |
@@ -105,7 +105,7 @@ The **VVT Testing** panel in the configuration dialog has a **VVT target bump** 
 ## Setup
 
 1. **Set the cam offset first.** With no solenoid pin set, VVT control is off and the cam sits at rest. Zero its **VVT offset** as described on [Cam Sync](/Base-Engine/Trigger/Cam-Sync), so that the **VVT** gauge reads about 0 at idle.
-2. **Set the outputs.** Choose the solenoid pin for each VVT cam and the **PWM frequency**. Use the factory ECU's frequency if you know it. Most cam solenoids run at a few hundred hertz. Set the control direction: most intake cams are **advance** and most exhaust cams **retard**. Set **Activation Delay** to a few seconds. If cam movement upsets your idle, set **Do not control below RPM** a little above idle speed. Burn, then power-cycle the ECU.
+2. **Set the outputs.** Choose the solenoid pin for each VVT cam and the **PWM frequency**. Use the factory ECU's frequency if you know it. Most cam solenoids run at a few hundred hertz. Set the control direction: most intake cams are **advance** and most exhaust cams **retard**. Set **Activation Delay** to a few seconds. If cam movement upsets your idle, set **Do not control below RPM** a little above idle speed. Burn.
 3. **Find the hold duty.** Fill the target table with one value well clear of rest, for example 15° (-15° for a **retard** cam). Set P, I and D to 0, so that only the hold duty drives the solenoid. Make sure **PID min** and **PID max** don't clip the value you're trying. Warm the engine up, hold it above **Do not control below RPM**, and raise the hold duty in small steps while watching the **VVT** gauge. Below the hold duty the cam stays at rest, and well above it the cam runs to the far end of its travel. The hold duty is where the cam moves only slowly. If you use the curve, repeat this at a few oil temperatures.
 4. **Tune the PID.** Start with a small P, around 1, and I and D at 0. Use the target bump buttons, or switch the table between two values, and watch position follow target. Raise P until the cam responds quickly without much overshoot. Then add I until it settles on the target instead of short of it, and add a little D if it overshoots. See the [PID tuning guide](/Intro-Start-Here/HT-PID-ETB-And-VVT), and the [Miata VVT](/Vehicle-Specific/Mazda-MX5-Miata/Miata-VVT) page for a worked example.
 5. **Fill the targets.** Put 0 wherever you want the cam at rest, typically idle and light load. Fill the rest of the table with the timing that gives the best torque at each RPM and load, ideally found on a dyno. Keep targets within the phaser's mechanical travel.

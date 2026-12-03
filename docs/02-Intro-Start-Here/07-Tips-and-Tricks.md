@@ -1,8 +1,8 @@
 # Tips and Tricks
 
-## Power Cycle the ECU
+## Settings Apply When You Burn
 
-Any change that you make to the tune or ecu should be followed by a power cycle of the ecu. The only exception to this is for tuning tables (VE Timing etc.)
+Settings take effect as soon as you burn. You don't need to power cycle the ECU after changing them. A few settings only take effect after a restart, mostly the pins and hardware setup for H-bridges (electronic throttle and some idle steppers), CAN, SPI buses and onboard chips. TunerStudio tells you when a change needs one: it prompts you to power cycle after the burn, or shows a **Reboot required** indicator. Power cycle the ECU when it does.
 
 ## Always Have a Main Relay
 

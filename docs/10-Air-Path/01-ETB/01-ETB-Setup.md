@@ -36,15 +36,15 @@ A throttle function only starts if an accelerator pedal is configured, and both 
 | --- | --- | --- |
 | Disable ETB if engine is stopped | - | Turn the throttle motor off while the engine isn't turning |
 | Disable ETB Motor | - | Never drive the throttle motors. For testing the sensors |
-| H-Bridge #1 function, H-Bridge #2 function | - | What each H-bridge drives (see above). Restart the ECU after changing |
-| PWM Frequency | Hz | PWM frequency of the H-bridges. Restart the ECU after changing |
+| H-Bridge #1 function, H-Bridge #2 function | - | What each H-bridge drives (see above). Takes effect on burn |
+| PWM Frequency | Hz | PWM frequency of the H-bridges. Restart the ECU after changing (TunerStudio prompts you to) |
 | Minimum ETB position | % | Lowest target the throttle is ever sent to |
 | Maximum ETB position | % | Highest target the throttle is ever sent to |
 | Jam detection error max | % | Position error that starts the jam timer. 0 turns jam detection off |
 | Jam detection timeout period | sec | How long the error has to last before the throttle counts as jammed. 0 turns jam detection off |
 | Temporarily disable jam detection | - | Button. Turns jam detection off until the next power cycle. If a jam has already tripped, it also lets the motors run again |
-| Two-wire mode | - | H-bridge control scheme (see below). Restart the ECU after changing |
-| No1 / No2 Direction #1, Direction #2, Control, Disable | - | ECU pins for each H-bridge |
+| Two-wire mode | - | H-bridge control scheme (see below). Restart the ECU after changing (TunerStudio prompts you to) |
+| No1 / No2 Direction #1, Direction #2, Control, Disable | - | ECU pins for each H-bridge. Restart the ECU after changing (TunerStudio prompts you to) |
 
 The right-hand side of the dialog has the **ETB Idle**, **PID settings** and **PID Autotune** panels. They appear once a bridge is set to a throttle function, and are covered on [ETB Idle](/Air-Path/ETB/ETB-Idle) and [ETB PID](/Air-Path/ETB/ETB-PID).
 
@@ -79,8 +79,8 @@ This stops the ECU driving the throttle motors at all, so you can move the throt
 
 ## Setup
 
-1. Wire the throttle motor to the H-bridge outputs and the two position sensors to analog inputs. Check your board's pinout. On boards without built-in H-bridges, set the pins and **Two-wire mode**.
-2. Set **H-Bridge #1 function** to **Throttle 1** (and **H-Bridge #2 function** to **Throttle 2** for a second throttle). Burn and restart the ECU.
+1. Wire the throttle motor to the H-bridge outputs and the two position sensors to analog inputs. Check your board's pinout. On boards without built-in H-bridges, set the pins and **Two-wire mode**, burn, and restart the ECU.
+2. Set **H-Bridge #1 function** to **Throttle 1** (and **H-Bridge #2 function** to **Throttle 2** for a second throttle). Burn.
 3. Set up the [accelerator pedal](/Sensors-And-Gauges/Driver-Controls-And-Feedback/APP), with both tracks.
 4. Set up and calibrate the [throttle position sensors](/Air-Path/ETB/ETB-TPS). If your throttle's second sensor only covers part of the range, see [Redundant Sensors](/Air-Path/ETB/Redundant-Sensors).
 5. Check the direction: with the engine off, press the pedal gently. The throttle should open and **Throttle position** should go up.

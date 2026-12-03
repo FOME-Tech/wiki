@@ -58,7 +58,7 @@ At startup, the ECU raises a fatal configuration error if:
 
 1. Wire both tracks to analog inputs, powered from the ECU's 5 V sensor supply and sensor ground.
 2. Set **Primary sensor** and **Secondary sensor** under **Throttle Body #1**.
-3. Set the H-bridge function to **Throttle 1** in the electronic throttle settings, and restart the ECU.
+3. Set the H-bridge function to **Throttle 1** in the electronic throttle settings, and burn.
 4. With the engine off and the ignition on, press **Auto Calibrate ETB 1**. Burn.
 5. Turn on **Disable ETB Motor**, then open the throttle slowly by hand and check the readings (below). Turn it back off.
 6. Repeat for **Throttle Body #2** if you have one.
