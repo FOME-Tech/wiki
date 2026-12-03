@@ -43,7 +43,6 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 #### Driver controls and feedback
 
 - [Accelerator pedal](Sensors-And-Gauges/Driver-Controls-And-Feedback/APP)
-- [Battery Settings](Sensors-And-Gauges/Driver-Controls-And-Feedback/Battery-Settings)
 - [Brake pedal position and pressure sensor](Sensors-And-Gauges/Driver-Controls-And-Feedback/Brake)
 - [CAN gauge](Vehicle-Specific/CAN-Gauge)
 - [Clutch Pedal position and pressure sensing](Sensors-And-Gauges/Driver-Controls-And-Feedback/Clutch)
@@ -58,7 +57,6 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 
 #### General Sensors
 
-- [Analogue input settings](Sensors-And-Gauges/General-Sensors/Analogue-Input-Settings)
 - [Aux sensors](Sensors-And-Gauges/General-Sensors/Aux-Sensors)
 - [Cam sync](Base-Engine/Trigger/Cam-Sync)
 - [Trigger setup](Base-Engine/Trigger/Trigger-Setup)
@@ -85,7 +83,7 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 
 - [Boost Pressure Limit](Limits-And-Protections/Boost-Cut)
 - [Coolant based RPM limit](Limits-And-Protections/CLT-RPM-Limit)
-- [Fuel Pressure Compensation](Limits-And-Protections/Fuel-Pressure-Compensation)
+- [Fuel Pressure Compensation](Fuel/Injectors/Injector-configuration#fuel-pressure-compensation)
 - [Minimum Oil Pressure Protection](Limits-And-Protections/Min-Oil-Pressure)
 - [Rev limiters](Limits-And-Protections/RPM-Limit)
 
@@ -130,7 +128,7 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 
 - [CAN settings](CAN)
 - [Cylinder Angle Offset](Base-Engine/Cylinder-Angle-Offset)
-- [Knock control](Ignition/Knock-Control)
+- [Knock sensing](Ignition/Knock-Control)
 - [Launch Control](Air-Path/Launch-Control)
 - [Lua Scripting](Lua/Lua-Scripting)
 - [MAP sampling angle](Sensors-And-Gauges/Pressure-Sensors/MAP-Sampling-Angle)
@@ -195,7 +193,7 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 - [Deceleration Fuel Cut Off](Fuel/Fuel-Settings/DFCO)
 - [Flex Fuel](Fuel/Fuel-Settings/Flex-Fuel)
 - [Fuel Injection Mode](/Fuel/Injectors/Injector-configuration#injection)
-- [TPS Multiplier](Fuel/Fuel-Settings/Fuel-TPS-multi)
+- [Cranking TPS Multiplier](Cranking-Control/Cranking-Fuel#cranking-tps-multiplier)
 - [Intake Air Temperature Multiplier](Fuel/Fuel-Settings/IAT_Multiplier)
 - [Injector Deadtime settings](/Fuel/Injectors/Injector-configuration#injector-dead-time)
 - [Small Pulse width correction](/Fuel/Injectors/Injector-configuration#injector-small-pulse-correction)

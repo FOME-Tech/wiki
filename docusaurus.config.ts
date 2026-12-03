@@ -269,10 +269,6 @@ const config: Config = {
             to: '/Sensors-And-Gauges/Driver-Controls-And-Feedback/Brake/',
           },
           {
-            from: '/r/battery',
-            to: '/Sensors-And-Gauges/Driver-Controls-And-Feedback/Battery-Settings/',
-          },
-          {
             from: '/r/app',
             to: '/Sensors-And-Gauges/Driver-Controls-And-Feedback/APP/',
           },
@@ -291,6 +287,30 @@ const config: Config = {
           {
             from: '/r/adv-cranking',
             to: '/Cranking-Control/Adv-Cranking/',
+          },
+          {
+            from: '/r/boost',
+            to: '/Air-Path/Boost-Control/',
+          },
+          {
+            from: '/r/injectors',
+            to: '/Fuel/Injectors/Injector-configuration/',
+          },
+          {
+            from: '/r/knock',
+            to: '/Ignition/Knock-Control/',
+          },
+          {
+            from: '/r/cranking-fuel',
+            to: '/Cranking-Control/Cranking-Fuel/',
+          },
+          {
+            from: '/r/after-start',
+            to: '/Cranking-Control/Cranking-Fuel/After-Start-Enrichment/',
+          },
+          {
+            from: '/r/priming',
+            to: '/Cranking-Control/Cranking-Fuel/Priming-Pulse/',
           },
           {
             from: '/r/map-sampling',

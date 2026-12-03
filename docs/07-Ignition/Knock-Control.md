@@ -1,138 +1,147 @@
-# Knock Detection Setup Guide
+# Knock Sensing
 
-## Choosing a Knock Sensor and Basic Setup
+Knock sensing listens to a knock sensor on the engine block after every spark, and pulls ignition timing when it hears knock. It's a safety net for when fuel quality, heat or a tuning mistake push the engine into knock. It doesn't replace a safe ignition table. For what knock is and why it matters, see [Knock](/Fundamentals-Of-Tuning/Knock).
 
-Knock sensors are, essentially, microphones.  Some have a built in attenuation to mechanically/acoustically filter around a certain frequency (most older sensors, i.e. Gen3 GM V8) and most newer ones are "flat" response (i.e. most "donut" Bosch).  As the processing power available on the OEM ECUs improved, there was a trend towards doing filtering in software and using flat-response sensors.  Using a knock sensor from a newer (2010+) vehicle is probably a good idea because newer sensors are more likely to be flat-response.  The algorithms in FOME are designed for flat-response sensors.
+Settings are under **Ignition > Knock sensing**, **Ignition > Max knock retard** and **Ignition > Knock sensor gain**.
 
-Knock sensors are going to register noise from the engine.  FOME tries to separate this noise from knock from cylinder pressure by looking for specific frequencies determined by physics. It is impossible for knock sensors to not also pick up other noise.  Solid engine mounts can drive knock sensing systems batshit.  Tires and poor alignments can show up in knock sensor data, especially with solid mounts.  Bearings in idler pulleys can show up as engine RPM or harmonic-of-RPM noise.  Anything that transmits vibration into the engine will compete with the noise from combustion knock that you are trying to sniff out.  Also, electrical interference can contaminate the signal from knock sensors.  Most often, this comes from poor grounding or proximity of knock sensor wiring to sources of electrical noise like alternators and ignition coils or wires.  Shielded wires to knock sensors can help alleviate this.
+## How it works
 
-Knock sensor placement can also have a huge role.  Many newer engines have multiple knock sensors for this reason.  You may need to try different mounting locations.  If you know that the engine you are dealing with is known for having problems on a particular cylinder, you may want to place the knock sensor closer to that cylinder.
+**Listening.** When each cylinder's spark fires, the ECU samples that cylinder's knock sensor input for **Knock sampling duration** crank degrees. Sampling only happens once the engine is running, not while cranking. The window is converted to time at the current RPM and is limited to about 8 ms, so at very low RPM a long window is cut short.
 
-Bottom line: to get the most out of FOME's knock control, setup and configuration for the individual setup is needed.
+**Measuring.** The samples go through a digital band-pass filter centred on the engine's knock frequency. The ECU works this out from **Cylinder bore** unless you set **Override knock filter frequency**. The energy that gets through is reported as a level in dBv (decibels relative to 1 V). Quieter is more negative. The cylinder's knock gain is then added to that level.
 
-## Knock Frequency (vs Cylinder Diameter)
+**Deciding.** The level is compared with the threshold curve at the current RPM. Anything above the curve is a knock event.
 
-As mentioned above, knock sensing operates about a determined frequency.  FOME provides two calibrations to configure this frequency:
+**Responding.** Each knock event adds retard. The amount is **Retard aggression** percent of the knocking cylinder's current timing advance plus 20°. For example, at 30° BTDC and 10 %, one knock event adds (30 + 20) × 10 % = 5° of retard. Total retard can't exceed the **Max knock retard** table at the current RPM and load.
 
-1. indirectly, via given cylinder bore diameter
-2. directly, via explicit knock frequency
+The retard is one value that applies to all cylinders, whichever cylinder knocked. Detection, gain and logging are per cylinder.
 
-Only one method should be used; if an explicit knock frequency is provided, any specified cylinder bore diameter will be ignored.  Again, providing a non-zero knock frequency override value, will __override__ the implicit frequency computation based upon the given cylinder bore diameter.
+**Recovering.** Retard is removed continuously at **Retard reapply rate** degrees per second, until it's back to zero or another knock event adds more.
 
-## Basic Setup Process
+The knock inputs are fixed by the board, so there's nothing to assign. The **Knock sensing** menu only appears on boards that have knock inputs, and on most of those **Enable** is on by default. Changes take effect when you burn.
 
-1. Enable the knock sensor and calculate the knock frequency using an approximation formula.
-2. Remove ignition timing from the ignition map, adjust other parameters to prevent pre-detonation events.
-3. Record a log of engine performance and knock sensor levels across full RPM range.
-4. Restore the tune and maps to its original configuration.
-5. Review log data to create a baseline curve for knock detection.
-6. Adjust knock retard aggression to determine the level of response.
-7. Set up the Max Knock Retard table to define maximum allowable ignition timing retardation.
+## Settings
 
-:::warning
-The following steps assumes your ECU is running a recent release of FOME (i.e. 2312 or newer)
-:::
+### Knock sensing
 
-1. __Enable the knock sensor__, and calculate the estimated knock filter frequency (kHz). For now, configure the first setting “cylinder bore” as 0.00mm.
+| Setting | Units | Description |
+| --- | --- | --- |
+| Enable | - | Turns knock sensing and knock retard on |
+| Cylinder bore | mm | Used to work out the knock frequency. Hidden when an override frequency is set |
+| Override knock filter frequency | kHz | Filter centre frequency. Leave at 0 to calculate it from the bore |
+| Knock sampling duration | Deg | How long to listen after each spark |
+| Cylinder 1 to Cylinder 12 | - | Which knock input each cylinder is read from (see below) |
+| Dead sensor threshold | dBv | Level below which an input is treated as dead |
+| Dead sensor timeout | seconds | How long the level must stay below the threshold before a fault is set. 0 turns the check off |
+| Dead sensor severity | - | What to do when the fault is set (see [Fault Codes](/Limits-And-Protections/Fault-Codes)) |
+| Retard aggression | % | Retard added per knock event, as a percentage of the cylinder's timing plus 20° |
+| Retard reapply rate | deg/s | How fast retard is removed again |
+| Engine knock threshold RPM based | RPM / dBv | Knock threshold against RPM. Levels above the curve count as knock |
 
-   - An adequate approximation formula for Knock Frequency is “Knock Frequency = 900,000/(π {'*'} 0.5 {'*'} cylinder bore diameter )”
-   - Once the approximated knock frequency is calculated, use the second-order harmonics of the estimated frequency. The second-order frequency are multiples of the original calculated frequency. So twice the Knock Frequency. We do this to increase sensitivity, improve signal to noise ratio, and general “robustness” in frequency analysis.
-   - For now, Set knock detection window start to 0.00, This feature is for advanced users only.
+### Max knock retard
 
-   - This formula is derived from the relationship between the speed of sound, the bore diameter, and the frequency of knock waves. It assumes that the speed of sound is approximately constant and that the knock waves travel at a specific angle through the combustion chamber. As an example, the NA6 Miata’s estimated knock frequency is 7300 Hz or 7.3kHz & its 2nd order harmonic would be 14.60Khz.
+A table of the most retard knock control may apply, against RPM and ignition load. Use it to allow more retard where knock does most damage (high load), and little or none where false knock is likely, such as idle and light load.
 
-:::danger
-The next few steps assume your car is running well enough to take a low-load full rpm log to define the engine knock threshold curve.
-:::
+The limit is checked when a knock event happens. If the engine moves to a cell with a lower limit, existing retard isn't cut straight away. It decays at the reapply rate, or is trimmed to the new limit at the next knock event.
 
-:::info
-An engine knock threshold curve shows how the sensitivity of knock sensors changes with engine speed. It's a graph where the horizontal axis represents engine speed (in RPM) and the vertical axis shows the knock sensor's sensitivity level (in dBV). Tuning this curve ensures the ECU reacts appropriately to protect the engine while maximizing performance.  Each setup is going to have a unique curve.  Factors such as engine mounts, valvetrain components, bearings in accessories, electrical noise getting into knock wiring can affect this.  Experimentally measuring the curve is the best way to get good results.
-:::
+A table full of zeros means knock is still detected and logged, but timing is never pulled.
 
-<!-- markdownlint-disable MD029 -->
-2. __Start by removing ignition timing__ from the ignition map, an approach is to remove at least 3 degrees of timing, increase octane rating, decrease boost and any other parameters that can contribute to pre-detonation events.  When determining a baseline knock curve, you want to be CERTAIN that the engine is not knocking.
+### Knock gain cyl 1 to 12
 
-3. __Record a log at a minimum of 100 Samples per second from idle to redline__ (Under Communications/Data Rate). This can be performed in a few ways. The better the Data, the better the Threshold curve:
-    - On Jack stands with slight load applied such as brakes
-    - Driving on the road in a controlled fashion
-    - Monitoring engine noise in deceleration while the injectors are cut is a valid method.  This sometimes neglects noise from belt-driven accessories and should not be relied on for supercharged vehicles or vehicles with lots of belt-driven accessories.
-    - It is CRITICAL that the engine is not knocking when you record this data.
+One table per cylinder, against RPM and ignition load, in dB. The value is added to that cylinder's knock level before it's compared with the threshold, and before it's logged. Use it to even out cylinders that sit at different distances from the sensor, so that one threshold curve works for all of them. Positive gain makes a cylinder more sensitive.
 
-4. __Restore the tune back to the previous configuration__ (restore any timing removed, adjust AFR targets, etc.).
+### Knock frequency
 
-5. __Review the log in MegaLog Viewer and generate a scatter plot__ of the “Knock: Current Level” vs RPM:
-    - Ideally the plot is the low-load noise of the engine throughout the whole rpm range. It should look something like this below. 
-        - Further filtering can be applied in megalog viewer to remove high manifold pressure and deceleration noise. Use these expressions to help analysis the measured data.
-            - Deceleration : “ [RPM-4]{'<='}[Field.RPM]&&[TPS]{'<'}50 “
-            - High Load : “ [Ign: Load]>60 “
-    ![image](<./Knock Control/knock current vs rpm.png>)
-    - Once the above plot for your engine has been generated, we can use this data to create a plot that will be used in Tunerstudio’s table on the bottom right. This is a baseline curve, further logs can be taken and more data analysis can used to refine the curve.
-    - The curve used in Tunerstudio should fit over the top of the low-load noise and also be “tight” to the measured data. As shown below, the orange scater is all the data less than 60kpa and the grey is a curve can be used as a baseline threshold in Tunerstudio.
-        - An active system is better than one missing low level knocks
-    ![image](<./Knock Control/knock threshold curve fitted.png>)
-    ![image](<./Knock Control/Software knock.png>)
+With **Override knock filter frequency** at 0, the ECU uses 1140 ÷ bore (mm) kHz. That's 14.6 kHz for a 78 mm bore and 13.3 kHz for 86 mm. This already includes the "second harmonic" doubling that some guides tell you to do by hand, so in most cases you only need to enter the bore. Use the override if you've measured the engine's knock frequency, for example from a spectrogram of a knocking engine.
 
-6. __Set up the Response of the Knock controller’s parameter “Knock retard aggression”__ A generalized rule of thumb would be 5% is considered adequate where as 15% being very aggressive:
-    - The knock retardation amount is determined by calculating the distortion from the optimal ignition timing, multiplying it by the configured knock retard aggression percentage to determine the desired retardation, and then applying this retardation to the current knock retardation value.
+If the override is 0, a bore of 0 leaves knock sensing doing nothing, with no error. A bore outside 10 to 200 mm is a critical error, and the engine won't run until you fix it.
 
-7. __Set up the Max Knock Retard table__:
-    - The max knock table defines the maximum allowable knock values that the knock controller can use to retard ignition timing, with the Y-axis representing ignition load, the X-axis engine speed in RPM, and the Z-axis indicating the degree of timing retardation permitted for each combination of load and speed.
-    ![image](<./Knock Control/max retard allowable.png>)
+### Cylinder sensor selection
 
-## Recommended Threshold Settings
+On boards with two knock inputs, such as Proteus and Atlas, choose the sensor closest to each cylinder, typically one per bank on a V engine. On boards with a single knock input, every cylinder is read from that input whatever you select, so leave them all on **Channel 1**.
 
-A good starting point is setting your threshold approximately 4dB above normal engine sound levels. This provides enough margin to avoid false positives while still detecting actual knock events.
+## Setup
 
-## Interpreting Knock Data
+### Choosing and mounting a sensor
 
-Signal-noise ratio comes into play here.  Your knock sensor is going to capture noise because engines are loud.  Some of that noise is going to be "normal" things like timing gears, pumps, belt-driven accessories, bearings, the gears of a supercharger, vibrations/harmonics between the engine and the frame of the car with solid mounts, injectors tapping, etc.  This is the "noise" in signal-noise ratio for knock purposes.  The "signal" is the auditory component of knock from each cylinder.  One of the reason why most OEMs have independent gains for each cylinder is that the SIGNAL is not the same amplitude for each cylinder, so gains are used to compensate.  Looking at individual cylinder scatter graphs are going to help determine appropriate gains for each cylinder.
+Knock sensors are essentially microphones. Older sensors (for example Gen3 GM V8) are built to respond around one frequency, while most newer ones, such as the Bosch "donut" sensors, have a flat response. FOME does its own band-pass filtering, so a flat-response sensor from a 2010-or-newer vehicle is usually the best choice.
 
-You can get better knock sensing performance by either increasing the "volume" of knock events (generally: move the knock sensor closer to the cylinder, etc.) or decrease the ambient "noise" (fix loud bearings, use softter engine mounts, etc.).  If you quiet the engine down by decresing "noise" then knock energy will stand out more.  Simple idea, sometimes difficult implementation.
+The sensor hears everything, not just knock. Solid engine mounts, tyres and poor alignment, worn idler or accessory bearings, timing gears, pumps, superchargers and injectors all add noise. Electrical interference adds more, usually from poor grounding or knock wiring run near the alternator, coils or plug leads. Use shielded wire and keep it away from those.
 
-Here's an example of sharp spikes which are knock
-![knock time domain](<./Knock Control/knock-time.png>)
+Placement matters, which is why many newer engines use more than one sensor. If the engine has a cylinder known for knocking, mount the sensor closer to it. Torque the sensor to the manufacturer's figure, because a loose sensor hears less.
 
-The scatter plot is also useful. Knock generally shows up as outliers outside of the normal noise envelope, especially at high load
-![sad pistons](<./Knock Control/knock-example-2.webp>)
-![knock](<./Knock Control/knock-example.png>)
+### Procedure
 
-Contrast the image above to a normal noise scatter plot (no knock), which might look like this
-![no knock](<./Knock Control/un-knock-example.png>)
+1. Wire the sensor to the board's knock input (see your board's pinout).
+2. Set **Enable** and **Cylinder bore**. Leave **Override knock filter frequency** at 0 unless you've measured the knock frequency.
+3. Leave **Knock sampling duration** at its default to start with.
+4. If the board has two knock inputs, set each cylinder to its nearest sensor.
+5. Make the engine safe from knock for the next step: take a few degrees of timing out, run good fuel and lower boost. The baseline log must contain no knock.
+6. Log from idle to redline at light load. Driving gently on the road, or a loaded rev on stands, both work. Overrun with the injectors cut is also quiet, but it misses noise from belt-driven accessories and superchargers. Each **Knock: Cyl** channel holds its peak for 50 ms, so logging at 20 samples per second or faster won't miss a peak.
+7. Put back the timing and other changes from step 5.
+8. In MegaLogViewer, make a scatter plot of **Knock: Current level** (or each **Knock: Cyl** channel) against RPM. Filters help remove unwanted data, for example `[RPM-4]<=[Field.RPM]&&[TPS]<50` for overrun and `[Ign: Load]>60` for high load.
+   ![Knock level against RPM](<./Knock Control/knock current vs rpm.png>)
+9. Set **Engine knock threshold RPM based** to sit just above the top of the noise across the RPM range. Around 4 dB clear of it is a reasonable start. Keep it tight: a system that occasionally reacts to noise is better than one that misses light knock.
+   ![Threshold curve fitted over the noise](<./Knock Control/knock threshold curve fitted.png>)
+10. Set **Retard aggression**. About 5 % is mild and 15 % is aggressive.
+11. Set **Retard reapply rate**. Slower recovery is safer, but leaves timing out for longer after a one-off event.
+12. Fill in **Max knock retard**. Allow the most retard at high load, and little or none at idle and light load if noise causes false knock there.
+13. If cylinders read differently in the logs, use the **Knock gain** tables to bring them into line with the threshold.
 
-The normal noise scatter plot also has a significantly better (higher) signal-noise ratio than the knocking plot above.  Independent of the knock events, noise levels occur in a smaller range and the vertical size of the "band" across all RPMs is much smaller.  The smaller vertical distance can be interpreted as noise levels being more consistent.
+## Checking it works
 
-Knock appears as sharp spikes in the time domain. Since knock is a stochastic process, you won't necessarily get the same knock on every cycle. Look for patterns such as:
+Gauges: **Knock level**, **Knock Cyl 1** to **Knock Cyl 12**, **Knock retard** and **Knock count**. The **KNOCK** indicator lights for half a second after each knock event, and **Knock retard active** stays lit while any retard is applied.
 
-- Correlation between knock level and throttle position at constant RPM
-- Spikes in knock level that correspond to specific load conditions
-- Cylinder-specific knock patterns
+Log channels: **Knock: Current level** (loudest cylinder), **Knock: Cyl 1** to **Knock: Cyl 12**, **Knock: Threshold**, **Knock: Retard**, **Knock: Max retard**, **Knock: Count**, **Knock: Detected recently** and **Knock: Retard active**.
 
-## Reapply Rate Configuration
+- The level should rise smoothly with RPM. A level that stays flat and very low whatever the engine does means the sensor isn't connected.
+- With the engine idling, a light tap on the block near the sensor will usually show up as spikes.
+- At steady light load, levels should stay below **Knock: Threshold**, and **Knock: Retard** should stay at zero.
 
-Setting the reapply rate can be tricky:
+### Reading knock logs
 
-- Low load conditions need faster reapply rates
-- High load conditions need slower reapply rates
+The signal you want is the knock from each cylinder, and everything else is noise. You get better detection either by making knock louder at the sensor (move it closer to the cylinders) or by making the engine quieter (fix noisy bearings, use softer mounts).
 
-Some users implement a workaround by using zeros in the bottom line of the max knock retard table.
+Knock shows up as sharp spikes, and it's random: you won't get the same knock on every cycle. In a time plot, look for spikes in the per-cylinder levels well above the threshold:
 
-## Hardware Connections
+![Knock spikes in a time plot](<./Knock Control/knock-time.png>)
 
-The knock sensor is essentially a piezo microphone element:
+In a scatter plot, knock shows up as outliers above the normal noise band, especially at high load:
 
-- For testing/analysis, you can attach a 3.5mm connector to your knock sensor wires and plug into a laptop
-- The knock input on ECUs (like Proteus) is very different from a normal analog input
-- The sensor connection is balanced, similar to audio equipment principles
+![Knocking engine, scatter plot](<./Knock Control/knock-example-2.webp>)
+![Knocking engine, one cylinder](<./Knock Control/knock-example.png>)
 
-## Common Issues & Debugging
+A clean engine looks like this. The noise sits in a narrower band at each RPM, so knock would stand out more clearly:
 
-1. __No Timing Retard__: Ensure your max knock retard table isn't all zeros
-2. __False Positives__: If you're getting knock detection without audible knock, recalibrate your threshold
-3. __Noise Filtering__: In TunerStudio, set filter level to 2 to clean up MAP signals and reduce noise
-4. __Rich Mixtures__: Beyond 0.8 lambda, additional fuel enrichment won't help with knock mitigation
+![Engine without knock, scatter plot](<./Knock Control/un-knock-example.png>)
 
-## Advanced Analysis
+Look for patterns, such as knock level rising with throttle at constant RPM, spikes at particular loads, or one cylinder louder than the rest.
 
-For deeper knock analysis, consider using a spectrogram to visualize the frequency characteristics of engine noise and knock events.
+## If it fails
 
-*Remember: When setting up knock detection, it's prudent to start with conservative timing and gradually optimize rather than risking engine damage.*
+With **Dead sensor timeout** above 0, the ECU checks each knock input while the engine is running. If the level on an input stays below **Dead sensor threshold** for the timeout, it sets P0327 (input 1) or P0332 (input 2), handled as set by **Dead sensor severity**. The level compared includes the cylinder's knock gain.
+
+The ECU doesn't pull timing to make up for a dead sensor. Knock control simply hears nothing, so no knock is detected and no retard is applied.
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| Knock count rises but timing never changes | **Max knock retard** is zero at that operating point, or **Retard aggression** is 0 |
+| Knock detected with no audible knock | Threshold too close to the noise, a noisy accessory or bearing, or electrical noise on the sensor wiring |
+| Levels flat and very low, P0327 or P0332 | Sensor unplugged, broken wire or poor sensor mounting |
+| Knock levels never change at all | **Enable** off, or **Cylinder bore** at 0 with no override frequency |
+| Critical error naming the knock bore or frequency | **Cylinder bore** outside 10 to 200 mm, or an override frequency far too low |
+| One cylinder always reads much louder or quieter | Sensor placement. Even it out with that cylinder's **Knock gain** table |
+| Timing stays retarded for a long time after knock | **Retard reapply rate** set low |
+
+For deeper analysis, a spectrogram shows the frequency content of the engine noise and of knock. You can record one by wiring a 3.5 mm plug to the knock sensor and connecting it to a laptop's microphone input.
+
+## Related
+
+- [Knock](/Fundamentals-Of-Tuning/Knock)
+- [Ignition Advance Table](/Ignition/Ignition-Settings/Ignition-Advance-Table)
+- [Ignition Cylinder Trim](/Ignition/Ignition-Settings/Ignition-Cylinder-Trim)
+- [Fault Codes](/Limits-And-Protections/Fault-Codes)
+- [Data Logging](/Tools/Data-Logging)
+- [Miata knock sensor install](/Vehicle-Specific/Mazda-MX5-Miata/Miata-Knock-Sensor)

@@ -140,7 +140,7 @@ Cam codes are only checked once the crank trigger has synced 20 times, and only 
 | P0327 | 807 | Knock sensor 1 signal too low |
 | P0332 | 818 | Knock sensor 2 signal too low |
 
-Set when a knock sensor that was previously working reads below `knockNoiseThreshold` for longer than `knockNoiseTimeout` while the engine is running. A healthy sensor reads roughly -50 to -20 dBv; a disconnected one sits near the noise floor below -80 dBv. Check the sensor connector, the shield ground, and the sensor's mounting torque. Setting `knockNoiseTimeout` to 0 disables the check.
+Set when, with software knock enabled and the engine running, a knock input's level stays below **Dead sensor threshold** for longer than **Dead sensor timeout**. This includes a sensor that never read above the threshold at all. A healthy sensor reads roughly -50 to -20 dBv, and a disconnected one sits near the noise floor, below -80 dBv. Check the sensor connector, the shield ground, and the sensor's mounting torque. Setting **Dead sensor timeout** to 0 disables the check. See [Knock Sensing](/Ignition/Knock-Control).
 
 ## Injector and ignition circuit codes
 

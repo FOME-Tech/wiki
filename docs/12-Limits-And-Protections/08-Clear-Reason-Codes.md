@@ -15,7 +15,7 @@ The log channels `Fuel: Cut Code` and `Ign: Cut Code` indicate why fuel or spark
 |8|`EtbProblem`|ETB Problem|Disabled due to detected ETB jam or control problem|
 |9|`LaunchCut`|Launch Control|Disabled by launch control RPM retard condition: `launchRpm`/`launchFuelCutEnable`/`launchSparkCutEnable`/`launchControlEnable`|
 |10|`InjectorDutyCycle`|Max Injector Duty|Disabled due to injector duty cycle limits: `maxInjectorDutyInstant`/`maxInjectorDutySustained`/`maxInjectorDutySustainedTimeout`. Resets after falling below 20% duty.|
-|11|`FloodClear`|Flood Clear|Disabled to allow flood clear mode: `isCylinderCleanupEnabled` enabled and TPS > 95% while cranking|
+|11|`FloodClear`|Flood Clear|Disabled to allow flood clear mode: flood clear enabled, and the pedal (or TPS, without a pedal sensor) above 90% while the engine isn't running|
 |12|`EnginePhase`|Engine Sync|Disabled due to lacking engine-cam sync to avoid non-sync spark on engines with symmetrical crank (NB2, Nissan VQ/MR) or odd firing order (VTwin Harley, Viper)|
 |14|`IgnitionOff`|Ignition Off|The ignition switch is turned off|
 |15|`Lua`|Lua requested|A Lua script requested a cut|
