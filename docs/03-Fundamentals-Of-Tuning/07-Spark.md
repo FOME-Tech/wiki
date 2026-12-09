@@ -16,6 +16,18 @@ The spark plug does not control how fast the mixture burns; it only initiates co
 
 MBT, or Maximum Brake Torque timing, is the spark advance that produces the greatest torque for a specific engine speed and load when knock is not a concern. At optimal MBT timing, peak cylinder pressure typically occurs around 15–20 degrees after TDC. This placement allows the expanding gases to push on the piston when the crankshaft has the best mechanical leverage. Advancing spark timing up to MBT increases torque, but advancing beyond MBT does not add power because pressure builds too early in the cycle.
 
+## Comparing changes by fuel flow
+
+Part-load MBT, and other efficiency choices such as [cam timing](/Air-Path/VVT#choosing-targets) or the cruise lambda target, can be found on the road without a dyno. At a steady speed on a flat road, in the same gear, the engine has to make the same power whatever the tune, so whichever setting needs the least fuel to do it is the most efficient. For spark timing, the least fuel means the most torque per gram of fuel, which is MBT.
+
+FOME logs the fuel it injects as **Fuel: Flow rate**, in g/s.
+
+1. Run with closed loop fuel on and settled. **Fuel: Flow rate** is the fuel the ECU commands, so closed loop is what makes it match the air the engine actually takes. Errors in the injector data are the same for both settings and cancel out.
+2. Hold a steady speed and gear on a flat road for 20 to 30 seconds, using cruise control if you have it. Average **Fuel: Flow rate** over the steady part.
+3. Change one thing and repeat. Alternate between the two settings a few times, to average out wind, slope and temperature changes. The differences are often only a few percent.
+
+The same works at idle: closed loop idle holds the RPM, so the setting that needs the least fuel to hold it is the most efficient. Turn closed-loop idle timing off first, or it will trade spark for air.
+
 ## MBT vs. Knock Limits
 
 Knock occurs when unburned air-fuel mixture ignites before the spark due to excessive pressure and temperature, which can damage the engine if uncontrolled. Advancing the timing increases engine torque up until MBT is reached however the timing is often set slightly retarded from MBT at higher loads to avoid knock. In most real-world cases, an engine will knock under load before reaching MBT but this can vary largely on the engine configuration.

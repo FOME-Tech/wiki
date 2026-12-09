@@ -34,12 +34,22 @@ If either set of bins isn't ascending, the ECU raises a fatal configuration erro
 
 1. Start with a 1:1 table: each row's value equal to its pedal bin, the same at every RPM.
 2. Make sure the pedal is calibrated and the throttle follows it correctly first. Check the pedal is reading 0 % to 100 %.
-3. Reshape the table to taste. Typically, reduce the values at low pedal positions and low RPM for a gentler launch, and keep the last row at 100 % at the top of the range unless you want to limit maximum throttle.
+3. Reshape the table to taste (see [Shaping the table](#shaping-the-table) below), and keep the last row at 100 % at the top of the range unless you want to limit maximum throttle.
 4. Keep the bins closely spaced where you want fine control, usually at small pedal openings.
 
 :::note
 The final throttle opening is limited by **Maximum ETB position** regardless of the table values.
 :::
+
+### Shaping the table
+
+At small openings the throttle is choked: while manifold pressure is below about half of atmospheric, the air through it depends on how far it's open and hardly at all on RPM. So a table with the same values in every RPM column feels like a cable throttle. A given pedal position gives about the same airflow, and so about the same power, at any RPM. The car settles at a speed for each pedal position, and pulls the same after an upshift. Making the columns differ changes this. For example, lower values at low RPM soften a pull-away, but then the car pulls harder as the revs rise at a fixed pedal.
+
+A 1:1 table usually wastes much of the pedal. The engine often reaches its full airflow well before full throttle, and at a smaller opening the lower the RPM, so the top of the pedal travel does little and all the control is crowded into the first part. To spread it out:
+
+1. Find the throttle position above which opening further adds almost no air at your highest RPM. On a naturally aspirated engine, that's where **MAP** comes within a few kPa of atmospheric during a slow roll-on at high RPM.
+2. Make the table progressive: small throttle steps at small pedal positions, reaching that throttle position near the top of the pedal travel, then 100 % at full pedal.
+3. For a cable-like feel, keep the same values in every RPM column.
 
 ## Checking it works
 

@@ -27,7 +27,9 @@ This Kg/h value is then processed into a required fuel quantity by the following
 
  cylinder Airmass = airPerRevolution / half Cylinder number
 
-In FOME we use a correction factor table to modify this measured air mass to allow correction of any errors in the measurement due to dynamic air flow effects.
+This airmass is then limited by the [MAF maximum load](/Sensors-And-Gauges/General-Sensors/MAF#maf-maximum-load) curve and passed through the intake manifold filter (see [MAF plenum filling model](#maf-plenum-filling-model) below).
+
+In FOME we use a correction factor table, the **MAF Trim** table, to modify this measured air mass to allow correction of any errors in the measurement due to dynamic air flow effects.
 To do this we need to have a "load" value that allows us to have a Load Vs Speed fuel table.
 
     StandardAirCharge = engine displacement / number of cylinders * 1.2929 
@@ -37,9 +39,9 @@ Using this we can relate our cylinder air mass back to a standardised 100% cylin
 
     airChargeLoad = 100 * cylinder Airmass / Standard AirCharge
 
-The required fuel is now simply corrected by adjusting the measured air by the value in the VE table, this value is simply a %.
+The required fuel is now simply corrected by adjusting the measured air by the value in the MAF Trim table, looked up by this load and RPM. This value is simply a %.
 
-    corrected Cylinder Airmass = cylinder Airmass * (VE map value / 100)
+    corrected Cylinder Airmass = cylinder Airmass * (MAF Trim value / 100)
 
  fuelMassGram = corrected Cylinder Airmass / desired AFR
 
@@ -51,4 +53,4 @@ For those interested, [this link](https://www.efunda.com/designstandards/sensors
 
 ## MAF plenum filling model
 
-The MAF fuelling strategy also uses a plenum filling model. This model describes how the ECU accounts for the air mass stored in the intake plenum between the MAF sensor and the engine. During rapid throttle changes, the airflow measured by the MAF does not immediately match the air actually entering the cylinders because the plenum is filling or emptying. The model estimates this transient air storage effect and corrects fueling accordingly to prevent lean or rich spikes. This improves throttle response and maintains accurate air–fuel ratios during dynamic engine operation.
+The MAF measures the air going past the throttle, but while the intake manifold is filling or emptying, that isn't the air going into the cylinders. FOME models the manifold by filtering the cylinder airmass with a time constant of **MAF filter parameter** ÷ RPM. This removes the MAF's overshoot when the throttle opens, keeps fuel going in while the manifold empties after the throttle closes, and keeps the fuel up while the manifold pumps down just after a start. The value depends on the manifold volume and the engine's VE, and can be measured from a MAP log. See [Intake manifold filter](/Sensors-And-Gauges/General-Sensors/MAF#intake-manifold-filter) on the MAF sensor page.

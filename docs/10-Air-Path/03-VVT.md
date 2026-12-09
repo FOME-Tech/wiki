@@ -108,7 +108,40 @@ The **VVT Testing** panel in the configuration dialog has a **VVT target bump** 
 2. **Set the outputs.** Choose the solenoid pin for each VVT cam and the **PWM frequency**. Use the factory ECU's frequency if you know it. Most cam solenoids run at a few hundred hertz. Set the control direction: most intake cams are **advance** and most exhaust cams **retard**. Set **Activation Delay** to a few seconds. If cam movement upsets your idle, set **Do not control below RPM** a little above idle speed. Burn.
 3. **Find the hold duty.** Fill the target table with one value well clear of rest, for example 15° (-15° for a **retard** cam). Set P, I and D to 0, so that only the hold duty drives the solenoid. Make sure **PID min** and **PID max** don't clip the value you're trying. Warm the engine up, hold it above **Do not control below RPM**, and raise the hold duty in small steps while watching the **VVT** gauge. Below the hold duty the cam stays at rest, and well above it the cam runs to the far end of its travel. The hold duty is where the cam moves only slowly. If you use the curve, repeat this at a few oil temperatures.
 4. **Tune the PID.** Start with a small P, around 1, and I and D at 0. Use the target bump buttons, or switch the table between two values, and watch position follow target. Raise P until the cam responds quickly without much overshoot. Then add I until it settles on the target instead of short of it, and add a little D if it overshoots. See the [PID tuning guide](/Intro-Start-Here/HT-PID-ETB-And-VVT), and the [Miata VVT](/Vehicle-Specific/Mazda-MX5-Miata/Miata-VVT) page for a worked example.
-5. **Fill the targets.** Put 0 wherever you want the cam at rest, typically idle and light load. Fill the rest of the table with the timing that gives the best torque at each RPM and load, ideally found on a dyno. Keep targets within the phaser's mechanical travel.
+5. **Fill the targets.** Put 0 wherever you want the cam at rest, typically idle and light load. Fill the rest of the table with the timing that gives the best torque at each RPM and load, ideally found on a dyno. Keep targets within the phaser's mechanical travel. See [Choosing targets](#choosing-targets) for idle and part load.
+
+### Choosing targets
+
+At full load, the best cam timing is whatever gives the most torque. At idle and part load the throttle sets the airflow, so the aim there is efficiency: the least fuel for the power the engine is making. Cam timing changes that in two main ways:
+
+- **Overlap.** Advancing an intake cam, or retarding an exhaust cam, increases valve overlap. At part load this keeps more exhaust gas in the cylinder (internal EGR), so the throttle has to open further for the same power, and pumping losses fall. Too much makes combustion slow and unstable, most of all at low manifold pressure, such as idle and light cruise.
+- **Intake valve closing.** A late-closing intake valve pushes some of the charge back into the manifold. That lowers the effective compression and VE, so again the throttle opens further for the same power. Advancing an intake cam closes the valve earlier.
+
+On an intake cam the two pull in opposite directions, and which one wins at a given RPM and load depends on the cam profiles. Measure it rather than guess.
+
+**Judge by fuel flow, not MAP.** At a given airflow, MAP is lowest where VE is highest: the cam position that traps air best, which isn't necessarily the one that needs the least air. A late-closing intake can show a higher MAP while using less fuel. Compare targets by **Fuel: Flow rate** at a fixed operating point instead (see [Comparing changes by fuel flow](/Fundamentals-Of-Tuning/Spark#comparing-changes-by-fuel-flow)).
+
+To sweep the idle targets:
+
+1. Set **Do not control below RPM** below idle, so the cam is controlled at idle.
+2. Turn off closed-loop idle timing, and keep the idle timing fixed, so the idle controller can't trade spark for air.
+3. With the engine warm and idling in closed loop, step the idle cells of the target table through the cam's range, a few degrees at a time. Let the idle settle at each step and log **Fuel: Flow rate**.
+4. Use the target with the least fuel flow, staying clear of any target where the idle gets rough. Remember that targets under 3° mean rest.
+
+Do the same for light cruise, holding a steady speed on a flat road.
+
+**Choosing the Y axis.** **Intake target Y axis override** sets what the target follows, and each choice behaves differently:
+
+- **MAP.** Where advancing the cam raises VE, it lowers MAP at the same throttle, which pulls the target back. This negative feedback keeps it stable. But on a tip-in the target only moves once MAP has risen, so the cam starts late.
+- **Fuel Load**, which is also what **Zero** uses. With speed density this is MAP, with alpha-N it's TPS, and with MAF it's the cylinder filling. With MAF, at light load, while MAP is below about half of atmospheric, the throttle alone sets the airflow, so the cam can't change the load and there's no feedback. Nearer full load, advancing the cam lets more air in, which raises the load and moves the target further. This positive feedback is fine as long as the change in target is spread over a wide enough load range that the cam doesn't run from one end of the ramp to the other.
+- **TPS.** The target moves with the throttle, so the cam starts moving straight away. This gives the quickest response.
+- **Accel Pedal.** Just as quick, but the cam then follows the [pedal map](/Air-Path/ETB/ETB-Pedal-Target), so every change to that table also moves the cam. With an electronic throttle, **TPS** is usually the better choice.
+
+**Rest regions.** Control switches on above 3° and off below 1° (see [Rest position](#rest-position)). If the target passes through that band at a speed and load where the engine spends a lot of steady time, such as light throttle at parking speeds, the cam keeps engaging and dropping out, and the engine responds differently each time. Put the edges of rest regions where the engine doesn't sit for long.
+
+**Street and track.** An economy table often keeps the cam at or near rest at light load. On a tip-in the cam then has to travel all the way from rest, and on a MAP axis it doesn't start until MAP has risen, so the full-load timing arrives late. That's usually fine on the street. For track use, a **TPS** axis and light-load targets at higher RPM closer to the full-load ones keep the cam near where it will be needed. Check combustion is still stable at light load with that much advance, for example by holding a light throttle at high RPM and watching lambda for noise.
+
+After changing targets, recheck the ignition timing in the cells you changed. Cam timing changes the residual gas and effective compression, and with them the best spark advance.
 
 ## Checking it works
 

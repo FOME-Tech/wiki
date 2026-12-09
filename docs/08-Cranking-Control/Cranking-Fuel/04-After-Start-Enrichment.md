@@ -32,9 +32,11 @@ The table is interpolated in both directions, and it uses the current coolant te
 ## Setup
 
 1. For basic mode, reasonable values to start with are between 1.05 and 1.15 for **Post-Cranking factor**, and 5 to 20 seconds for **Duration**.
-2. For table mode, set the **Run time** points closer together at the start, where the enrichment changes quickly, for example 0, 1, 2, 3, 5, 10, 20 and 40 s.
+2. For table mode, set the **Run time** points closer together at the start, where the enrichment changes quickly, for example 0, 1, 2, 3, 5, 10, 20 and 40 s. The points are whole seconds, so within the first second the multiplier moves in a straight line from the 0 s value to the 1 s value.
 3. Fill the table with the largest values at low temperature and short run time, tapering to 1 along each row, so the fuel blends smoothly back to the normal fuel calculation. Make the last column 1.
-4. Tune with a wideband: start the engine and watch lambda for the first seconds and minutes. Lean dips or stalls just after the start need more enrichment at that time and temperature. A rich, lazy idle needs less.
+4. Before tuning, set up anything else that changes the fuel in the first seconds. On MAF fuelling, set **MAF filter parameter** first: it decides how much air the ECU sees while the manifold pumps down just after the start (see [Intake manifold filter](/Sensors-And-Gauges/General-Sensors/MAF#intake-manifold-filter)). [Wall wetting](/Fuel/Acceleration/Wall-Wetting) adds fuel to the first injections after a start, then gives some back as manifold pressure falls, so recheck this table whenever you change wall wetting.
+5. Tune with a wideband: start the engine and watch lambda for the first seconds and minutes. Lean dips or stalls just after the start need more enrichment at that time and temperature. A rich, lazy idle needs less. Lambda shows the result of the fuel a few tenths of a second after it was injected, which matters in the first second, when the multiplier changes quickly.
+6. Judge each temperature by a first attempt after the engine has sat. Fuel left in the ports by a failed attempt makes the next start richer, so a start that only works on the second try was short of fuel the first time, in cranking fuel or in this table.
 
 :::note
 A wideband can take a while to heat up after a start, so its readings in the first few seconds may not be valid.
