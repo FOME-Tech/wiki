@@ -47,7 +47,7 @@ Pick the type that matches the cam wheel on your engine. The types fall into a f
 - **Single Tooth**: one tooth per cam revolution. Each tooth gives both phase and position.
 - **Named OEM patterns**, such as **Miata NB2**, **Toyota 4/1**, **Honda K Exhaust** or **Nissan VQ**: FOME decodes the pattern like a small trigger wheel and uses one tooth of it as the reference.
 - **Honda K Intake**: four evenly spaced teeth. This gives cam position, but can't tell the revolutions apart, so it can't be used for **Cam for engine sync resolution**. On these engines use the exhaust cam for sync.
-- **Toyota 3 Tooth**: FOME uses whichever of the three teeth falls in the expected window. Set the VVT offset before relying on it for sync, because a badly wrong offset puts every tooth outside that window.
+- **Toyota 3 Tooth**: FOME uses whichever of the three teeth falls in the expected window: a VVT reading of -37° to +80°, or -80° to +37° if that cam's **control direction** is **retard** (see [VVT](/Air-Path/VVT)). Set the VVT offset before relying on it for sync, because a badly wrong offset puts every tooth outside that window.
 - **VTwin by MAP**: no cam sensor at all. FOME uses the MAP sensor to find phase (see below).
 
 ### Cam for engine sync resolution

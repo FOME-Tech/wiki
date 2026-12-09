@@ -22,7 +22,7 @@ Taking the lowest of several windows rejects the pressure peaks and reversion pu
 
 ### Cylinder balance
 
-Above **MAP cylinder balance min RPM**, each cylinder's window average is corrected by how far that cylinder's average sits from the average of all cylinders. This removes a fixed offset caused by runner differences. The correction is limited to 25 kPa either way, and it is switched off for a moment if the cylinders disagree by more than 50 kPa, for instance during a throttle transient.
+Above **MAP cylinder balance min RPM**, each cylinder's window average is corrected by how far that cylinder usually sits from the average of all cylinders. This removes offsets caused by runner differences, the sensor's position on the manifold, and pressure waves in the intake. Each cylinder is compared with the average of the engine cycle centred on it, so while MAP is rising or falling the average sits on the same point of the ramp and a throttle transient isn't mistaken for a cylinder difference. The offsets settle within about a cycle, quickly enough to follow them through a full-throttle pull. The correction is limited to 25 kPa either way.
 
 ## Settings
 

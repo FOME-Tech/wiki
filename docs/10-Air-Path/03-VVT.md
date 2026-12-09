@@ -75,7 +75,7 @@ The intake PID is used for both intake cams, and the exhaust PID for both exhaus
 | Hold duty | % | Fixed duty added inside the PID (see below) |
 | P factor | - | Proportional gain, in % duty per degree of error |
 | I factor | - | Integral gain, in % duty per degree of error per second |
-| D factor | - | Derivative gain, in % duty per degree per second of change in error |
+| D factor | - | Derivative gain, in % duty per degree per second the cam is moving. It opposes cam movement, slowing the cam as it approaches the target. The speed comes from successive cam position measurements, so it updates once per measurement (usually once per engine cycle), and target changes don't affect it |
 | Iterm min, Iterm max | % | Limits on the integral term |
 | PID min, PID max | % | Limits on the PID output, which includes **Hold duty** |
 | Output min, Output max | % | Limits on the final solenoid duty, applied after the hold duty curve and battery correction |
