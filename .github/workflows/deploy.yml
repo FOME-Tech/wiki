@@ -8,6 +8,8 @@ concurrency:
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: "0 6 * * 1" # weekly, to pick up firmware changes to the CAN DBC
 
 env:
   PRINCE_VER: 16.2
@@ -30,6 +32,10 @@ jobs:
 
       - name: Install Node.js dependencies
         run: npm ci
+
+      # The copy in this repo is only used for local and preview builds
+      - name: Get the current CAN DBC from the firmware
+        run: curl -fsSL https://raw.githubusercontent.com/FOME-Tech/fome-fw/master/firmware/controllers/can/FOME_CAN_verbose.dbc -o src/data/FOME_CAN_verbose.dbc
 
       - name: Build
         run: npm run build
