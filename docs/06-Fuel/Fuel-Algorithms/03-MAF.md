@@ -79,14 +79,18 @@ Trims should end up close to 100. Large ones usually mean the transfer function,
 
 ## If it fails
 
-A MAF reading is invalid if its voltage is below **Minimum MAF voltage** or above **Maximum MAF voltage**, or if the input stops being sampled. The ECU doesn't fall back to another strategy:
+A MAF reading is invalid if its voltage is below **Minimum MAF voltage** or above **Maximum MAF voltage**, or if the input stops being sampled. The ECU doesn't fall back to another strategy.
+
+**Minimum MAF voltage** is 0 by default, so a reading can't be too low, and a broken signal wire may go unnoticed. Set it a little below the sensor's output with the engine off.
+
+When a reading is invalid:
 
 | Failure | What happens |
 | --- | --- |
 | One MAF of two | The working sensor's reading is doubled, and the engine keeps running |
 | The only MAF, or both | No air is calculated and no fuel is injected, so the engine dies |
 
-After the only MAF fails, an engine with **Fuel Source For Cranking** set to **Fixed** can still fire on cranking fuel, but dies as it passes the cranking RPM limit. It isn't counted as a fuel cut, so **Fuel: Cut Code** stays at 0. Check **Raw MAF** against the two voltage limits, and look for **Air: Cylinder airmass** at 0 with the engine turning.
+After the only MAF fails, an engine with **Fuel Source For Cranking** set to **Fixed** can still fire on cranking fuel, but dies as it passes the cranking RPM limit. It isn't counted as a fuel cut, so **Fuel: Cut Code** stays at 0. Look for a [fault code](/Limits-And-Protections/Fault-Codes): P0101 (no signal), P0102 (voltage too low) or P0103 (voltage too high). Both MAFs share the same codes. Then check **Raw MAF** against the two voltage limits, and look for **Air: Cylinder airmass** at 0 with the engine turning.
 
 A failed IAT or baro sensor only affects the **MAF maximum load** limit, which then assumes 20 °C or 101.325 kPa.
 

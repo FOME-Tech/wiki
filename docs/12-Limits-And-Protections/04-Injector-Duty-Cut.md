@@ -23,11 +23,7 @@ Only fuel is cut, never spark. The protection is always active and has no off sw
 | --- | --- | --- |
 | Instantaneous injector duty cycle limit | % | Cut as soon as duty goes above this. 50 to 200 |
 | Sustained injector duty cycle limit | % | Cut when duty stays above this for the delay. 50 to 120 |
-| Sustained injector duty cycle delay | sec | How long duty may stay above the sustained limit. Don't set it to 0, see below |
-
-:::warning
-With a delay of 0, fuel is cut all the time and the engine won't run.
-:::
+| Sustained injector duty cycle delay | sec | How long duty may stay above the sustained limit. 0 cuts without any delay |
 
 Keep the instantaneous limit above the sustained limit. Otherwise it always trips first and the delay does nothing.
 
@@ -48,7 +44,6 @@ Log **Fuel: injector duty cycle** and **Fuel: Cut Code**. During a cut, the code
 | --- | --- |
 | Cuts at high RPM and full load, and won't come back until you lift | Injectors at their limit. Check duty in the log, then injector size, fuel pressure and the VE table |
 | Cuts when the throttle opens quickly | Instantaneous limit too low, or too much [acceleration enrichment](/Fuel/Acceleration/TPS-Based) |
-| Code 10 all the time, engine won't start | **Sustained injector duty cycle delay** is 0 |
 | Duty reads much higher than expected | Wrong injector flow or fuel pressure in the [injector configuration](/Fuel/Injectors/Injector-configuration) |
 
 ## Related

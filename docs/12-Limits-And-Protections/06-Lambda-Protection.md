@@ -23,7 +23,7 @@ All of these must be true, or lambda is treated as good:
 
 ### Getting fuel back
 
-After a cut, fuel stays off until load, TPS and RPM are all at or below the three **Then cut fuel until** values at the same moment. The driver has to lift off and let RPM fall. Checking starts again 2 seconds after the cut ends.
+After a cut, fuel stays off until load, TPS and RPM are all at or below the three **Then cut fuel until** values at the same moment. The driver has to lift off and let RPM fall. Stopping the engine also ends the cut. Checking starts again 2 seconds after the cut ends.
 
 ### Load
 
@@ -46,7 +46,7 @@ Load is the same value the fuel tables use, shown as **Fuel: Load**. It depends 
 | Check above load | % | Only check at or above this load. With speed density, read it as kPa |
 | and above TPS | % | Only check above this throttle position |
 | and above RPM | RPM | Only check at or above this RPM |
-| and after delay | s | How long lambda must be too lean before fuel is cut. Don't set it to 0: fuel is then cut whatever the lambda, even with the protection turned off |
+| and after delay | s | How long lambda must be too lean before fuel is cut. 0 cuts without any delay |
 | Load less than | % | Load must be at or below this for fuel to return. With speed density, read it as kPa |
 | and TPS less than | % | Throttle position must be at or below this for fuel to return |
 | and RPM less than | RPM | RPM must be at or below this for fuel to return |
@@ -54,11 +54,9 @@ Load is the same value the fuel tables use, shown as **Fuel: Load**. It depends 
 
 ### Load less than
 
-Be careful with a low value here. Intake pressure rises again as an engine without fuel slows down. With speed density, load goes to about 100 when the engine stops, and with a MAF it reads 100.
+Set this above the load you log with the throttle closed at around the **and RPM less than** value, for example 60 kPa with speed density. If it's too low, fuel can't come back as you lift off. Manifold pressure then rises again as the engine slows down, and the engine stalls without ever meeting the condition.
 
-If the engine stalls during a cut, stopping it doesn't clear the cut. It then won't restart until load falls below **Load less than** while cranking, or the ECU is restarted.
-
-With speed density or a MAF, a value of 110 avoids this. Fuel then comes back based on TPS and RPM alone, and the driver still has to lift. With Alpha-N, load is TPS, so a low value is fine.
+A stall clears the cut, so the engine can be restarted straight away.
 
 ## Setup
 
@@ -107,7 +105,7 @@ With an analog wideband, the ECU takes whatever voltage the controller sends as 
 | Cuts just after you open the throttle | Delay too short, or not enough [acceleration enrichment](/Fuel/Acceleration/TPS-Based) |
 | Cuts after a misfire | A misfire leaves oxygen in the exhaust, which the sensor reads as lean. Fix the misfire |
 | Fuel doesn't come back after lifting off | One of the restore values isn't met. With speed density this is usually **Load less than** |
-| Engine stalled during a cut and won't restart, code 17 | **Load less than** is below the load while cranking. Restart the ECU, then raise it |
+| Engine stalls during a cut instead of recovering | **Load less than** or **and RPM less than** is too low |
 
 ## Related
 

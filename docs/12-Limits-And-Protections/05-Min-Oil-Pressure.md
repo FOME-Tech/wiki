@@ -35,7 +35,7 @@ Don't treat returning fuel as a sign that all is well. If this protection cuts, 
 | --- | --- | --- |
 | Minimum oil pressure after start | kPa | Pressure to reach within 5 seconds of starting. 0 turns the after-start check off |
 | Enable low oil pressure protection | - | Turns the running check on |
-| Oil pressure protection timeout | sec | How long pressure must be low before fuel is cut. Don't set it to 0: fuel is then cut whatever the pressure |
+| Oil pressure protection timeout | sec | How long pressure must be low before fuel is cut. 0 cuts without any delay |
 | Oil pressure source | - | **Sensor** uses the curve. **Switch** uses an on/off oil pressure switch. Only affects the running check |
 | Oil pressure protection start delay | sec | Time after starting before the running check begins |
 | Minimum oil pressure (curve) | kPa | Minimum pressure against RPM. Only with **Sensor** |
@@ -90,7 +90,7 @@ A failed sensor leaves the engine without oil pressure protection. Watch for the
 | --- | --- |
 | Engine stops about 5 seconds after starting, code 6 | Pressure didn't reach **Minimum oil pressure after start**. Check the real pressure before lowering the setting |
 | Engine stops a few seconds after every start, code 6, with a switch | Wrong **Oil pressure switch mode**, or no input pin chosen |
-| Engine won't keep running at all, code 6 | **Oil pressure protection timeout** is 0, or the curve is too high at idle |
+| Engine won't keep running at all, code 6 | The curve is too high at idle |
 | Cuts in corners or under braking | Oil surge. Check the oil level and the sump before raising the timeout |
 | Cuts at idle with hot oil | Curve too high at low RPM, or worn bearings or pump |
 
