@@ -92,5 +92,5 @@ The engine keeps running, but everything that uses CLT falls back to a safe valu
 
 - [Fault Codes](/Limits-And-Protections/Fault-Codes)
 - [Fan Control](/Outputs/Fan-Control)
-- [CLT RPM Limit](/Limits-And-Protections/CLT-RPM-Limit)
+- [CLT-Based RPM Limit](/Limits-And-Protections/RPM-Limit#clt-based-limit)
 - [Intake Air Temperature](/Sensors-And-Gauges/Temperature-Sensors/IAT)
