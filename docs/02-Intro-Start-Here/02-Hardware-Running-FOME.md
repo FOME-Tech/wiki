@@ -1,6 +1,6 @@
 # Hardware Running FOME
 
-import fomePNP from './Hardware-Running-FOME-imgs/Miata-FOME.png';
+import fomePNP from './Hardware-Running-FOME-imgs/Miata-FOME.jpg';
 import universal112 from '../16-Hardware/04-Base-Boards/universal112.webp'
 
 Currently there is a good amount of hardware options to choose depending on your specific needs. From simple plug and play solutions, to full wire-in universal ECU's. All under the same ecosystem and pretty similar architecture.
@@ -28,7 +28,7 @@ This is Ideal for Custom Wiring Harnesses, complex engine swaps,  or peope willi
 
 <img src={fomePNP} alt="fomepnp" style={{width:'100%', height:'auto', aspectRatio: '14/9', objectFit:'cover', objectPosition:'0 45%'}} />
 
-[FOMEPnP](Hardware-Running-FOME-imgs/Miata-FOME.png)
+[FOMEPnP](Hardware-Running-FOME-imgs/Miata-FOME.jpg)
 _Offered and Supported by Third Parties._  Often Fully assembled solutions unless stated otherwise. Either Brain + Baseboard or Custom All-in-One boards with OEM connector for several makes and models. Some of them include housing/enclosure. And others are meant to replace the OEM ECU PCB inside of the original ECU case.
 
 - Mazda:

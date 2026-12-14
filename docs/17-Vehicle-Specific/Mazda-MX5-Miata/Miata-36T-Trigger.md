@@ -36,7 +36,7 @@ The new trigger wheel can go on to the engine in two orientations, correctly and
 
 ![image](36T-trigger/trig4.png)
 
-![image](36T-trigger/trig5.png)
+![image](36T-trigger/trig5.jpg)
 
 If installing an ATI damper and trigger wheel or a Fluiddampr, consult the manual as the installation has several additional steps which include bolting the trigger wheel to the aftermarket crankshaft pulley damper. In the case of a Fluiddampr, the orientation of the Mazda 323 trigger wheel will be identical to installation onto a stock pulley.
 
