@@ -43,7 +43,7 @@ To make images work, the images need to be in the same folder as the .md file yo
 
 ### Prerequisites for local test
 
-- [Node.js](https://nodejs.org/en/download/) version 18 or above:
+- [Node.js](https://nodejs.org/en/download/) version 24 or above:
   - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
 
 ### Run Docusaurus locally by
