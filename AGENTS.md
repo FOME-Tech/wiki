@@ -27,6 +27,7 @@ it isn't there, ask where it is. Don't write behaviour from memory or from other
 These files aren't in git. `npm start` and `npm run build` create them, so don't edit or commit them:
 
 - `src/data/FOME_CAN_verbose.dbc` and `src/data/fome.d.lua` are downloaded from fome-fw. Make changes there.
+- `docs/13-CAN/_messages.md` is generated from `FOME_CAN_verbose.dbc`.
 - `docs/14-Lua/02-Function-Reference.md` is generated from `fome.d.lua`. Don't describe individual Lua functions
   elsewhere: link to it. `docs/14-Lua/01-Lua-Scripting.md` is the handwritten guide.
 

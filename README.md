@@ -65,7 +65,7 @@ Two parts of the wiki are generated from files in the firmware repo, so make cha
 - The tables on the [CAN page](https://wiki.fome.tech/CAN/), from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc).
 - The [Lua Function Reference](https://wiki.fome.tech/Lua/Function-Reference/), from [fome.d.lua](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/lua/fome.d.lua).
 
-`npm start` and `npm run build` download the latest versions, so neither the files nor the generated page are in git. Without an internet connection, they use the last download.
+`npm start` and `npm run build` download the latest versions and generate the pages, so none of it is in git. Without an internet connection, they use the last download.
 
 To see a firmware change on the wiki before it's merged, use its branch name:
 
