@@ -41,6 +41,7 @@
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
     "@types/node": "^24",
+    "docusaurus-plugin-llms": "^0.7.0",
     "markdownlint-cli": "^0.50.1",
     "typescript": "^7.0.2"
   },

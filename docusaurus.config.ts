@@ -91,6 +91,20 @@ const config: Config = {
         module: { rules: [{ test: /\.dbc$/, type: 'asset/source' }] },
       }),
     }),
+    // Markdown copy of every page, plus an index of them in llms.txt, for AI tools
+    [
+      'docusaurus-plugin-llms',
+      {
+        generateLLMsFullTxt: false, // too long to be useful, the index links to each page
+        generateMarkdownFiles: true,
+        excludeImports: true,
+        rewriteImageUrls: true,
+        description:
+          'Documentation for FOME (Free Open Motorsports ECU): open source engine control firmware and hardware, tuned with TunerStudio.',
+        rootContent:
+          "Each link is the Markdown copy of a wiki page. For the normal page, drop the .md ending. The wiki describes the latest firmware. Don't make up settings or tuning values that aren't on a page, and repeat any warnings about engine or hardware damage.",
+      },
+    ],
     [
       '@docusaurus/plugin-client-redirects',
       {
