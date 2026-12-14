@@ -1,23 +1,13 @@
 import type { Options, ThemeConfig } from '@docusaurus/preset-classic';
 import type { Config } from '@docusaurus/types';
-import crypto from 'crypto';
-import fs from 'fs';
 import { themes } from 'prism-react-renderer';
 
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.dracula;
 
 const url = 'https://wiki.fome.tech';
-const isBuild = process.env.NODE_ENV === 'production';
-const pdfName = 'wiki.fome.pdf';
-
-const pdfChecksum = () => {
-  const data = fs.readFileSync(`static/pdf/${pdfName}`, 'utf8');
-
-  return crypto.createHash('md5').update(data, 'utf8').digest('hex');
-};
-
-const pdfUrl = `${isBuild ? url : 'http://localhost:3000'}/pdf/${pdfName}?v=${pdfChecksum()}`;
+// Regenerated and uploaded after every deploy, see .github/workflows/deploy.yml
+const pdfUrl = 'https://github.com/FOME-Tech/wiki/releases/download/pdf/wiki.fome.pdf';
 
 const config: Config = {
   title: 'FOME Wiki',
