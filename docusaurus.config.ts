@@ -84,13 +84,6 @@ const config: Config = {
   ],
 
   plugins: [
-    // Import .dbc files as plain text (used by src/components/DbcViewer.tsx)
-    () => ({
-      name: 'dbc-source',
-      configureWebpack: () => ({
-        module: { rules: [{ test: /\.dbc$/, type: 'asset/source' }] },
-      }),
-    }),
     // Markdown copy of every page, plus an index of them in llms.txt, for AI tools
     [
       'docusaurus-plugin-llms',
