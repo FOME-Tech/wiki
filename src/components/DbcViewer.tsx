@@ -1,25 +1,10 @@
 import { Dbc } from 'candied';
-import type { DbcData } from 'candied/lib/dbc/Dbc';
-import { dbcReader } from 'candied/lib/filesystem/DbcWebFs';
-import { useEffect, useState } from 'react';
 import fomeDbcFileRaw from '../data/FOME_CAN_verbose.dbc';
 
+// Parsed at module level, so the tables are part of the static HTML (needed for search and the PDF)
+const dbcData = new Dbc().load(fomeDbcFileRaw);
+
 const DbcViewer = () => {
-  const [dbcData, setDbcData] = useState<DbcData>();
-
-  useEffect(() => {
-    const dbc = new Dbc();
-
-    dbcReader(new File([fomeDbcFileRaw], 'file.dbc'), (content) => {
-      const data = dbc.load(content);
-      setDbcData(data);
-    });
-  }, []);
-
-  if (!dbcData) {
-    return <span>Loading...</span>;
-  }
-
   return (
     <div>
       {Array.from(dbcData.messages.values())
