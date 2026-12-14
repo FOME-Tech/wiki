@@ -1,6 +1,6 @@
 # KaN (CAN) Gauge Miata Installation
 
-![image](<Miata-KaN/kanphoto1.png>)
+![image](<Miata-KaN/kanphoto1.jpg>)
 
 Product description and purchase link: [BMM KaN Multi Fit CAN Gauge](https://www.beermoneymotorsports.com/products/kan-gauge-for-rusefi).
 
@@ -68,23 +68,23 @@ For those with NB1s, no spare harness, or who don't want to wait in on contacts 
 
 Remove the screws on the plastic on the underside of the steering column then unclip the top and bottom plastic halves around the indicators. Next lightly pull back on the plastic dash surround directly towards the steering wheel until it unclips. Be careful as it can be quite stuck and is known to crack. Next, unclip the three large plastic connectors on the back of the dash cluster. The four screws holding in the cluster can then be removed and the entire cluster should come free.
 
-![image](<Miata-KaN/dashscrews.png>)
+![image](<Miata-KaN/dashscrews.jpg>)
 
 ### Route the CAN wires through the car to the gauge cluster
 
 Use of a cable snake may help in the case you need to route the wires from the passenger footwell to the gauge cluster. In the image below, the wires have been routed through to the cluster but the wires have a 5 pin connector attached. This is to allow the two can wires, power wires and button to be disconnected from the car if the cluster needs to be removed in the future. There is nothing wrong with hardwiring all the connections if you plan on never modifying the wiring in the future.
 
-![image](<Miata-KaN/kanwiringdash.png>)
+![image](<Miata-KaN/kanwiringdash.jpg>)
 
 ### Dissasemble the dash
 
 Be careful with this as it is easy to break the tabs. Start by pushing each of the clear plastic tabs downwards until unclipped and gradually work your way around the dash doing this, each time push the tabs further out until the entire clear cover can be removed.
 
-![image](<Miata-KaN/plastic cover.png>)
+![image](<Miata-KaN/plastic cover.jpg>)
 
 Next repeat with the black plastic tabs until the black cluster surround can be entirely removed.
 
-![image](<Miata-KaN/opencluster.png>)
+![image](<Miata-KaN/opencluster.jpg>)
 
 ### Unscrew gauge to be removed 
 
@@ -100,7 +100,7 @@ If printing your own gauge pod such as this [custom designed KaN Gauge Mount by 
 
 The gauges may either screw into the cluster like the oil pressure gauge does or they may press fit like Josh's gauge design. In the case of a press fit, power the gauge on before gluing it into place to ensure it is angled correctly so the text is horizontal. The image below shows Josh's gauges installed into the back of the dash.
 
-![image](<Miata-KaN/installedgauges.png>)
+![image](<Miata-KaN/installedgauges.jpg>)
 
 Whichever way you do the wiring, make sure to label the wires or you'll forget which black wire is which.
 

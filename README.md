@@ -60,9 +60,25 @@ Every push to `master` deploys the wiki and then regenerates the PDF. The same w
 
 ### CAN DBC
 
-The tables on the [CAN page](https://wiki.fome.tech/CAN/) are generated from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc) in the firmware repo. Each deploy downloads the current version, so make changes there, not here.
+The tables on the [CAN page](https://wiki.fome.tech/CAN/) are generated from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc) in the firmware repo, so make changes there, not here.
 
-The copy in [src/data](/src/data/FOME_CAN_verbose.dbc) is only used for local and preview builds, and can be older than the live one.
+`npm start` and `npm run build` download the latest version and generate the tables, so neither is in git. Without an internet connection, they use the last download.
+
+To see a firmware change on the wiki before it's merged, use its branch name:
+
+```bash
+FOME_FW_REF=my-branch npm start
+```
+
+### Link check
+
+A build fails on broken links within the wiki. Links from TunerStudio to the wiki, and from the wiki to other websites, are checked weekly by [check-links.yml](/.github/workflows/check-links.yml), which lists broken ones in a GitHub issue. To run the check locally:
+
+```bash
+node scripts/checkLinks.js
+```
+
+Some shops block automated requests, so their links show as "unknown".
 
 ### Generate PDF
 

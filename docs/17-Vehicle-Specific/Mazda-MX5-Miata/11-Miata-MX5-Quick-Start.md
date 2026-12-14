@@ -26,13 +26,13 @@ The stock ECU location for a Miata will be in one of three spots depending on th
 
 The ECU can be found above the pedals, next to the steering column.
 
-![image](Miata-MX5-Quick-Start-Images/pedalecu.png)
+![image](Miata-MX5-Quick-Start-Images/pedalecu.jpg)
 
 ### 90-93 Left Hand Drive NA and Right Hand Drive NA/NB
 
 The ECU can be found under the carpet in the passenger side footwell. To access this, the carpet needs to be unhooked from the vertical trim piece on the edge closest to the passenger door. Removing this trim piece can also simplify access. The ECU kick plate will also need to be removed after taking off the five 10mm nuts and bolts holding it in place.
 
-![image](Miata-MX5-Quick-Start-Images/passecu.png)
+![image](Miata-MX5-Quick-Start-Images/passecu.jpg)
 
 ### 94-97 Right Hand Drive NA
 
@@ -58,7 +58,7 @@ Look around the intake manifold for any spare vacuum ports that lie after the th
 
 Like the oxygen sensor, feed the line through the bung in the firewall to the ECU. If you have a 4mm barb joiner, connect the vacuum line to the vacuum line protruding from the BMM ECU case. If you do not have a barb joiner, open up the BMM ECU case with a philips head and feed the vacuum line through the case. Mock up the position of the case in the car before cutting the vacuum line to length. Pull the vacuum line onto the MAP sensor on the ECU (the sensor with the nipple on it pictured below) and optionally fasten it with a small cable tie. The ECU can now be put back into its case.
 
-![image](Miata-MX5-Quick-Start-Images/map2.png)
+![image](Miata-MX5-Quick-Start-Images/map2.jpg)
 
 Using the MAP line combined with an intake air temperature (IAT) sensor, the BMM ECU can run the car using what is known as speed-density air metering. This means that you can unplug the mass air flow (MAF) sensor or the air flow meter (AFM) for the NA 1.6L vehicles. Removing these sensors and replacing them with a pod filter directly to the intake can even result in a fractional power increase from the reduction in intake restriction.
 
@@ -68,7 +68,7 @@ The NA6 1.6L vehicles which use an AFM instead of a MAF require a few additional
 
 The first step is to disconnect the factory TPS sensor. **This is very important or it will cause a short circuit later.**. The TPS sensor location is shown in the image below.
 
-![image](Miata-MX5-Quick-Start-Images/tps.png)
+![image](Miata-MX5-Quick-Start-Images/tps.webp)
 
 The BMM ECUs for this vehicle include a KIA TPS and adapter. The KIA TPS will plug straight to the OEM TPS plug without any additional wiring. If using another variable TPS that requires re-wiring, the NA6 TPS connector pinout is as follows:
 

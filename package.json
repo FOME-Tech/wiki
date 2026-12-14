@@ -4,8 +4,11 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
+    "prestart": "npm run firmware-data",
     "start": "docusaurus start --host 0.0.0.0",
+    "prebuild": "npm run firmware-data",
     "build": "docusaurus build",
+    "firmware-data": "node scripts/downloadFirmwareFiles.js && node scripts/generateCanTables.js",
     "lint": "npm run lint:biome && npm run lint:ts && npm run lint:links && npm run lint:md",
     "lint:code": "npm run lint:biome && npm run lint:ts",
     "lint:fix": "biome check --write .",
@@ -41,6 +44,7 @@
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
     "@types/node": "^24",
+    "docusaurus-plugin-llms": "^0.7.0",
     "markdownlint-cli": "^0.50.1",
     "typescript": "^7.0.2"
   },

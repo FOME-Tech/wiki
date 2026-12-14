@@ -34,6 +34,8 @@ For a basic introduction to the Lua language itself, see the [Lua reference manu
 - The Lua interpreter will trigger an error if there is a mistake in the program: check the FOME Console to see errors and script output.
 - Very deeply nested code fails to load with the error `script too deeply nested`. Use `elseif` rather than `else if` for long chains of conditions, as each `else if` nests another level, and split very long `..` string concatenations across several statements.
 - Index conventions vary by function. Most `index` parameters (e.g. PWM channels, aux analog/digital, digital I/O) are 0-based, but tables, curves, Lua gauges, persistent values, and CAN bus channels are 1-based, matching their numbering in TunerStudio. Each function's documentation calls out the correct range.
+- Of Lua's standard libraries, only `math` is available. Functions such as `pairs`, `ipairs`, `type`, `tostring`, `string.format` and `table.insert` don't exist on the ECU, and calling one is an error. `print` is FOME's own version and takes a single value.
+- Index conventions vary by function. Most `index` parameters (e.g. PWM channels, aux analog/digital, digital I/O) are 0-based, but tables, curves, Lua gauges, persistent values, and CAN bus channels are 1-based, matching their numbering in TunerStudio. The exception is the `bus` passed to [CAN receive callbacks](#can-bus), which is 0-based. Each function's documentation calls out the correct range.
 
 ## Writing Your Script
 
@@ -244,26 +246,30 @@ Stores the given value to the persistent index specified. Persistent values are 
 
 #### `Timer`
 
-`Timer` is a Lua type that keeps track of elapsed seconds. The timer does not initialize to a reset state; instead it
-initializes to a "foreverish" value.
+`Timer` is a Lua type that keeps track of elapsed seconds, up to about 1070 seconds (just under 18 minutes). After that
+it stays at the maximum. A new timer starts at that maximum, not at zero, until you call `reset`.
 
 ```lua
 timer = Timer.new()
+timer:reset()
+seconds = timer:getElapsedSeconds()
 ```
+
+Call the methods below on your own timer, with a colon.
 
 ##### `Timer.new()`
 
 |*no parameters*|
 |--|
 
-##### `Timer.getElapsedSeconds()`
+##### `timer:getElapsedSeconds()`
 
 Returns the number of seconds since the timer was last reset.
 
 |*no parameters*|
 |--|
 
-##### `Timer.reset()`
+##### `timer:reset()`
 
 Resets the timer to begin counting from zero.
 
@@ -276,11 +282,14 @@ Resets the timer to begin counting from zero.
 
 $$u(t) = K_\text{p} e(t) + K_\text{i} \int_0^t e(\tau) \,\mathrm{d}\tau + K_\text{d} \frac{\mathrm{d}e(t)}{\mathrm{d}t}$$
 
-The implementation automatically tracks the time delta between `Pid.get` invocations.
+The implementation automatically tracks the time delta between `pid:get` invocations.
 
 ```lua
 pid = Pid.new(1.5, 0.2, 0.1, -80, 80)
+output = pid:get(target, input)
 ```
+
+Call the methods below on your own controller, with a colon.
 
 ##### `Pid.new(kp, ki, kd, min, max)`
 
@@ -292,7 +301,7 @@ pid = Pid.new(1.5, 0.2, 0.1, -80, 80)
 |`min`|float|The minimum output value of the PID control; output is limited above this value.|
 |`max`|float|The maximum output value of the PID control; output is limited below this value.|
 
-##### `Pid.get(target, input)`
+##### `pid:get(target, input)`
 
 Retrieves the PID controller's output given the target setpoint and the output of the process or system the PID is controlling.
 
@@ -301,7 +310,7 @@ Retrieves the PID controller's output given the target setpoint and the output o
 |`target`|float|The target setpoint of the PID controller.|
 |`input`|float|The output of the process or system that is feedback to the PID controller.|
 
-##### `Pid.setOffset(offset)`
+##### `pid:setOffset(offset)`
 
 Sets the amount to statically bias the PID controller output by.
 
@@ -309,7 +318,7 @@ Sets the amount to statically bias the PID controller output by.
 |-:|--|:-|
 |`offset`|float|The amount to add to the computed PID controller output.|
 
-##### `Pid.reset()`
+##### `pid:reset()`
 
 Resets the PID controller.
 
@@ -393,12 +402,12 @@ Returns the physical value of an MCU pin by its name.
 
 #### `setLuaGauge(index, value)`
 
-Sets the given Lua gauge to the provided value. Currently two Lua gauges are supported: indices 1 and 2.
+Sets the given Lua gauge to the provided value. There are eight Lua gauges: indices 1 through 8.
 This can also be accomplished by using [the Lua `Sensor` interface](#sensor), but `setLuaGauge` is more convenient to use.
 
 |parameter|type|description|
 |-:|--|:-|
-|`index`|integer|The index of the Lua gauge to set.|
+|`index`|integer|The index of the Lua gauge to set; 1 through 8.|
 |`value`|number|The value to set the Lua gauge to.|
 
 ### Sensors
@@ -439,7 +448,10 @@ write or the configured timeout expires (initially 100 milliseconds), at which p
 
 ```lua
 sensor = Sensor.new("OilPressure")
+sensor:set(350)
 ```
+
+Call the methods below on your own sensor, with a colon.
 
 ##### `Sensor.new(name)`
 
@@ -447,7 +459,7 @@ sensor = Sensor.new("OilPressure")
 |-:|--|:-|
 |`name`|string|The name of the sensor to control; see [`sensor_type.h`](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/sensors/sensor_type.h#L18).|
 
-##### `Sensor.set(value)`
+##### `sensor:set(value)`
 
 Sets the controlled sensor's value as provided.
 
@@ -455,7 +467,7 @@ Sets the controlled sensor's value as provided.
 |-:|--|:-|
 |`value`|float|The value to set the controlled sensor to.|
 
-##### `Sensor.setRedundant(isRedundant)`
+##### `sensor:setRedundant(isRedundant)`
 
 Sets the redundancy-aspect of the controlled sensor.
 
@@ -463,7 +475,7 @@ Sets the redundancy-aspect of the controlled sensor.
 |-:|--|:-|
 |`isRedundant`|boolean|Whether or not the controlled sensor is redundant.|
 
-##### `Sensor.setTimeout(timeoutMs)`
+##### `sensor:setTimeout(timeoutMs)`
 
 Sets the timeout for the controlled sensor's stored-value.
 
@@ -471,7 +483,7 @@ Sets the timeout for the controlled sensor's stored-value.
 |-:|--|:-|
 |`timeoutMs`|integer|How long the controlled sensors value is valid for, in milliseconds.|
 
-##### `Sensor.invalidate()`
+##### `sensor:invalidate()`
 
 Invalidates the controlled sensor's stored-value.
 
@@ -540,13 +552,14 @@ for how the inputs are combined.
 |*no parameters*|
 |--|
 
-#### `setBrakePedalState(isUp)`
+#### `setBrakePedalState(isPressed)`
 
-Use `setBrakePedalState` to tell FOME about a CAN-based brake pedal.
+Use `setBrakePedalState` to tell FOME about a CAN-based brake pedal. It is only used when no brake pedal pin is
+configured and FOME isn't already reading the brake pedal from CAN itself.
 
 |parameter|type|description|
 |-:|--|:-|
-|`isUp`|boolean|Whether the brake pedal is up or not.|
+|`isPressed`|boolean|`true` when the brake pedal is pressed; `false` when it is released.|
 
 #### `setAcRequestState(isRequested)`
 
@@ -696,7 +709,7 @@ Returns the current logical state (on/off) of the primary fan relay output.
 
 Returns the cylinder airmass (in grams) computed by the specified airmass model. If no argument is supplied, the
 currently-configured fuel algorithm is used. Valid model values match the `engine_load_mode_e` enum in
-`rusefi_enums.h`: `1` = real MAF, `2` = alpha-N (TPS), `3` = Lua.
+`rusefi_enums.h`: `0` = speed density, `1` = real MAF, `2` = alpha-N (TPS), `3` = Lua.
 
 |parameter|type|description|
 |-:|--|:-|
@@ -722,9 +735,9 @@ Resets the trip odometer to zero.
 
 #### `stopEngine()`
 
-Schedules an orderly engine stop: ignition and injection are cut and the firmware records the shutdown reason as
-Lua-initiated. Useful for safety interlocks (e.g. oil pressure loss, overtemp) where the script wants to bring the
-engine down rather than just cut a single output.
+Stops the engine by cutting fuel for 5 seconds. Useful for safety interlocks (e.g. oil pressure loss, overtemp) where
+the script wants to bring the engine down. Each call starts the 5 seconds again, so keep calling it for as long as the
+engine must stay off.
 
 |*no parameters*|
 |--|
@@ -765,7 +778,8 @@ index 2 and higher.
 
 The `canRxAdd` and `canRxAddMask` functions are available in various forms with differing number and types of
 parameters. They are conceptually the same, with `canRxAddMask` providing an extra argument to filter specific frames
-by a bit-mask. Currently, FOME allows for up to 48 different CAN frame reception filters, and will issue an error when
+by a bit-mask. A frame passes when its CAN ID, combined with the mask by a bitwise AND, equals the filter's `id`, so
+`id` must not contain any bits that aren't in the mask. Currently, FOME allows for up to 48 different CAN frame reception filters, and will issue an error when
 attempting to add more filters than the limit (*`OBD_PCM_Processor_Fault`: Too many Lua CAN RX filters*).
 
 When not using the forms of `canRxAdd` and `canRxAddMask` with a `callback` argument, FOME will invoke the global
@@ -776,16 +790,22 @@ The `callback` argument and `onCanRx` function is expected to be a Lua function 
 
 |parameter|type|description|
 |-:|--|:-|
-|`bus`|integer|The CAN bus index the frame was received on.|
+|`bus`|integer|The CAN bus the frame was received on, counting from 0: `0` is bus 1 and `1` is bus 2.|
 |`id`|integer|The CAN ID of the received frame.|
 |`dlc`|integer|The received CAN frame's data length.|
-|`data`|integer table|The received CAN frame's data; an integer table from index 0 through (`dlc` - 1).|
+|`data`|integer table|The received CAN frame's data; an integer table from index 1 through `dlc`.|
+
+:::warning
+The `bus` passed to a callback counts from 0, but `canRxAdd`, `canRxAddMask` and `txCan` count from 1. To reply on the
+bus a frame came from, use `txCan(bus + 1, ...)`.
+:::
 
 A script using the `canRxAdd`/`canRxAddMask` functions might look as follows:
 
 ```lua
 function onCanRx(bus, id, dlc, data)
     -- Do things with received CAN frame data!
+    firstByte = data[1]
 end
 
 function handleSpecialCanRx(bus, id, dlc, data)
@@ -795,8 +815,8 @@ end
 -- data handled in global onCanRx function
 canRxAdd(1, 0x55)
 
--- data handled in special callback function
-canRxAddMask(2, 0x40, 0x94, handleSpecialCanRx)
+-- data handled in special callback function, for IDs 0x40 through 0x4F
+canRxAddMask(2, 0x40, 0x7F0, handleSpecialCanRx)
 ```
 
 #### `canRxAdd(bus, id, callback)`
@@ -846,6 +866,7 @@ passes the filter.
 |-:|--|:-|
 |`bus`|integer|The CAN bus to add the reception frame filter for.|
 |`id`|integer|The CAN ID to add the reception frame filter for.|
+|`mask`|integer|The bits of the received CAN ID to compare with `id`.|
 |`callback`|function|The function to invoke when a received CAN frame passes the added filter.|
 
 #### `canRxAddMask(bus, id, mask)`
@@ -856,6 +877,7 @@ Adds a CAN frame reception filter, filtering by CAN bus and CAN ID.
 |-:|--|:-|
 |`bus`|integer|The CAN bus index to add the reception frame filter for.|
 |`id`|integer|The CAN ID to add the reception frame filter for.|
+|`mask`|integer|The bits of the received CAN ID to compare with `id`.|
 
 #### `canRxAddMask(id, mask, callback)`
 
@@ -865,6 +887,7 @@ when a CAN frame passes the filter.
 |parameter|type|description|
 |-:|--|:-|
 |`id`|integer|The CAN ID to add the reception frame filter for.|
+|`mask`|integer|The bits of the received CAN ID to compare with `id`.|
 |`callback`|function|The function to invoke when a received CAN frame passes the added filter.|
 
 #### `canRxAddMask(id, mask)`
@@ -874,6 +897,7 @@ Adds a CAN frame reception filter, filtering by CAN ID on all CAN buses.
 |parameter|type|description|
 |-:|--|:-|
 |`id`|integer|The CAN ID to add the reception frame filter for.|
+|`mask`|integer|The bits of the received CAN ID to compare with `id`.|
 
 #### `enableCanTx(isEnabled)`
 
@@ -895,8 +919,28 @@ Transmits a CAN frame on the specified CAN bus, with the supplied CAN ID and dat
 |-:|--|:-|
 |`bus`|integer|The CAN bus index to transmit the frame on.|
 |`id`|integer|The CAN ID to transmit with the frame.|
-|`isExtended`|integer|Whether to transmit a standard (11-bit ID) or extended (29-bit ID) CAN frame.|
-|`data`|integer table|The data to transmit with the CAN frame.|
+|`isExtended`|integer|`0` for a standard (11-bit ID) frame, `1` for an extended (29-bit ID) frame. Passing `true` or `false` is an error.|
+|`data`|integer table|The data to transmit with the CAN frame, up to 8 bytes.|
+
+:::note
+
+`txCan` reads `data` from index 1 and stops at the first empty element, which sets the length of the frame. If you only fill some of the bytes, start with a table that has a value for every byte. Otherwise the frame is cut short, or sent with no data at all, without an error.
+
+:::
+
+```lua
+-- Right: all 8 bytes have a value, then bytes 3 and 8 are changed
+data = { 0, 0, 0, 0, 0, 0, 0, 0 }
+data[3] = 90
+data[8] = 50
+txCan(1, 0x203, 0, data) -- sends 8 bytes
+
+-- Wrong: data[1] is empty, so the frame has no data
+data = {}
+data[3] = 90
+data[8] = 50
+txCan(1, 0x203, 0, data) -- sends 0 bytes
+```
 
 ### Launch Control
 
@@ -906,11 +950,13 @@ Transmits a CAN frame on the specified CAN bus, with the supplied CAN ID and dat
 `setSparkSkipRatio` is only included in builds of FOME with launch control support enabled.
 :::
 
-Sets the target ratio of ignition events to be skipped (suppressed) by the soft spark limiter. A value of 0 fires every spark; 1.0 skips every spark.
+Sets how often the soft spark limiter skips a spark. A value of 0 fires every spark. The limiter never skips two sparks in a row, so the most it can do is skip every other spark, which happens at 0.5 and above.
+
+Below 0.5, sparks are skipped at random, and the share skipped is higher than the ratio: 0.1 skips about 17 % of sparks and 0.25 about 33 %.
 
 |parameter|type|description|
 |-:|--|:-|
-|`ratio`|float|The target spark-skip ratio, in the range 0.0 to 1.0.|
+|`ratio`|float|The target spark-skip ratio, from 0.0 to 0.5. Higher values act the same as 0.5.|
 
 ### Crankshaft Position Input
 

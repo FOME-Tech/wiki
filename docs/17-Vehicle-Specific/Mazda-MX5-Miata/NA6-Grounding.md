@@ -8,11 +8,11 @@ Grounding sensors directly to the ECU rather than the chassis provides numerous 
 
 There is a stud coming off the intake manifold below the fuel rail, holding a P clamp for the wire harness with a connector to the Cam Angle Sensor. This is where a pair of grounds meet on a round ring terminal: one being a chassis ground (black), the other being an ECU ground (black and green). The black and green wire must be cut from this ring terminal and isolated. The location of this wire is shown in the images below:
 
-![image](<NA6 ECU Gnding/Picture1.png>)
+![image](<NA6 ECU Gnding/Picture1.jpg>)
 
-![image](<NA6 ECU Gnding/Picture2.png>)
+![image](<NA6 ECU Gnding/Picture2.jpg>)
 
-![image](<NA6 ECU Gnding/Picture3.png>)
+![image](<NA6 ECU Gnding/Picture3.jpg>)
 
 Note: If your car's ground is different due to modifications, follow the harness from the passenger side firewall to the cam angle sensor, and the pair of grounds may have been relocated to another location. See the NA6 wiring diagram at the end of this guide for further information.
 
