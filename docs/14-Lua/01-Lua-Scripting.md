@@ -32,6 +32,7 @@ For a basic introduction to the Lua language itself, see the [Lua reference manu
 ## Conventions
 
 - The Lua interpreter will trigger an error if there is a mistake in the program: check the FOME Console to see errors and script output.
+- Very deeply nested code fails to load with the error `script too deeply nested`. Use `elseif` rather than `else if` for long chains of conditions, as each `else if` nests another level, and split very long `..` string concatenations across several statements.
 - Index conventions vary by function. Most `index` parameters (e.g. PWM channels, aux analog/digital, digital I/O) are 0-based, but tables, curves, Lua gauges, persistent values, and CAN bus channels are 1-based, matching their numbering in TunerStudio. Each function's documentation calls out the correct range.
 
 ## Writing Your Script
