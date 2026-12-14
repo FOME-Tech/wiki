@@ -57,7 +57,7 @@ When the sensor is failed:
 | Feature | Behaviour |
 | --- | --- |
 | Low oil pressure protection (pressure vs RPM table) | Assumes pressure is fine, so it will not cut fuel |
-| Minimum pressure after start | Doesn't cut fuel. The check only cuts when a working sensor shows no pressure 5 seconds after the engine starts |
+| Minimum oil pressure after start | Doesn't cut fuel. The check only cuts when a working sensor shows no pressure 5 seconds after the engine starts |
 | CAN dash | Reports 0 |
 | Verbose CAN | Reports -1 |
 | General purpose PWM using oil pressure as an axis | Uses its error duty |
@@ -65,7 +65,7 @@ When the sensor is failed:
 | **Oil Pressure** gauge and log | Reads 0 |
 
 :::warning
-Neither oil pressure protection can act without a working sensor. A dead sensor leaves the engine unprotected, so watch for the sensor's fault codes.
+Neither oil pressure protection can act on a failed sensor. Unless **Oil pressure source** is set to **Switch**, a dead sensor leaves the engine unprotected, so watch for the sensor's fault codes.
 :::
 
 ## Troubleshooting
@@ -75,7 +75,7 @@ Neither oil pressure protection can act without a working sensor. A dead sensor 
 | Reads 0 and **Raw Oil Pressure** near 0 V, P0522 | Signal shorted to ground, sensor unpowered, or wrong input channel |
 | Reads 0 and **Raw Oil Pressure** near 5 V, P0523 | Signal open circuit or shorted to 5 V |
 | Pressure reads correctly at idle but faults at high pressure | Calibration pressures are lower than the pressure the engine produces |
-| Engine stops 5 seconds after starting | **Minimum pressure after start** set above what the engine makes, or real low oil pressure |
+| Engine stops 5 seconds after starting | **Minimum oil pressure after start** set above what the engine makes, or real low oil pressure |
 | Reads a constant offset | Calibration points don't match the sensor |
 
 ## Related

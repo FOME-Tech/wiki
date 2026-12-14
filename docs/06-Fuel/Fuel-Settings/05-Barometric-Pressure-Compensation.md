@@ -27,7 +27,7 @@ The table's axes are barometric pressure in kPa and RPM. Between cells the ECU i
 ## Setup
 
 1. Make sure a baro value is available. See [Barometric Pressure](/Sensors-And-Gauges/Pressure-Sensors/Barometric).
-2. Leave the table at 1.00 until you have logs from different altitudes or weather.
+2. Choose starting values. With Alpha-N, use the ones in [Air temperature and altitude](/Fuel/Fuel-Algorithms/AlphaN#air-temperature-and-altitude). With speed density, leave the table at 1.00 until you have logs from different altitudes or weather. With MAF, leave it at 1.00 and stop here.
 3. Compare air-fuel ratio against barometric pressure at the same load and RPM, and add corrections where it shifts.
 
 ## Checking it works

@@ -8,7 +8,7 @@ Settings are under **Fuel > Cylinder bank selection**.
 
 Closed loop fuel correction keeps up to four separate trims, one per lambda sensor: bank 1 is corrected from **Lambda 1**, bank 2 from **Lambda 2**, and so on. Each cylinder's fuel is multiplied by the trim of the bank you assign it to. Nothing else uses this setting.
 
-The bank only selects a closed loop trim. It has nothing to do with the **Fuel trim cyl** tables, which are always per cylinder: **Fuel trim cyl 3** trims cylinder 3, whatever bank it is in. See [Individual Cylinder Trim](/Fuel/Fuel-Settings/Cylinder-Fuel-Trim).
+The bank only selects a closed loop trim. It has nothing to do with the **Fuel trim cyl** tables, which are always per cylinder: **Fuel trim cyl 3** trims cylinder 3, whatever bank it is in. See [Cylinder Fuel Trims](/Fuel/Fuel-Settings/Cylinder-Fuel-Trim).
 
 A bank with no working sensor gets no closed loop correction. If you put cylinders in bank 2 but there is no **Lambda 2**, the bank 2 trim stays at 0% and those cylinders run on the VE table alone. They do not follow bank 1's trim.
 
@@ -56,6 +56,6 @@ To confirm the mapping, hold a steady cruise or idle with closed loop correction
 ## Related
 
 - [Closed Loop Fuel Correction](/Fuel/Fuel-Settings/Closed-Loop-Fuel)
-- [Individual Cylinder Trim](/Fuel/Fuel-Settings/Cylinder-Fuel-Trim)
+- [Cylinder Fuel Trims](/Fuel/Fuel-Settings/Cylinder-Fuel-Trim)
 - [Injector Configuration](/Fuel/Injectors/Injector-configuration)
 - [Wideband](/Sensors-And-Gauges/Fuel-Sensors/Wideband)

@@ -66,7 +66,7 @@ Staged injection runs a second injector per cylinder. The **Staged injection % t
 | Enabled | - | Turns fuel injection on. When off, fuel is cut and the **Injection OK** indicator shows "setting disabled" |
 | Mode | - | Simultaneous, Sequential, Batch or Single Point (see above) |
 | Alpha-N uses IAT density correction | - | Only available with the Alpha-N fuel algorithm. See [Alpha-N](/Fuel/Fuel-Algorithms/AlphaN) |
-| Override VE table load axis | - | See [Override Table Axis](/Fuel/Fuel-Settings/Override-Table-Axis) |
+| Override VE table load axis | - | See [Table Load Axis Overrides](/Fuel/Fuel-Settings/Override-Table-Axis) |
 | Override AFR table load axis | - | As above, for the target AFR table. Also changes the load axis of the staged injection table |
 | Injection phase control mode | - | Whether the injection phase table sets the end, start or centre of the pulse |
 
@@ -211,7 +211,7 @@ To tune it, hold a steady operating point with closed-loop fuel off, move the ph
 
 - [Injector Testing](/Fuel/Injectors/Injector-testing)
 - [Cylinder Bank Selection](/Fuel/Injectors/Cylinder-Bank-Selection)
-- [Cylinder Fuel Trim](/Fuel/Fuel-Settings/Cylinder-Fuel-Trim)
+- [Cylinder Fuel Trims](/Fuel/Fuel-Settings/Cylinder-Fuel-Trim)
 - [Fuel Pressure](/Sensors-And-Gauges/Fuel-Sensors/Fuel-Pressure)
 - [Injector Duty Cut](/Limits-And-Protections/Injector-Duty-Cut)
 - [Cranking Fuel](/Cranking-Control/Cranking-Fuel)

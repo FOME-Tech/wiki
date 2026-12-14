@@ -1,19 +1,72 @@
-# Individual Cylinder Trim  
+# Cylinder Fuel Trims
 
-Every cylinder is slightly different from one another. Individual cylinder fuel trim tables allow the ECU to adjust fueling on a per-cylinder basis to correct for airflow and combustion differences between cylinders. These differences can be caused by intake manifold design, injector variation, or uneven cooling. By applying small fuel corrections to each cylinder, the system improves air–fuel balance, combustion stability, and overall engine smoothness. This results in more consistent power delivery and reduced knock and emissions.
+Cylinders don't all get the same air and fuel. Manifold design, injector variation and uneven cooling leave some richer or leaner than others. Cylinder fuel trims add or remove a percentage of fuel on one cylinder at a time, to even them out. Use them only once the VE table is tuned and you have measured a difference between cylinders.
 
-## How to determine which cylinder needs trimming
+The tables are under **Fuel > Cylinder fuel trims**, one per cylinder.
 
-Which cylinder needs trimming is identified by comparing how evenly each cylinder is combusting relative to the others. Common ways to determine this include:
+## How it works
 
-- Exhaust gas temperature (EGT) per cylinder: A hotter cylinder is often running lean; a cooler one may be rich or misfiring. Connecting EGT probes to each runner will allow for comparison between the cylinders.
+Each cylinder's fuel is multiplied by its own trim, looked up by RPM and fuel load. A value of +5 gives that cylinder 5% more fuel, and -5 gives it 5% less. The trim also applies while cranking.
 
-- Wideband O2 with cylinder balancing / sequential cutoff: Momentarily disabling or leaning each cylinder and observing RPM or lambda change—cylinders that cause a larger change are contributing more and may need trimming. For example, richening one cylinder by 10% on a 4-cyl engine should in theory result in a 2.5% overall (10%/4 cylinders) WBO2 reading increase. If it results in less of a percentage change, that cylinder is likely running lean and needs a slight trim increase.
+**Fuel trim cyl 3** is for cylinder number 3, not the third cylinder in the firing order.
 
-- Knock sensor data per cylinder: Cylinders that knock earlier are often leaner or more efficient and may need additional fuel. FOME logs the knock data for each cylinder so this can be a useful way of determining if one cylinder needs slightly more fuel added.
+### With closed loop fuel correction
 
-- Spark plug reading: Differences in color or deposits indicate relative richness or leanness.
+[Closed loop correction](/Fuel/Fuel-Settings/Closed-Loop-Fuel) trims a whole bank from one lambda sensor, and the cylinder trims multiply on top of it. The sensor only sees the bank's average, so it can't correct one cylinder. It also reacts to your trims: add 4% to one cylinder of four and the average goes about 1% rich, so closed loop takes about 1% off all four.
 
-- Torque contribution tests: some ECUs or dynos can measure how much torque drops when each cylinder is altered, revealing imbalance.
+### Injection mode
 
-The goal is to make all cylinders contribute as evenly as possible under the same operating conditions, then apply small fuel trims to correct the outliers.
+The trims only separate cylinders fully in **Sequential** mode:
+
+| Mode | Effect of the trims |
+| --- | --- |
+| Sequential | Each cylinder gets its own trim |
+| Batch | Each injector fires twice, once with its own trim and once with the trim of the cylinder 360° away in the firing order. Both get the average of the two. With firing order 1-3-4-2, +6% on cylinder 1 alone gives +3% on cylinders 1 and 4 |
+| Simultaneous, Single Point | Every cylinder gets the average of all the trims |
+
+With **Sequential** selected, the engine still runs in batch until the cam syncs. **Fuel: Injection mode** in the log shows the mode in use (1 is sequential). See [Injector Configuration](/Fuel/Injectors/Injector-configuration).
+
+## Settings
+
+| Setting | Units | Description |
+| --- | --- | --- |
+| Fuel trim cyl 1 to 12 | % | 4x4 table per cylinder, from -25 to +25. Only tables up to the configured cylinder count are shown |
+| RPM axis | RPM | Shared by all the cylinder trim tables |
+| Load axis | load | Shared by all the cylinder trim tables. Uses **Fuel: Load**: MAP with speed density, TPS with Alpha-N, cylinder filling with MAF |
+
+Changing an axis on one cylinder's table changes it for all of them. Keep both axes in ascending order.
+
+## Setup
+
+1. Tune the VE table and target lambda first, with all the trims at 0.
+2. Make sure the engine runs in **Sequential** mode, with cam sync.
+3. Set the shared RPM and load axes to cover where you measured the difference.
+4. Turn closed loop correction off while testing, so it doesn't move the other cylinders.
+5. Trim the outliers in small steps of 1 to 2%, and measure again after each change. If the cause is injector variation, expect a similar trim everywhere. If it's airflow, expect it to change with RPM and load.
+6. Keep the trims averaging about zero across each bank. If they don't, correct the VE table instead.
+
+:::warning
+Be careful removing fuel at high load. If the measurement was wrong, that cylinder runs lean where it can do the most damage.
+:::
+
+## Checking it works
+
+Repeat the measurement you used to find the difference. There's no log channel for the fuel given to each cylinder. **Fuel: Last inj pulse width** is cylinder 1 only, so it shows cylinder 1's trim and no other.
+
+**Fuel: injector duty cycle** doesn't include the trims. A cylinder with a positive trim runs at a higher duty than the log shows, so leave some margin.
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| Trimming one cylinder changes two | Running in batch. Check **Fuel: Injection mode** |
+| Trim seems to affect the wrong cylinder | Injector outputs assigned to the wrong cylinders. Check with the injector test |
+| Other cylinders go lean when you richen one | Closed loop correction reacting to the bank average |
+| One cylinder needs a very large trim | A fault, such as a blocked injector or an air leak |
+
+## Related
+
+- [Injector Configuration](/Fuel/Injectors/Injector-configuration)
+- [Cylinder Bank Selection](/Fuel/Injectors/Cylinder-Bank-Selection)
+- [Closed Loop Fuel Correction](/Fuel/Fuel-Settings/Closed-Loop-Fuel)
+- [Ignition Cylinder Trim](/Ignition/Ignition-Settings/Ignition-Cylinder-Trim)

@@ -98,6 +98,6 @@ Set it a little above the most your engine really fills at each RPM, or leave it
 
 ## Related
 
-- [MAF Fuelling Strategy](/Fuel/Fuel-Algorithms/MAF)
+- [MAF Air Charge](/Fuel/Fuel-Algorithms/MAF)
 - [Wall Wetting](/Fuel/Acceleration/Wall-Wetting)
 - [After-Start Enrichment](/Cranking-Control/Cranking-Fuel/After-Start-Enrichment)

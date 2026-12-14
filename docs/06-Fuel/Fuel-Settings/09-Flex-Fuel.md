@@ -1,23 +1,121 @@
-# How Flex Fuel Works in FOME  
+# Flex Fuel
 
-Flex fuel uses a sensor to determine the percentage of ethanol in the fuel lines which allows the ECU to change the fuelling to compensate for the ethanol content. The main advantage of this is the versatility to put any blend of fuel in your car from pure unleaded to pure ethanol without needing to adjust your tune \(if set up correctly\). Fortunately, setting up and tuning a flex fuel sensor isn't difficult as the ECU does most of the work for you.
+With a [flex fuel sensor](/Sensors-And-Gauges/Fuel-Sensors/Flex-Fuel-Sensor) fitted, FOME adjusts the fuelling for the ethanol content of the fuel, so you can run any blend from petrol to E100 on one tune. Most of the correction is automatic. Blend tables handle what's left, and let you add timing or boost for ethanol.
 
-## Sensor Configuration
+Set up the sensor first. The fuel settings are under **Fuel > Injection configuration**, in the **Fuel characteristics** section. The blend tables are under **Fuel > VE blend tables** and **Ignition > Ignition blend tables**.
 
-Under _Sensors > Flex Fuel Sensor_, assign the correct input pin to the sensor. Additionally the sensor will need a 12V source and a ground.
+## How it works
 
-## Fuelling Configuration
+### Stoichiometric ratio
 
-To set up the fuelling for a flex fuel sensor, your VE table should already be reasonably well tuned for unleaded petrol. In order to set up the ECU for flex fuelling, VE blend and adder tables are used to increase the fuel percentage added to the main VE table cells.
+Ethanol needs much more fuel for the same air: about 50% more by mass on E85 than on petrol. FOME handles this by changing the stoichiometric ratio with ethanol content. **Stoichiometric ratio** is the value at 0% ethanol, **E100 stoichiometric ratio** is the value at 100%, and the ECU interpolates in a straight line between them. With 14.7 and 9.0, E85 works out at about 9.9.
 
-To set up the secondary fuel stoichiometric AFR, under _Fuel > Injection Configuration_ set _E100 Stoichiometric ratio_ to 9.0 for E100 fuel. This way the ECU knows to interpolate target AFRs between the _Stochiometric ratio_ being 14.7:1 for pure unleaded and the 9.0:1 ratio for pure ethanol. Just by setting this parameter, the ECU should run reasonably on ethanol as it factors the change in stoichiometric ratio into the fuelling calculations. In the likely case that the fuelling needs a slight tweak, the VE blend tables are used.
+The target lambda doesn't change with ethanol content. The ECU multiplies it by the stoichiometric ratio to get the target AFR, then works out the fuel mass from that.
 
-To set up the blend tables, under _Fuel > VE blend tables_ open _VE blend 1_ and _VE blend 1 config_. Set the blend 1 parameter to _Ethanol \(Flex\)% and populate the table with 0% ethanol all the way up to 85% or 100% ethanol depending if you want to run a maximum of E85 or E100 respectively. Then on the bias/Y axis, stat with 0% bias at 0% ethanol and set the maximum ethanol content to 100% bias \(this may be either 85% ethanol or 100% ethanol\). Then interpolate the remaining biases between these to form a linear bias curve. The relationship is not entirely linear but it is a good starting point. Ideally once VE is tuned properly at the maximum and minimum ethanol levels, data logs can be taken for varying ethanol contents and the biases adjusted accordingly. Tuning in lambda instead of AFR makes tuning flex fuel a lot easier as the sensor will always read 1.0 when the ratio is stoichiometric regardless of the ethanol content or stoichiometric AFR.
+### VE blends
 
-To tune the _VE blend config_ table, start by setting the X axis to match the RPM in your VE table and Y axis to the MAP values. Note that the blend table is 8x8 instead of the main table which is 16x16 so the blend table will need to be more crude but that is perfectly acceptable as it doesn't need as much detail as the main VE table. Once certain your 0% ethanol main VE table is well tuned, fill the car with your maximum ethanol fuel being either E85 or E100. Pure unleaded has a stoichiometric ratio of 14.7:1 compared to E85 at 9.8:1 and E100 at 9.0:1. Keep the blend table cells all at zero and cautiously take the car for a drive to log the lambda values. If the lambda remains at your targets across all operating conditions then amazing, job done. If not, check whether the percentage difference is approximately constant across all operating conditions or if it varies significantly. If the lambda is consistently running e.g. 5% lean at 1.05 lambda when target is 1.0 lambda, increase the blend table cells by up to 5 and continue adjusting until the lambda tracks the target across most operating conditions. If you find that some operating conditions run leaner than others such as at higher loads, you can increase those cells in the blend table separately. For example, the fuel pump could start struggling to keep up under higher loads with high ethanol fuel so extra VE is needed in those bias table cells to compensate for this. Note that the blend table cell values are multiplied by the bias table values to reach the percentage that the VE value is multiplied by. e.g. if the bias is 100% for E100 and the blend value for the whole blend table is 3, all VE values will be increased by 3% by multiplying them by 1.03, not adding +3 to the VE value.
+The stoichiometric ratio corrects for chemistry only. The engine may still need a few percent more or less fuel on ethanol, for example because it cools the intake charge more, or because the injectors flow it differently (FOME uses the same injector flow for every blend). A VE blend corrects for this.
 
-## Ignition Blend Tables
+Each blend has two parts:
 
-Similarly to the VE blend tables, there are ignition blend tables which can be used in a similar manner to add or retard the timing. As ethanol cools the cylinders more than pure unleaded, usually it can run more ignition timing which is how it increases engine performance. 
+- A **blend table**, 8x8 against RPM and load, holding the correction at full ethanol, in %.
+- A **bias curve**, which sets how much of the table to apply at each ethanol content.
 
-To set up the blend tables, under _Ignition > Ignition blend tables_ open _Ignition blend 1_ and _Ignition blend 1 config_. Set the blend 1 parameter to _Ethanol \(Flex\)% and populate the table as you did for the VE blend table. For the blend table, set the load and RPM axis identically to the VE blend table. Populate the ignition blend table with the degrees of timing which you want to add to the base ignition table when running 100% ethanol. Properly tuning this table, like the base ignition will require a dyno and ideally working knock sensor. Start conservatively with 2-4 degrees of extra timing in the high load portions of the map and gradually increase. Adding 10 degrees of timing under full boost on full ethanol is not uncommon but you should be very conservative when increasing the timing as excessive detonation is what blows up engines. Like the VE blend tables, once the ignition map is tuned using E85 or E100, check for knock as you dilute the ethanol percentage and decrease the blend bias percentage if knock occurs.
+The two are multiplied together, and the result scales VE. A table value of 10 with a bias of 50% gives 5%, which multiplies VE by 1.05. It doesn't add 5 to the VE value. VE blends apply to the idle VE table too, if you use one. They have no effect with a MAF fuel strategy, which doesn't use VE.
+
+### Ignition blends
+
+Ignition blends work the same way, but the result is added to the timing in degrees. A table value of 10 with a bias of 50% adds 5°. Negative values retard.
+
+The [idle ignition table](/Idle-Control/Idle-Ignition-Table), if used, replaces the blended timing at idle, so ignition blends have no effect there.
+
+### Cranking and priming
+
+Ethanol needs much more fuel for a cold start. **Use Flex Fuel cranking table** adds a second cranking fuel curve for E85, described in [Cranking Fuel](/Cranking-Control/Cranking-Fuel). It matters most with **Fuel Source For Cranking** set to **Fixed**. That base fuel mass isn't adjusted for ethanol, so the E85 curve has to cover the whole difference.
+
+The [priming pulse](/Cranking-Control/Cranking-Fuel/Priming-Pulse) isn't adjusted for ethanol either.
+
+### Other uses
+
+**Ethanol (Flex) %** can also be a [boost control](/Air-Path/Boost-Control) blend parameter, or an axis for the [boost cut](/Limits-And-Protections/Boost-Cut) and rev limit tables.
+
+## Settings
+
+### Fuel characteristics
+
+| Setting | Units | Description |
+| --- | --- | --- |
+| Stoichiometric ratio | :1 | Ratio for fuel with no ethanol, 14.7 for petrol. With a flex sensor, don't enter the value for E10 here, because the ECU already corrects for the 10% |
+| E100 stoichiometric ratio | :1 | Ratio for pure ethanol, 9.0. Use this value even if you never go past E85 |
+| Failed flex sensor ethanol content | % | Ethanol content to assume when the sensor isn't working and there is no saved reading (see [If it fails](/Sensors-And-Gauges/Fuel-Sensors/Flex-Fuel-Sensor#if-it-fails)) |
+
+The last two are only available once a flex fuel sensor input is set.
+
+### Blend bias
+
+There are four VE blends and four ignition blends. Each has a bias page (**VE blend 1 bias**, **Ignition blend 1 bias**) and a table page (**VE blend table 1**, **Ignition blend table 1**). The table page is only available once **Blend parameter** is set.
+
+| Setting | Units | Description |
+| --- | --- | --- |
+| Apply to table | - | VE blends only. Which fuel model the blend applies to: **Speed density (MAP)** or **Alpha-N**. It must match the one you run, or the blend does nothing |
+| Blend parameter | - | Set to **Ethanol (Flex) %**. **Zero** turns the blend off |
+| Y axis override (set Zero for no override) | - | Leave at **Zero** to use the same load axis as the main table |
+| Bias curve | % | Share of the blend table to apply, at up to eight ethanol contents. Beyond the ends, the end values are used |
+
+## Setup
+
+Work in lambda, not AFR. Stoichiometric is always lambda 1.0, whatever the fuel, while the AFR for the same mixture changes with every blend.
+
+1. Set **Stoichiometric ratio** to 14.7 and **E100 stoichiometric ratio** to 9.0.
+2. Tune the main VE and ignition tables on petrol, or the lowest blend you'll use. Note the ethanol content on the gauge.
+3. In **VE blend 1 bias**, check **Apply to table**, set **Blend parameter** to **Ethanol (Flex) %**, and make a straight line: 0% bias at the ethanol content from step 2, and 100% bias at the highest you'll run.
+4. In **VE blend table 1**, set the RPM and load axes to cover the same range as the main VE table, and set every cell to 0.
+5. Fill up with your highest ethanol blend, and drive gently until the reading settles. If it isn't what you expected, move the 100% point of the bias curve to the actual reading.
+6. Log lambda against **Fuel: target lambda**, starting at light load. If lambda tracks the target, the VE blend isn't needed. If it runs 5% lean everywhere (1.05 with a target of 1.0), add about 5 to every cell. If the error is only in some areas, change only those cells. Leave the main VE table alone, and don't run VE autotune on it, or you'll undo your petrol tune.
+7. Set up **Ignition blend 1 bias** with the same bias curve, and set **Ignition blend table 1** to the timing to add at full ethanol. Start with 2 to 4° in the high load cells, then work up in small steps on a dyno, ideally with knock detection. Heavily boosted engines can end up with 10° or more, but don't start there.
+8. Run some blends in between. The real relationship isn't quite linear, so adjust the bias curve where lambda drifts off target. Check for knock as the ethanol content drops, and lower the ignition bias at that blend if you find any.
+9. If cold starts get worse with ethanol, set up the E85 [cranking curve](/Cranking-Control/Cranking-Fuel).
+
+:::warning
+
+Always tune the main ignition table for petrol and use the blend to add timing for ethanol, never the other way round. If the flex sensor fails, the blends turn off and the engine runs on the main tables alone. With the tables the other way round, that could mean ethanol timing on petrol.
+
+:::
+
+:::warning
+
+Ethanol needs a lot more from the injectors and fuel pump. If the mixture only goes lean at high load, check fuel pressure and injector duty cycle before adding fuel in the blend table. Adding VE hides a pump or injector that has run out of flow, and doesn't fix it. [Injector Duty Cut](/Limits-And-Protections/Injector-Duty-Cut) protects against the injectors running out.
+
+:::
+
+## Checking it works
+
+| Channel | What to expect |
+| --- | --- |
+| Flex Ethanol % | Ethanol content from the sensor |
+| Fuel: Stoich ratio | Falls from 14.7 towards 9.0 as ethanol content rises. This is the value the ECU is using, so if the sensor has failed it shows the saved ethanol content's ratio |
+| veBlendBias 1, veBlendOutput 1 | Bias, and the resulting VE change in % |
+| ignBlendBias 1, ignBlendOutput 1 | Bias, and the resulting timing change in degrees |
+
+The numbers on the blend channels match the blend number. Lambda should stay on target, and closed loop fuel correction should stay about the same, on every blend.
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| Lambda is off by about the same amount on every blend | The main VE table or injector settings, not flex fuel |
+| Right on petrol, steadily further off as ethanol rises | **E100 stoichiometric ratio** wrong, or the VE blend needs tuning |
+| Right at both ends, off in the middle | Bias curve needs adjusting between them |
+| Right at light load on ethanol, lean at high load | Fuel pump or injectors out of flow |
+| **veBlendOutput 1** stays at 0 | **Blend parameter** is **Zero**, **Apply to table** doesn't match your fuel strategy, the table is all 0, or the flex sensor has failed |
+| **Air/Fuel Ratio** reads far lower on ethanol but the engine runs well | Normal. It's scaled for the fuel in use. Use lambda instead |
+| Lambda off target and timing back to the petrol values, on ethanol | Flex sensor has failed, so the blends are off |
+
+## Related
+
+- [Flex Fuel Sensor](/Sensors-And-Gauges/Fuel-Sensors/Flex-Fuel-Sensor)
+- [Injector Configuration](/Fuel/Injectors/Injector-configuration)
+- [Cranking Fuel](/Cranking-Control/Cranking-Fuel)
+- [Multi-Dimensional Mapping](/Fundamentals-Of-Tuning/Multi-Dimensional-Mapping)
+- [AFR](/Fundamentals-Of-Tuning/AFR)
+- [Knock](/Fundamentals-Of-Tuning/Knock)

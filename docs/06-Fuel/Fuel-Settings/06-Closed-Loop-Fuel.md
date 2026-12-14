@@ -152,4 +152,4 @@ TunerStudio's VE Analyze is set up to read bank 1's trim, so it takes the trim i
 - [DFCO](/Fuel/Fuel-Settings/DFCO)
 - [Idle Settings](/Idle-Control/Idle-Settings)
 - [Lambda Protection](/Limits-And-Protections/Lambda-Protection)
-- [Individual Cylinder Trim](/Fuel/Fuel-Settings/Cylinder-Fuel-Trim)
+- [Cylinder Fuel Trims](/Fuel/Fuel-Settings/Cylinder-Fuel-Trim)
