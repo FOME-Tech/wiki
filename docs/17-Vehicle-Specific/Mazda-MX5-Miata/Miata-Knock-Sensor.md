@@ -27,11 +27,11 @@ Wiring might entail additional pins and connectors depending on the Miata's mode
 
 ## Overview of the Block
 
-![image](<Knock Sensor/block overview 1.png>)
-![image](<Knock Sensor/block overview 2.png>)
-![image](<Knock Sensor/block overview 3.png>)
+![image](<Knock Sensor/block overview 1.webp>)
+![image](<Knock Sensor/block overview 2.webp>)
+![image](<Knock Sensor/block overview 3.webp>)
 ![image](<Knock Sensor/block overview 4.png>)
-![image](<Knock Sensor/block overview 5.png>)
+![image](<Knock Sensor/block overview 5.webp>)
 
 ## TunerStudio setup
 
