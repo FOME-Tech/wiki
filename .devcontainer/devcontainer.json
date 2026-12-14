@@ -3,7 +3,7 @@
 {
 	"name": "Docusaurus",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu-20.04",
+	"image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	"forwardPorts": [
@@ -38,10 +38,11 @@
 	
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
-	  "node": {
-		"version": "18"
+	  // NOTE: keep the Node.js version in sync with: .nvmrc
+	  "ghcr.io/devcontainers/features/node:1": {
+		"version": "24"
 	  },
-	  "github-cli": "latest"
+	  "ghcr.io/devcontainers/features/github-cli:1": {}
 	}
 
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.

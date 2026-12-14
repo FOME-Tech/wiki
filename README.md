@@ -44,7 +44,7 @@ This command generates static content into the `build` directory and can be serv
 
 ### Redirection
 
-Some addresses have client-side redirection set up here: [docusaurus.config.js](/docusaurus.config.js) (section `redirects: [...]`).
+Some addresses have client-side redirection set up here: [docusaurus.config.ts](/docusaurus.config.ts) (section `redirects: [...]`).
 
 Those addresses come from the INI files (TS & HT). This gives more flexibility when wiki pages are moved or renamed.
 

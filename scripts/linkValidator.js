@@ -8,7 +8,6 @@
  */
 
 const fs = require('fs');
-const glob = require('glob');
 
 const red = (text) => `\x1b[31m${text}\x1b[0m`;
 
@@ -75,7 +74,7 @@ const validateDocRules = (files) => {
 const main = () => {
   // TODO: add try + catch?
   const args = process.argv.slice(2);
-  const files = glob.sync(args[0]);
+  const files = args[0] ? fs.globSync(args[0]) : [];
 
   // process
   validateDocRules(files);
