@@ -11,7 +11,9 @@
 # Generated PDF
 /pdf
 
-# Generated from src/data/fome.d.lua
+# Downloaded from fome-fw, and the page generated from it
+/src/data/FOME_CAN_verbose.dbc
+/src/data/fome.d.lua
 /docs/14-Lua/02-Function-Reference.md
 
 # Misc

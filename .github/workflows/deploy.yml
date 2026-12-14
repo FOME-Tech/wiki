@@ -33,12 +33,6 @@ jobs:
       - name: Install Node.js dependencies
         run: npm ci
 
-      # The copies in this repo are only used for local and preview builds
-      - name: Get the current CAN DBC and Lua definitions from the firmware
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/FOME-Tech/fome-fw/master/firmware/controllers/can/FOME_CAN_verbose.dbc -o src/data/FOME_CAN_verbose.dbc
-          curl -fsSL https://raw.githubusercontent.com/FOME-Tech/fome-fw/master/firmware/controllers/lua/fome.d.lua -o src/data/fome.d.lua
-
       - name: Build
         run: npm run build
 

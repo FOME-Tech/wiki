@@ -60,11 +60,18 @@ Every push to `master` deploys the wiki and then regenerates the PDF. The same w
 
 ### CAN DBC and Lua functions
 
-The tables on the [CAN page](https://wiki.fome.tech/CAN/) are generated from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc) in the firmware repo. Each deploy downloads the current version, so make changes there, not here.
+Two parts of the wiki are generated from files in the firmware repo, so make changes there, not here:
 
-The [Lua Function Reference](https://wiki.fome.tech/Lua/Function-Reference/) works the same way: `npm start` and `npm run build` generate the page from [fome.d.lua](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/lua/fome.d.lua). The page itself isn't in git.
+- The tables on the [CAN page](https://wiki.fome.tech/CAN/), from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc).
+- The [Lua Function Reference](https://wiki.fome.tech/Lua/Function-Reference/), from [fome.d.lua](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/lua/fome.d.lua).
 
-The copies in [src/data](/src/data) are only used for local and preview builds, and can be older than the live ones.
+`npm start` and `npm run build` download the latest versions, so neither the files nor the generated page are in git. Without an internet connection, they use the last download.
+
+To see a firmware change on the wiki before it's merged, use its branch name:
+
+```bash
+FOME_FW_REF=my-branch npm start
+```
 
 ### Generate PDF
 
