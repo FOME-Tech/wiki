@@ -5,6 +5,13 @@
   margin-bottom: 0.5rem;
 }
 
+.icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.25rem;
+  vertical-align: -0.125em;
+}
+
 .menu {
   position: absolute;
   top: calc(100% + 0.25rem);

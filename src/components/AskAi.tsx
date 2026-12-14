@@ -84,6 +84,10 @@ export default function AskAi() {
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
       >
+        <svg className={styles.icon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M10 3l2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2z" />
+          <path d="M19 1l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" />
+        </svg>
         Ask AI <span aria-hidden="true">▾</span>
       </button>
       {isOpen && (
