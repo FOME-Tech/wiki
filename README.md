@@ -70,6 +70,16 @@ To see a firmware change on the wiki before it's merged, use its branch name:
 FOME_FW_REF=my-branch npm start
 ```
 
+### Link check
+
+A build fails on broken links within the wiki. Links from TunerStudio to the wiki, and from the wiki to other websites, are checked weekly by [check-links.yml](/.github/workflows/check-links.yml), which lists broken ones in a GitHub issue. To run the check locally:
+
+```bash
+node scripts/checkLinks.js
+```
+
+Some shops block automated requests, so their links show as "unknown".
+
 ### Generate PDF
 
 The PDF is generated from the live site after every deploy and published to the [`pdf` release](https://github.com/FOME-Tech/wiki/releases/tag/pdf). To generate it locally, follow the steps below.

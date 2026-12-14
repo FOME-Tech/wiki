@@ -1,0 +1,48 @@
+# Checks the links that a build can't: from TunerStudio to the wiki, and from the wiki to other websites.
+# Broken ones are listed in a "Broken links" issue, which is updated every week and closed once they're all fixed.
+name: Check links
+
+concurrency:
+  group: check-links
+
+on:
+  schedule:
+    - cron: "0 8 * * 1" # weekly, after the weekly deploy
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'FOME-Tech'
+
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Check links
+        run: node scripts/checkLinks.js "$RUNNER_TEMP/broken-links.md"
+
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          report="$RUNNER_TEMP/broken-links.md"
+          issue=$(gh issue list --state open --author "app/github-actions" --search "Broken links in:title" --json number --jq '.[0].number // empty')
+
+          if [ -f "$report" ]; then
+            printf '\nFound by the [weekly link check](%s). It updates this list, and closes the issue when nothing is broken.\n' "$RUN_URL" >> "$report"
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file "$report"
+            else
+              gh issue create --title "Broken links" --body-file "$report"
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "All links work again."
+          fi
