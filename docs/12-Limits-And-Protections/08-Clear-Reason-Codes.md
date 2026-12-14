@@ -16,8 +16,8 @@ Fuel and spark are tracked separately, so the two codes can differ. Many protect
 | 0 | None | - | Nothing is cut |
 | 1 | fatal error | Fuel and spark | A fatal error. It stays cut until the ECU restarts. TunerStudio shows the cause, see [Fault Codes](/Limits-And-Protections/Fault-Codes) |
 | 2 | setting disabled | Fuel or spark | **Enabled** is off under **Fuel > Injection configuration** (fuel) or **Ignition > Ignition settings** (spark) |
-| 3 | RPM limit | Fuel, spark or both | Above the [RPM limit](/Limits-And-Protections/RPM-Limit). The limit is the lowest of the fixed limit, the RPM limit table and the [CLT-based limit](/Limits-And-Protections/CLT-RPM-Limit), whichever are enabled. **Cut fuel on RPM limit** and **Cut spark on RPM limit** choose what's cut |
-| 4 | fault RPM limit | Fuel | Above a limit set by a fault. A jammed or failed [electronic throttle](/Air-Path/ETB/ETB-Setup) sets it to 1500 RPM until the ECU restarts |
+| 3 | RPM limit | Fuel, spark or both | Above the [RPM limit](/Limits-And-Protections/RPM-Limit). The limit is the lowest of the fixed limit, the RPM limit table and the [CLT-based limit](/Limits-And-Protections/RPM-Limit#clt-based-limit), whichever are enabled. **Cut fuel on RPM limit** and **Cut spark on RPM limit** choose what's cut |
+| 4 | fault RPM limit | Fuel | Above a limit set by a fault. A jammed [electronic throttle](/Air-Path/ETB/ETB-Setup) sets it to 1500 RPM until the ECU restarts |
 | 5 | boost cut | Fuel | MAP above the [boost cut](/Limits-And-Protections/Boost-Cut) pressure, fixed or from the table |
 | 6 | oil pressure | Fuel | [Oil pressure protection](/Limits-And-Protections/Min-Oil-Pressure): no oil pressure within 5 seconds of starting, or pressure below the minimum for longer than the timeout |
 | 7 | stop requested | Fuel | The engine was asked to stop: the start/stop button pressed while running, the **Stop Engine** bench test button, or the Lua `stopEngine()` function. Fuel stays cut for 5 seconds |

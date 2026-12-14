@@ -333,6 +333,46 @@ const config: Config = {
             from: '/r/turbo-speed',
             to: '/Sensors-And-Gauges/General-Sensors/Turbo-Speed/',
           },
+          {
+            from: '/r/speed-density',
+            to: '/Fuel/Fuel-Algorithms/SD/',
+          },
+          {
+            from: '/r/maf-strategy',
+            to: '/Fuel/Fuel-Algorithms/MAF/',
+          },
+          {
+            from: '/r/target-lambda',
+            to: '/Fuel/Fuel-Settings/AFR-setting/',
+          },
+          {
+            from: '/r/cyl-trim',
+            to: '/Fuel/Fuel-Settings/Cylinder-Fuel-Trim/',
+          },
+          {
+            from: '/r/charge-temp',
+            to: '/Fuel/Fuel-Settings/Charge-Temp-Estimation/',
+          },
+          {
+            from: '/r/flex',
+            to: '/Sensors-And-Gauges/Fuel-Sensors/Flex-Fuel-Sensor/',
+          },
+          {
+            from: '/r/rev-limit',
+            to: '/Limits-And-Protections/RPM-Limit/',
+          },
+          {
+            from: '/r/injector-duty',
+            to: '/Limits-And-Protections/Injector-Duty-Cut/',
+          },
+          {
+            from: '/r/oil-pressure-protection',
+            to: '/Limits-And-Protections/Min-Oil-Pressure/',
+          },
+          {
+            from: '/r/lambda-protection',
+            to: '/Limits-And-Protections/Lambda-Protection/',
+          },
         ],
       },
     ],

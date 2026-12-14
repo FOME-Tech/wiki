@@ -82,7 +82,7 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 ### Limits and protections
 
 - [Boost Pressure Limit](Limits-And-Protections/Boost-Cut)
-- [Coolant based RPM limit](Limits-And-Protections/CLT-RPM-Limit)
+- [Coolant based RPM limit](Limits-And-Protections/RPM-Limit#clt-based-limit)
 - [Fuel Pressure Compensation](Fuel/Injectors/Injector-configuration#fuel-pressure-compensation)
 - [Minimum Oil Pressure Protection](Limits-And-Protections/Min-Oil-Pressure)
 - [Rev limiters](Limits-And-Protections/RPM-Limit)
