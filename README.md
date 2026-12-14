@@ -54,6 +54,16 @@ Example:
 https://wiki.fome.tech/r/fuel -> https://wiki.fome.tech/category/fuel/
 ```
 
+### Deployment
+
+Every push to `master` deploys the wiki and then regenerates the PDF. The same workflow ([deploy.yml](/.github/workflows/deploy.yml)) also runs weekly, to pick up firmware changes to the CAN DBC.
+
+### CAN DBC
+
+The tables on the [CAN page](https://wiki.fome.tech/CAN/) are generated from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc) in the firmware repo. Each deploy downloads the current version, so make changes there, not here.
+
+The copy in [src/data](/src/data/FOME_CAN_verbose.dbc) is only used for local and preview builds, and can be older than the live one.
+
 ### Generate PDF
 
 The PDF is generated from the live site after every deploy and published to the [`pdf` release](https://github.com/FOME-Tech/wiki/releases/tag/pdf). To generate it locally, follow the steps below.
