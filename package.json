@@ -20,7 +20,7 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "pdf": "docusaurus-prince-pdf -u http://localhost:3000 -o static/pdf/wiki.fome.pdf"
+    "pdf": "node scripts/generatePdf.js"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",
@@ -41,7 +41,6 @@
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
     "@types/node": "^24",
-    "docusaurus-prince-pdf": "^1.2.1",
     "markdownlint-cli": "^0.50.1",
     "typescript": "^7.0.2"
   },

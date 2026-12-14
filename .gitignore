@@ -10,9 +10,6 @@
 
 # Generated PDF
 /pdf
-!/pdf/.gitkeep
-/static/pdf
-!/static/pdf/.gitkeep
 
 # Misc
 .DS_Store

@@ -56,6 +56,8 @@ https://wiki.fome.tech/r/fuel -> https://wiki.fome.tech/category/fuel/
 
 ### Generate PDF
 
+The PDF is generated from the live site after every deploy and published to the [`pdf` release](https://github.com/FOME-Tech/wiki/releases/tag/pdf). To generate it locally, follow the steps below.
+
 Required [Prince XML](https://www.princexml.com/).
 
 Build and serve docs locally before generating PDF:
@@ -70,3 +72,5 @@ In another terminal, run this to generate PDF:
 ```bash
 npm run pdf
 ```
+
+The PDF is saved to `pdf/wiki.fome.pdf`.
