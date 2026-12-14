@@ -895,7 +895,27 @@ Transmits a CAN frame on the specified CAN bus, with the supplied CAN ID and dat
 |`bus`|integer|The CAN bus index to transmit the frame on.|
 |`id`|integer|The CAN ID to transmit with the frame.|
 |`isExtended`|integer|Whether to transmit a standard (11-bit ID) or extended (29-bit ID) CAN frame.|
-|`data`|integer table|The data to transmit with the CAN frame.|
+|`data`|integer table|The data to transmit with the CAN frame, up to 8 bytes.|
+
+:::note
+
+`txCan` reads `data` from index 1 and stops at the first empty element, which sets the length of the frame. If you only fill some of the bytes, start with a table that has a value for every byte. Otherwise the frame is cut short, or sent with no data at all, without an error.
+
+:::
+
+```lua
+-- Right: all 8 bytes have a value, then bytes 3 and 8 are changed
+data = { 0, 0, 0, 0, 0, 0, 0, 0 }
+data[3] = 90
+data[8] = 50
+txCan(1, 0x203, 0, data) -- sends 8 bytes
+
+-- Wrong: data[1] is empty, so the frame has no data
+data = {}
+data[3] = 90
+data[8] = 50
+txCan(1, 0x203, 0, data) -- sends 0 bytes
+```
 
 ### Launch Control
 
