@@ -17,6 +17,7 @@ const config: Config = {
 
   // strict URL validation
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'throw',
 
   noIndex: false, // adds <meta name="robots" content="noindex, nofollow"> to every page
