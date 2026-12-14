@@ -22,10 +22,10 @@ it isn't there, ask where it is. Don't write behaviour from memory or from other
 - TunerStudio links here only through the `/r/<slug>` short links in `docusaurus.config.ts`. If you move or rename
   a page, repoint its short link and fix inbound links. Old URLs don't get redirects.
 
-## Don't edit the CAN DBC
+## The CAN tables come from the firmware
 
-`src/data/FOME_CAN_verbose.dbc` is a copy of the firmware's file, and each deploy downloads the latest version over
-it. Change it in fome-fw instead.
+`src/data/FOME_CAN_verbose.dbc` isn't in git. `npm start` and `npm run build` download it from fome-fw, so don't edit
+or commit it here. Make changes there.
 
 ## Check before finishing
 

@@ -11,6 +11,9 @@
 # Generated PDF
 /pdf
 
+# Downloaded from fome-fw
+/src/data/FOME_CAN_verbose.dbc
+
 # Misc
 .DS_Store
 .env.local
