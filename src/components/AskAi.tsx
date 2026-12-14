@@ -15,11 +15,7 @@ Rules:
 
 My question: `;
 
-const copyLabels = {
-  idle: 'Copy page as Markdown',
-  copied: 'Copied',
-  failed: "Couldn't copy the page",
-};
+type CopyItem = 'prompt' | 'page';
 
 /** Menu that opens the current page in the reader's own AI assistant. */
 export default function AskAi() {
@@ -27,20 +23,19 @@ export default function AskAi() {
   const { permalink } = useDoc().metadata;
   const container = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [copyState, setCopyState] = useState<keyof typeof copyLabels>('idle');
+  const [copyResult, setCopyResult] = useState<{ item: CopyItem; ok: boolean } | null>(null);
 
   // Written by docusaurus-plugin-llms, so these files only exist in a production build.
   // It names the home page after the docs folder.
   const markdownPath = permalink === '/' ? '/docs.md' : `${permalink.replace(/\/$/, '')}.md`;
-  const prompt = encodeURIComponent(
-    buildPrompt(siteConfig.url, `${siteConfig.url}${markdownPath}`),
-  );
+  const prompt = buildPrompt(siteConfig.url, `${siteConfig.url}${markdownPath}`);
+  const encodedPrompt = encodeURIComponent(prompt);
 
   useEffect(() => {
     if (!isOpen) {
       return;
     }
-    setCopyState('idle');
+    setCopyResult(null);
 
     const onPointerDown = (event: PointerEvent) => {
       if (!container.current?.contains(event.target as Node)) {
@@ -62,19 +57,28 @@ export default function AskAi() {
     };
   }, [isOpen]);
 
-  const copyPage = async () => {
+  const getPage = async () => {
+    const response = await fetch(markdownPath);
+    if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
+      throw new Error(`No Markdown file at ${markdownPath}`);
+    }
+    return `Source: ${siteConfig.url}${permalink}\n\n${await response.text()}`;
+  };
+
+  const copy = async (item: CopyItem) => {
     try {
-      const response = await fetch(markdownPath);
-      if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
-        throw new Error(`No Markdown file at ${markdownPath}`);
-      }
-      const markdown = await response.text();
-      await navigator.clipboard.writeText(`Source: ${siteConfig.url}${permalink}\n\n${markdown}`);
-      setCopyState('copied');
+      await navigator.clipboard.writeText(item === 'prompt' ? prompt : await getPage());
+      setCopyResult({ item, ok: true });
     } catch {
-      setCopyState('failed');
+      setCopyResult({ item, ok: false });
     }
   };
+
+  const renderCopyButton = (item: CopyItem, label: string) => (
+    <button type="button" className={styles.item} onClick={() => copy(item)} aria-live="polite">
+      {copyResult?.item === item ? (copyResult.ok ? 'Copied' : "Couldn't copy") : label}
+    </button>
+  );
 
   return (
     <div ref={container} className={styles.container}>
@@ -92,9 +96,10 @@ export default function AskAi() {
       </button>
       {isOpen && (
         <div className={styles.menu}>
+          {renderCopyButton('prompt', 'Copy prompt')}
           <a
             className={styles.item}
-            href={`https://chatgpt.com/?q=${prompt}`}
+            href={`https://chatgpt.com/?q=${encodedPrompt}`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -102,15 +107,13 @@ export default function AskAi() {
           </a>
           <a
             className={styles.item}
-            href={`https://claude.ai/new?q=${prompt}`}
+            href={`https://claude.ai/new?q=${encodedPrompt}`}
             target="_blank"
             rel="noopener noreferrer"
           >
             Open in Claude
           </a>
-          <button type="button" className={styles.item} onClick={copyPage} aria-live="polite">
-            {copyLabels[copyState]}
-          </button>
+          {renderCopyButton('page', 'Copy page as Markdown')}
           <p className={styles.note}>
             Uses your own AI account. AI can be wrong, so check its answers against the wiki.
           </p>
