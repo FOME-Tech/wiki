@@ -244,8 +244,8 @@ Stores the given value to the persistent index specified. Persistent values are 
 
 #### `Timer`
 
-`Timer` is a Lua type that keeps track of elapsed seconds. The timer does not initialize to a reset state; instead it
-initializes to a "foreverish" value.
+`Timer` is a Lua type that keeps track of elapsed seconds, up to about 1070 seconds (just under 18 minutes). After that
+it stays at the maximum. A new timer starts at that maximum, not at zero, until you call `reset`.
 
 ```lua
 timer = Timer.new()
