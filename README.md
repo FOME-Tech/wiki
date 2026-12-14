@@ -62,7 +62,7 @@ Every push to `master` deploys the wiki and then regenerates the PDF. The same w
 
 The tables on the [CAN page](https://wiki.fome.tech/CAN/) are generated from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc) in the firmware repo, so make changes there, not here.
 
-`npm start` and `npm run build` download the latest version, so the file isn't in git. Without an internet connection, they use the last download.
+`npm start` and `npm run build` download the latest version and generate the tables, so neither is in git. Without an internet connection, they use the last download.
 
 To see a firmware change on the wiki before it's merged, use its branch name:
 

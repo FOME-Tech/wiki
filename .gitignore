@@ -11,8 +11,9 @@
 # Generated PDF
 /pdf
 
-# Downloaded from fome-fw
+# Downloaded from fome-fw, and the tables generated from it
 /src/data/FOME_CAN_verbose.dbc
+/docs/13-CAN/_messages.md
 
 # Misc
 .DS_Store

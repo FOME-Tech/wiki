@@ -24,8 +24,8 @@ it isn't there, ask where it is. Don't write behaviour from memory or from other
 
 ## The CAN tables come from the firmware
 
-`src/data/FOME_CAN_verbose.dbc` isn't in git. `npm start` and `npm run build` download it from fome-fw, so don't edit
-or commit it here. Make changes there.
+`npm start` and `npm run build` download `src/data/FOME_CAN_verbose.dbc` from fome-fw and generate
+`docs/13-CAN/_messages.md` from it. Neither is in git, so don't edit or commit them here. Make changes in fome-fw.
 
 ## Check before finishing
 
