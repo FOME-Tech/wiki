@@ -11,6 +11,9 @@
 # Generated PDF
 /pdf
 
+# Generated from src/data/fome.d.lua
+/docs/14-Lua/02-Function-Reference.md
+
 # Misc
 .DS_Store
 .env.local

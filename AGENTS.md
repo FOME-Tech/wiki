@@ -22,10 +22,13 @@ it isn't there, ask where it is. Don't write behaviour from memory or from other
 - TunerStudio links here only through the `/r/<slug>` short links in `docusaurus.config.ts`. If you move or rename
   a page, repoint its short link and fix inbound links. Old URLs don't get redirects.
 
-## Don't edit the CAN DBC
+## Don't edit the CAN DBC or the Lua definitions
 
-`src/data/FOME_CAN_verbose.dbc` is a copy of the firmware's file, and each deploy downloads the latest version over
-it. Change it in fome-fw instead.
+`src/data/FOME_CAN_verbose.dbc` and `src/data/fome.d.lua` are copies of the firmware's files, and each deploy downloads
+the latest versions over them. Change them in fome-fw instead.
+
+`docs/14-Lua/02-Function-Reference.md` is generated from `fome.d.lua` and isn't in git, so don't edit it or describe
+individual Lua functions elsewhere: link to it. `docs/14-Lua/01-Lua-Scripting.md` is the handwritten guide.
 
 ## Check before finishing
 

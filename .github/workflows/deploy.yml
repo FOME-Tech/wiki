@@ -9,7 +9,7 @@ on:
   push:
     branches: [master]
   schedule:
-    - cron: "0 6 * * 1" # weekly, to pick up firmware changes to the CAN DBC
+    - cron: "0 6 * * 1" # weekly, to pick up firmware changes to the CAN DBC and the Lua API
 
 env:
   PRINCE_VER: 16.2
@@ -33,9 +33,11 @@ jobs:
       - name: Install Node.js dependencies
         run: npm ci
 
-      # The copy in this repo is only used for local and preview builds
-      - name: Get the current CAN DBC from the firmware
-        run: curl -fsSL https://raw.githubusercontent.com/FOME-Tech/fome-fw/master/firmware/controllers/can/FOME_CAN_verbose.dbc -o src/data/FOME_CAN_verbose.dbc
+      # The copies in this repo are only used for local and preview builds
+      - name: Get the current CAN DBC and Lua definitions from the firmware
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/FOME-Tech/fome-fw/master/firmware/controllers/can/FOME_CAN_verbose.dbc -o src/data/FOME_CAN_verbose.dbc
+          curl -fsSL https://raw.githubusercontent.com/FOME-Tech/fome-fw/master/firmware/controllers/lua/fome.d.lua -o src/data/fome.d.lua
 
       - name: Build
         run: npm run build

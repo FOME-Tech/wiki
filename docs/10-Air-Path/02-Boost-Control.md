@@ -208,5 +208,5 @@ With the motor switched off, an electric wastegate rests wherever its spring put
 - [Electronic Throttle Body](/Air-Path/ETB/ETB-Setup)
 - [Multi-Dimensional Mapping](/Fundamentals-Of-Tuning/Multi-Dimensional-Mapping)
 - [General Purpose PWM](/Outputs/GPPWM)
-- [Lua boost control hooks](/Lua/Lua-Scripting#boost-control)
+- [Lua boost control hooks](/Lua/Function-Reference#boost-control)
 - [Fault Codes](/Limits-And-Protections/Fault-Codes)

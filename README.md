@@ -56,13 +56,15 @@ https://wiki.fome.tech/r/fuel -> https://wiki.fome.tech/category/fuel/
 
 ### Deployment
 
-Every push to `master` deploys the wiki and then regenerates the PDF. The same workflow ([deploy.yml](/.github/workflows/deploy.yml)) also runs weekly, to pick up firmware changes to the CAN DBC.
+Every push to `master` deploys the wiki and then regenerates the PDF. The same workflow ([deploy.yml](/.github/workflows/deploy.yml)) also runs weekly, to pick up firmware changes to the CAN DBC and the Lua API.
 
-### CAN DBC
+### CAN DBC and Lua functions
 
 The tables on the [CAN page](https://wiki.fome.tech/CAN/) are generated from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc) in the firmware repo. Each deploy downloads the current version, so make changes there, not here.
 
-The copy in [src/data](/src/data/FOME_CAN_verbose.dbc) is only used for local and preview builds, and can be older than the live one.
+The [Lua Function Reference](https://wiki.fome.tech/Lua/Function-Reference/) works the same way: `npm start` and `npm run build` generate the page from [fome.d.lua](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/lua/fome.d.lua). The page itself isn't in git.
+
+The copies in [src/data](/src/data) are only used for local and preview builds, and can be older than the live ones.
 
 ### Generate PDF
 
