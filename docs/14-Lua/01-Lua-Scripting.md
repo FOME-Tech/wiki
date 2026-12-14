@@ -925,11 +925,13 @@ txCan(1, 0x203, 0, data) -- sends 0 bytes
 `setSparkSkipRatio` is only included in builds of FOME with launch control support enabled.
 :::
 
-Sets the target ratio of ignition events to be skipped (suppressed) by the soft spark limiter. A value of 0 fires every spark; 1.0 skips every spark.
+Sets how often the soft spark limiter skips a spark. A value of 0 fires every spark. The limiter never skips two sparks in a row, so the most it can do is skip every other spark, which happens at 0.5 and above.
+
+Below 0.5, sparks are skipped at random, and the share skipped is higher than the ratio: 0.1 skips about 17 % of sparks and 0.25 about 33 %.
 
 |parameter|type|description|
 |-:|--|:-|
-|`ratio`|float|The target spark-skip ratio, in the range 0.0 to 1.0.|
+|`ratio`|float|The target spark-skip ratio, from 0.0 to 0.5. Higher values act the same as 0.5.|
 
 ### Crankshaft Position Input
 
