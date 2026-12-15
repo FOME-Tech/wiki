@@ -9,7 +9,7 @@ on:
   push:
     branches: [master]
   schedule:
-    - cron: "0 6 * * 1" # weekly, to pick up firmware changes to the CAN DBC
+    - cron: "0 6 * * 1" # weekly, to pick up firmware changes to the CAN DBC and the Lua API
 
 env:
   PRINCE_VER: 16.2

@@ -11,7 +11,10 @@ const path = require('path');
 
 const REF = process.env.FOME_FW_REF || 'master';
 const DATA_DIR = path.join(__dirname, '../src/data');
-const FILES = ['firmware/controllers/can/FOME_CAN_verbose.dbc'];
+const FILES = [
+  'firmware/controllers/can/FOME_CAN_verbose.dbc',
+  'firmware/controllers/lua/fome.d.lua',
+];
 
 const download = async (file) => {
   const url = `https://raw.githubusercontent.com/FOME-Tech/fome-fw/${REF}/${file}`;

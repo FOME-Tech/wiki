@@ -56,13 +56,16 @@ https://wiki.fome.tech/r/fuel -> https://wiki.fome.tech/category/fuel/
 
 ### Deployment
 
-Every push to `master` deploys the wiki and then regenerates the PDF. The same workflow ([deploy.yml](/.github/workflows/deploy.yml)) also runs weekly, to pick up firmware changes to the CAN DBC.
+Every push to `master` deploys the wiki and then regenerates the PDF. The same workflow ([deploy.yml](/.github/workflows/deploy.yml)) also runs weekly, to pick up firmware changes to the CAN DBC and the Lua API.
 
-### CAN DBC
+### CAN DBC and Lua functions
 
-The tables on the [CAN page](https://wiki.fome.tech/CAN/) are generated from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc) in the firmware repo, so make changes there, not here.
+Two parts of the wiki are generated from files in the firmware repo, so make changes there, not here:
 
-`npm start` and `npm run build` download the latest version and generate the tables, so neither is in git. Without an internet connection, they use the last download.
+- The tables on the [CAN page](https://wiki.fome.tech/CAN/), from [FOME_CAN_verbose.dbc](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/can/FOME_CAN_verbose.dbc).
+- The [Lua Function Reference](https://wiki.fome.tech/Lua/Function-Reference/), from [fome.d.lua](https://github.com/FOME-Tech/fome-fw/blob/master/firmware/controllers/lua/fome.d.lua).
+
+`npm start` and `npm run build` download the latest versions and generate the pages, so none of it is in git. Without an internet connection, they use the last download.
 
 To see a firmware change on the wiki before it's merged, use its branch name:
 

@@ -22,10 +22,14 @@ it isn't there, ask where it is. Don't write behaviour from memory or from other
 - TunerStudio links here only through the `/r/<slug>` short links in `docusaurus.config.ts`. If you move or rename
   a page, repoint its short link and fix inbound links. Old URLs don't get redirects.
 
-## The CAN tables come from the firmware
+## The CAN tables and Lua reference come from the firmware
 
-`npm start` and `npm run build` download `src/data/FOME_CAN_verbose.dbc` from fome-fw and generate
-`docs/13-CAN/_messages.md` from it. Neither is in git, so don't edit or commit them here. Make changes in fome-fw.
+These files aren't in git. `npm start` and `npm run build` create them, so don't edit or commit them:
+
+- `src/data/FOME_CAN_verbose.dbc` and `src/data/fome.d.lua` are downloaded from fome-fw. Make changes there.
+- `docs/13-CAN/_messages.md` is generated from `FOME_CAN_verbose.dbc`.
+- `docs/14-Lua/02-Function-Reference.md` is generated from `fome.d.lua`. Don't describe individual Lua functions
+  elsewhere: link to it. `docs/14-Lua/01-Lua-Scripting.md` is the handwritten guide.
 
 ## Check before finishing
 

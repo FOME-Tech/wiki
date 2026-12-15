@@ -11,9 +11,11 @@
 # Generated PDF
 /pdf
 
-# Downloaded from fome-fw, and the tables generated from it
+# Downloaded from fome-fw, and what's generated from it
 /src/data/FOME_CAN_verbose.dbc
+/src/data/fome.d.lua
 /docs/13-CAN/_messages.md
+/docs/14-Lua/02-Function-Reference.md
 
 # Misc
 .DS_Store

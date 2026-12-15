@@ -8,7 +8,7 @@
     "start": "docusaurus start --host 0.0.0.0",
     "prebuild": "npm run firmware-data",
     "build": "docusaurus build",
-    "firmware-data": "node scripts/downloadFirmwareFiles.js && node scripts/generateCanTables.js",
+    "firmware-data": "node scripts/downloadFirmwareFiles.js && node scripts/generateCanTables.js && node scripts/generateLuaReference.js",
     "lint": "npm run lint:biome && npm run lint:ts && npm run lint:links && npm run lint:md",
     "lint:code": "npm run lint:biome && npm run lint:ts",
     "lint:fix": "biome check --write .",
