@@ -21,7 +21,7 @@ Each blend has two parts:
 - A **blend table**, 8x8 against RPM and load, holding the correction at full ethanol, in %.
 - A **bias curve**, which sets how much of the table to apply at each ethanol content.
 
-The two are multiplied together, and the result scales VE. A table value of 10 with a bias of 50% gives 5%, which multiplies VE by 1.05. It doesn't add 5 to the VE value. VE blends apply to the idle VE table too, if you use one. They have no effect with a MAF fuel strategy, which doesn't use VE.
+The two are multiplied together, and the result scales VE. A table value of 10 with a bias of 50% gives 5%, which multiplies VE by 1.05. It doesn't add 5 to the VE value. VE blends apply to the idle VE table too, if you use one. With a MAF fuel strategy they multiply the [MAF trim](/Fuel/Fuel-Algorithms/MAF#ve-blend-tables) instead, if **Apply to table** is **MAF (trim table)**.
 
 ### Ignition blends
 
@@ -57,7 +57,7 @@ There are four VE blends and four ignition blends. Each has a bias page (**VE bl
 
 | Setting | Units | Description |
 | --- | --- | --- |
-| Apply to table | - | VE blends only. Which fuel model the blend applies to: **Speed density (MAP)** or **Alpha-N**. It must match the one you run, or the blend does nothing |
+| Apply to table | - | VE blends only. Which fuel model the blend applies to: **Speed density (MAP)**, **Alpha-N** or **MAF (trim table)**. It must match the one you run, or the blend does nothing |
 | Blend parameter | - | Set to **Ethanol (Flex) %**. **Zero** turns the blend off |
 | Y axis override (set Zero for no override) | - | Leave at **Zero** to use the same load axis as the main table |
 | Bias curve | % | Share of the blend table to apply, at up to eight ethanol contents. Beyond the ends, the end values are used |

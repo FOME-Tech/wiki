@@ -23,7 +23,7 @@ Each override also affects other tables that share its load value:
 
 | Setting | Tables it changes |
 | --- | --- |
-| Override VE table load axis | VE table. Also the idle VE table and VE blend tables, unless they have their own override. No effect with the MAF strategy, which doesn't use the VE table |
+| Override VE table load axis | VE table. Also the idle VE table and VE blend tables, unless they have their own override. No effect with the MAF strategy, which doesn't use the VE table, and no effect on blends applied to the MAF trim |
 | Override AFR table load axis | Target lambda/AFR table and the [staged injection](/Fuel/Injectors/Injector-configuration#staged-injection) table |
 | Override ignition table load axis | Ignition advance, trailing spark, ignition IAT correction, ignition cylinder trims, knock gain and maximum knock retard. Also ignition blend tables, unless they have their own override. **Ign: Load** shows the value in use |
 | Override Idle VE table load axis | Idle VE table only |
@@ -49,7 +49,7 @@ Everything else that uses fuel load, such as cylinder fuel trims, injection phas
 
 ### Blend tables, boost and VVT
 
-Each VE and ignition blend table has its own **Y axis override (set Zero for no override)**, with a longer list of inputs. **Zero** means the blend uses the same load as the table it adjusts, including any override above. [Boost control](/Air-Path/Boost-Control) blends and [VVT](/Air-Path/VVT) targets have similar settings.
+Each VE and ignition blend table has its own **Y axis override (set Zero for no override)**, with a longer list of inputs. **Zero** means the blend uses the same load as the table it adjusts, including any override above. For a blend applied to **MAF (trim table)**, that is the MAF Trim load axis (cylinder filling in %), and the VE override doesn't apply. [Boost control](/Air-Path/Boost-Control) blends and [VVT](/Air-Path/VVT) targets have similar settings.
 
 ## When to use it
 
