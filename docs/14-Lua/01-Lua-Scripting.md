@@ -31,7 +31,8 @@ For a basic introduction to the Lua language itself, see the [Lua reference manu
 
 ## Conventions
 
-- The Lua interpreter will trigger an error if there is a mistake in the program: check the FOME Console to see errors and script output.
+- The Lua interpreter will trigger an error if there is a mistake in the program: check the FOME Console to see errors and script output. An error inside `onTick` or a CAN receive callback skips the rest of that call only, and the script keeps running. An error while the script is loading stops it from running at all.
+- Dividing by zero with `/` isn't an error by itself: it gives infinity, or NaN ("not a number") for `0/0`. Passing either one to a function that sets or adjusts something, such as `setTimingAdd`, `setFuelMult`, `setPwmDuty` or `setCalibration`, is the error `number must be finite`, and the previous value stays in effect. Check for a zero divisor before you divide.
 - Very deeply nested code fails to load with the error `script too deeply nested`. Use `elseif` rather than `else if` for long chains of conditions, as each `else if` nests another level, and split very long `..` string concatenations across several statements.
 - Index conventions vary by function. Most `index` parameters (e.g. PWM channels, aux analog/digital, digital I/O) are 0-based, but tables, curves, Lua gauges, persistent values, and CAN bus channels are 1-based, matching their numbering in TunerStudio. Each function's documentation calls out the correct range.
 - Of Lua's standard libraries, only `math` is available. Functions such as `pairs`, `ipairs`, `type`, `tostring`, `string.format` and `table.insert` don't exist on the ECU, and calling one is an error. `print` is FOME's own version and takes a single value.
@@ -405,6 +406,8 @@ Returns the physical value of an MCU pin by its name.
 Sets the given Lua gauge to the provided value. There are eight Lua gauges: indices 1 through 8.
 This can also be accomplished by using [the Lua `Sensor` interface](#sensor), but `setLuaGauge` is more convenient to use.
 
+If the value is NaN or infinity, such as after a divide by zero, the gauge reads as invalid until it's next set to a normal number.
+
 |parameter|type|description|
 |-:|--|:-|
 |`index`|integer|The index of the Lua gauge to set; 1 through 8.|
@@ -461,7 +464,8 @@ Call the methods below on your own sensor, with a colon.
 
 ##### `sensor:set(value)`
 
-Sets the controlled sensor's value as provided.
+Sets the controlled sensor's value as provided. If the value is NaN or infinity, such as after a divide by zero, the
+sensor reports as invalid until it's next set to a normal number.
 
 |parameter|type|description|
 |-:|--|:-|
