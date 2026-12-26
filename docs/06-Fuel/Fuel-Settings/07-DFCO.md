@@ -9,6 +9,7 @@ Settings are under **Fuel > Deceleration fuel cutoff (DFCO)**. If you pick the t
 DFCO is on and the injectors are cut when all of these are true:
 
 - The engine is running (not cranking).
+- [After-start enrichment](/Cranking-Control/Cranking-Fuel/After-Start-Enrichment) has finished (see below).
 - Throttle (or pedal position, with an electronic throttle) is below **Cut fuel below TPS**.
 - Coolant temperature is above **No cut below CLT**.
 - If a MAP sensor is configured, MAP is below the threshold (see below).
@@ -22,7 +23,9 @@ If **Fuel cut delay** is set, the conditions must hold for that long before fuel
 
 Opening the throttle ends DFCO straight away, whatever the RPM.
 
-While DFCO is active, ignition timing is retarded by **Ignition retard during cut**. When fuel returns, the retard is removed gradually over **After cut timing ramp-in time**. Closed loop fuel correction and the lambda protection check are paused for **Inhibit closed loop fuel after cut** after the cut ends.
+DFCO is held off for as long as after-start enrichment is still adding fuel. In basic mode that's until **Duration** has passed. In table mode it's until the table gives 1.00 at the current run time and coolant temperature.
+
+While DFCO is active, ignition timing is retarded by **Ignition retard during cut**. The retard starts as soon as the conditions are met, without waiting for **Fuel cut delay**. When fuel returns, the retard is removed gradually over **After cut timing ramp-in time**. Closed loop fuel correction and the lambda protection check are paused for **Inhibit closed loop fuel after cut** after the cut ends.
 
 ## Settings
 
@@ -86,7 +89,8 @@ DFCO is inhibited, with fuel injected normally, if any of these is true:
 
 | Symptom | Likely cause |
 | --- | --- |
-| Never activates | Sensor failure, vehicle speed limit set with no speed signal, MAP threshold too low, or CLT below the limit |
+| Never activates | Sensor failure, vehicle speed limit set with no speed signal, MAP threshold too low, CLT below the limit, or an after-start enrichment table whose last column is above 1.00 |
+| No cut for a while after starting | After-start enrichment is still active. Watch **Fuel: Post cranking mult** |
 | Cuts in and out repeatedly | RPM cut and restore values too close together, or MAP threshold near the real overrun MAP |
 | Jerky when fuel returns | Restore RPM too close to idle. Add some timing retard and ramp-in time |
 | Pops and rumbles from the exhaust | Fuel cut delay of 0. Try a short delay |
@@ -94,6 +98,7 @@ DFCO is inhibited, with fuel injected normally, if any of these is true:
 
 ## Related
 
+- [After-Start Enrichment](/Cranking-Control/Cranking-Fuel/After-Start-Enrichment)
 - [Closed Loop Fuel](/Fuel/Fuel-Settings/Closed-Loop-Fuel)
 - [Clutch](/Sensors-And-Gauges/Driver-Controls-And-Feedback/Clutch)
 - [Throttle Position Sensor](/Sensors-And-Gauges/General-Sensors/TPS)

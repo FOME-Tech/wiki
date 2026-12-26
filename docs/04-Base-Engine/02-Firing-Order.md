@@ -18,7 +18,7 @@ The same cylinder number is also what the per-cylinder fuel and ignition trims, 
 ### Ignition
 
 - **Individual coils** (sequential or not): each cylinder's coil fires at that cylinder's turn in the firing order.
-- **Wasted spark**: each coil fires two cylinders, which are half the firing order apart. On 1-3-4-2, cylinders 1 and 4 are a pair, and so are 3 and 2. The coil output used for each pair is the one belonging to the pair's cylinder that comes first in the firing order: **Ignition cylinder 1** for the 1 and 4 pair and **Ignition cylinder 3** for the 3 and 2 pair. The other outputs are not used.
+- **Wasted spark**: each coil fires two cylinders, which are half the firing order apart. On 1-3-4-2, cylinders 1 and 4 are a pair, and so are 3 and 2. Both outputs of a pair are driven together, so wire each coil to one of them, for example **Ignition cylinder 1** for the 1 and 4 pair and **Ignition cylinder 3** for the 3 and 2 pair. The exception is **Paired output odd fire wasted spark (Viper)**, which drives only the output of the pair's cylinder that comes first in the firing order.
 
 ### Injection
 

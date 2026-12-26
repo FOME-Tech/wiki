@@ -7,7 +7,7 @@ ECU brain module for the open source FOME ECU firmware.
 
 - 480 MHz + 1MB RAM high performance CPU
 - Lots of room for large user Lua scripts!
-- Integrated (optional) WiFi connectivity
+- Integrated (optional) [WiFi connectivity](/Tools/Wi-Fi)
 - SD card for self-contained data logging (accessible over USB)
 - 2x CAN up to 1mbit/s (hardware supports CAN FD, no software support yet)
 

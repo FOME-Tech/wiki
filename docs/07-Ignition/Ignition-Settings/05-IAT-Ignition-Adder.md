@@ -1,11 +1,50 @@
 # Intake Air Temperature Ignition Correction
 
-As the intake air temperature (IAT) on the vehicle goes up, the chance of knock occurring goes up, and nobody likes knock! So how do we make sure this doesn't happen, we use the IAT correction table to retard the ignition timing. 
+Hot intake air makes knock more likely. The IAT correction is a table that adds or removes ignition timing according to intake air temperature and load, mostly to take timing out on hot days and with heat soak.
 
-On the table, the X axis is the IAT and the Y axis is the engine load in kPa. The values on the table are added onto the ignition table i.e. a value of -5 in this table will subtract 5 from the total amount of timing. The idea of configuring this table is to progressively add more timing retard as the intake air temperature goes up. This way the engine torque will be reduced as the IAT increases, decreasing the chance of knock occurring.
+The table is under **Ignition > Ign IAT correction**.
 
-## How to tune the IAT correction
+## How it works
 
-A good starting place for setting up this table is to start retarding the timing in the 40-50 °C range, adding more retard for every 10 °C increase. A safe start would be to retard -0.5 degrees at 45 °C, adding an extra -0.5 degrees for every 5 °C increase in IAT. The table also doesn't need to have identical values going down every column, as the engine load decreases, it is acceptable to reduce the amount of timing retard so a well tuned IAT correction table will have the most retard in the top right and will taper towards zero retard at the bottom left. You want to tune your car such that the timing values in your main ignition table are the maximum values you'd like your car to reach and this table will only be used to subtract from it. You could in theory also use this table to add timing if the IAT drops below the IAT that the main table was tuned on however properly tuning that would be difficult. 
+The ECU reads the **Ignition Intake Air Temp correction** table, with IAT across and ignition load up, and adds the value to the [ignition advance](/Ignition/Ignition-Settings/Ignition-Advance-Table). A value of -5 removes 5° of advance. Outside either axis the edge value is used.
 
-To dial in the amount of timing retard, first dial in you main spark table to be a reliable safe baseline such that under "normal" sub 40 °C IATs, the car doesn't knock. On a hotter day, take out the car and afterwards, observe the RPM vs knock level scatter plot or knock count values. If knock has occurred, take the MAP/engine load and IAT for where the knock occurred and increase the amount of correction in the table at that cell and potentially to the right and above it too for added safety. Repeat this process again and again until the car drives in any weather under any IAT without knocking
+It isn't applied with **Timing Mode** set to **fixed**, or while cranking unless **Use Advance Corrections for cranking** is on.
+
+## Settings
+
+| Setting | Units | Description |
+| --- | --- | --- |
+| Table values | deg | Timing added, negative to retard. Stored values are limited to about -12.8 to +12.7 |
+| Temperature axis | C | 8 points of intake air temperature, ascending |
+| Load axis | load | 8 points of ignition load, ascending. Same input as the ignition table, including **Override ignition table load axis** |
+
+## Setup
+
+1. Tune the ignition advance table at your normal intake temperatures, so that it holds the most timing you want, and keep the correction at 0 there.
+2. Start retarding in the 40 to 50 °C range. A safe start is -0.5° at 45 °C, with another -0.5° for every 5 °C above that.
+3. Retard can reduce as load drops, so a finished table usually has the most retard at high load and high temperature, tapering to zero at low load and low temperature.
+4. On a hot day, drive the car and log knock. Where it knocks, note **Ign: Load** and **IAT**, and add retard in that cell, and to hotter and higher-load cells for margin. Repeat until it no longer knocks.
+
+You can also add timing for air colder than the main table was tuned at, but it is hard to tune properly.
+
+## Checking it works
+
+In logs, **Ign: IAT correction** should follow **IAT** and **Ign: Load**.
+
+## If it fails
+
+With a failed IAT sensor no correction is applied, so any hot-air retard is lost. See [Intake Air Temperature](/Sensors-And-Gauges/Temperature-Sensors/IAT).
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| Always 0 | IAT below the first retarding column, or the sensor has failed |
+| Retard appears in traffic and fades when moving | The IAT sensor is heat soaking |
+| Wrong row in use | Load axis not rescaled for the fuel strategy or load override |
+
+## Related
+
+- [Ignition Advance Table](/Ignition/Ignition-Settings/Ignition-Advance-Table)
+- [Intake Air Temperature](/Sensors-And-Gauges/Temperature-Sensors/IAT)
+- [Knock Sensing](/Ignition/Knock-Control)

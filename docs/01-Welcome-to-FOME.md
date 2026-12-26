@@ -95,6 +95,7 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 - [Boost control](Air-Path/Boost-Control)
 - [Cylinder Bank Selection](Fuel/Injectors/Cylinder-Bank-Selection)
 - [Data Logging Settings](Tools/Data-Logging)
+- [Wi-Fi](Tools/Wi-Fi)
 - [Fan Control](Outputs/Fan-Control)
 - [Fuel pump relay control](Outputs/Fuel-Pump-Relay)
 - [GPPWM General purpose PWM](Outputs/GPPWM)
@@ -127,6 +128,9 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 ### Advanced Features
 
 - [CAN settings](CAN)
+- [CAN dash protocols](CAN/Dash-Protocols)
+- [CAN inputs](CAN/CAN-Inputs)
+- [OBD2](CAN/OBD2)
 - [Cylinder Angle Offset](Base-Engine/Cylinder-Angle-Offset)
 - [Knock sensing](Ignition/Knock-Control)
 - [Launch Control](Air-Path/Launch-Control)
@@ -237,7 +241,3 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 - [Ignition Advance Table](Ignition/Ignition-Settings/Ignition-Advance-Table)
 - [Ignition Coolant Correction](Ignition/Ignition-Settings/Ignition-Coolant-Correction)
 - [Ignition Per-Cylinder trim](Ignition/Ignition-Settings/Ignition-Cylinder-Trim)
-
-#### Ignition Types
-
-- [Ignition Types Description](Ignition/Ignition-Types/Coil-configuration)

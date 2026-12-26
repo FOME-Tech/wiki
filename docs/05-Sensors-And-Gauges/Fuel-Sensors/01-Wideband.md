@@ -1,51 +1,153 @@
-# Wideband Oxygen Sensor
+# Wideband O2 Sensor
 
-## What is a Wideband
+A wideband oxygen sensor measures the air-fuel mixture in the exhaust, as lambda, over a much wider range than a narrowband sensor. You need one to tune the fuel tables and to use [closed loop fuel correction](/Fuel/Fuel-Settings/Closed-Loop-Fuel) or [lambda protection](/Limits-And-Protections/Lambda-Protection). The sensor (commonly a Bosch LSU 4.9) is always driven by a wideband controller, which sends the reading to the ECU as a voltage or over CAN.
 
-A wideband O2 sensor (or WBO/WBO2) is a device that measures the exact air–fuel ratio in an engine’s exhaust. It gives a precise reading over a wide range, allowing the ECU to adjust fuel delivery accurately for better performance and lower emissions. Wideband sensors are able to measure the precise lambda within the approximate range of 0.68-1.36 (~10-20 AFR). Comparatively, older narrow-band sensors can only measure the lambda within the approximate range of 0.96-1.04 (~14.2-15 AFR). In EFI tuning, a wideband controller is an essential piece of hardware for properly tuning the VE fuelling tables as well as for the closed loop fuelling corrections during driving.
+Settings are under **Sensors > Wideband O2 sensor**.
 
-## How Does a Wideband Work
+## How it works
 
-Widebands consist of several elements; the heater element, the Nesrnst cell, and the pump. The wideband controller on the ECU reads and controls these elements to take an accurate reading of the lambda.
+The sensor heats itself to a working temperature of roughly 780 °C. The controller runs the heater, and pumps oxygen into or out of a small cavity in the sensor to hold its sensing cell (the Nernst cell) at 0.45 V. The current needed to do that gives lambda.
 
-The heater element has its duty cycle controlled to maintain the temperature of the WBO to within ~750-850°C. The heater enables the sensor to start working before the exhaust gas has fully heated up and allows for stable readings.
+**Wideband controller type** selects how the ECU gets the reading:
 
-The Nernst cell is essentially a zirconia ceramic electrolyte sandwiched between two porous platinum electrodes. At high temperatures, the zirconia will conduct oxygen ions and conduct a voltage. This voltage is called the Nernst voltage which is measured by the wideband controller and actively controlled using the pump.
+| Type | Use for | Channels |
+| --- | --- | --- |
+| Analog | Any controller with a voltage output | **Lambda 1** and **Lambda 2** |
+| FOME Internal (CAN) | A controller running the [FOME wideband firmware](https://github.com/mck1117/wideband), either built in to the ECU (some have more than one) or a [separate module](/Hardware/Aux-Hardware/Wideband-Module) | **Lambda 1** to **Lambda 4** |
+| AEM X-Series (CAN) | AEM X-Series controllers over CAN | **Lambda 1** to **Lambda 4** |
 
-The oxygen cell pump works to move oxygen ions into or out of the sensor's sensing cavity by varing the pump duty cycle, and consequently current. By increasing or decreasing the amount of oxygen from the exhaust allowed inside the sensor, the controller can force the Nernst voltage to remain at a fixed value; typically 0.45V.
+The CAN types need both **CAN read enabled** and **CAN write enabled**. TunerStudio greys out the type selector without them, and the ECU raises a critical error if they are turned off while a CAN type is selected.
 
-If the exhaust is rich (more fuel, less oxygen), the sensing cavity will have less oxygen inside it and the Nernst voltage will rise. Consequently, the ECU will command the pump current to increase which adds extra oxygen into the cavity to stabilise the Nernst voltage at 0.45V.
+The ECU tells FOME controllers when to heat: while the engine is running, not while it is stopped or cranking. No reading before start-up is therefore normal. Other controllers manage their own heaters.
 
-When the exhaust is lean (less fuel, more oxygen), the opposite occurs and the Nernst voltage drops requiring the pump current to drop in order to stabilise the Nernst voltage.
+### Which features use which channel
 
-The pump current required to hold the Nernst voltage at 0.45V is directly proportional to the AFR/lambda of the exahust gas. Hence, this current is used to determine what the AFR is.
+- [Lambda protection](/Limits-And-Protections/Lambda-Protection) and TunerStudio VE Analyze use **Lambda 1** only.
+- [Closed loop fuel correction](/Fuel/Fuel-Settings/Closed-Loop-Fuel) uses **Lambda 1** for bank 1 and **Lambda 2** for bank 2.
+- **Lambda 3** and **Lambda 4** are for display and logging.
 
-## Internal vs External WBO Controller
+## Settings
 
-Most FOME ECUs have in internal wideband controller meaning they only need a wideband sensor plugged in (such as the Bosch LSU 4.9 sensor). There is also the option still of connecting an external wideband sensor to the ECU using an analog output, like the AEM 30-4110 and similar products or over CAN like the AEM X-Series wideband controller/gauge.
+### Analog
 
-## Internal WBO Coding Documentation
+| Setting | Units | Description |
+| --- | --- | --- |
+| Input channel 1 | - | Analog input wired to the controller for **Lambda 1** |
+| Input channel 2 | - | Analog input for a second controller, **Lambda 2** |
+| Heater output | - | On/off output that is on while the engine is running |
+| Common O2 Controllers | - | Presets that fill in the four calibration values below |
+| Low voltage / Low AFR | V / AFR | First point of the controller's output scale |
+| High voltage / High AFR | V / AFR | Second point of the controller's output scale |
+| Correction | AFR | Offset added to the reading. Positive reads leaner |
 
-The repository for the internal WBO firmware and hardware can be found [here on GitHub](https://github.com/mck1117/wideband).
+The calibration values appear once **Input channel 1** is set, and apply to both inputs.
 
-## Troubleshooting using Wideband
+All AFR values here are on the gasoline scale (lambda x 14.7), whatever fuel you burn. A controller outputting lambda 1.00 must read as 14.7, even on E85.
 
-### High Nernst Voltage
+Some boards preselect **Input channel 1**.
 
-In the case that the Nernst voltage rises significantly above 0.45V, this indicates that the car is running very rich and ECU is unable to control the pump to stabilise the voltage. The lambda in this condition may also be in the 0.5-0.6 range or at 0 indicating an extreme rich condition and inability for the ECU to control the Nernst voltage.
+### FOME Internal (CAN)
 
-### Low Nernst Voltage
+| Setting | Description |
+| --- | --- |
+| Set Index 0 / Set Index 1 | Gives every connected controller this index |
+| Force O2 sensor heating | Heat the sensor without waiting for the engine to run |
+| Lambda 1 bus to Lambda 4 bus | CAN bus the channel's controller is on: 1 is primary, 2 is secondary |
+| index | Which controller on that bus feeds the channel |
+| Update | Writes the wideband firmware that came with your ECU firmware to that channel's controller |
 
-When the Nernst voltage drops lower than 0.45V, this indicates an extreme lean condition where the pump cannot remove enough oxygen to stabilise it. This will commonly occur if deceleration fuel cut off (DFCO) is enabled in which case the lambda will go to the maximum of 2 to indicate an extreme lean condition. If the nernst voltage is reading low during normal engine operations, the car lis likely running extremely lean and needs more fuel to be added
+:::warning
+**Force O2 sensor heating** shortens sensor life. Condensation in a cold exhaust can crack a hot sensing element.
+:::
 
-### Low or Zero Lambda During DFCO
+### AEM X-Series (CAN)
 
-In the case that DFCO is triggered (turning off the injectors) and the WBO is reading 0 or less than 1, this could indicate an issue in the injectors causing fuel to leak into the exhaust. It is reccomended to check injectors for fuel leaks in this case. 
+Only the **bus** and **index** fields apply. Index 0 listens on CAN ID 0x180, index 1 on 0x181, and so on. Set the controller's ID to match.
 
-Alternatively, oil getting into the exhaust can also register rich on the WBO which may indicate issues in the engine or turbo.
+## Setup
 
-### WBO Shuts Down from Excessively Hot Exhaust Gasses
+Install the sensor in the exhaust as the sensor and controller makers direct. A leak upstream of it lets in air and reads falsely lean.
 
-The WBO heater can only raise the temperature of the sensor, in the case that the exhaust gas temperature is too hot, the WBO controller may shut down the wideband to prevent damage. Typically, the WBO controller is programmed to shut down if the WBO temperature sensor reads more than 100°C above target. In this event, the _WBO x:Fault Code_ parameter in the ECU logs should register a fault code of 4.
+### Analog controller
 
-If this occurs, the vehicle may be running either too lean or too rich. Slightly lean or rich can increase EGTs however very lean or rich can decrease EGTs. EGT management is a fine balance best discussed seperately as
+1. Set **Wideband controller type** to **Analog**.
+2. Wire the controller's output to an analog input and select it in **Input channel 1**.
+3. Pick your controller in **Common O2 Controllers**, or enter two points from its manual.
+4. Burn, then compare the ECU's reading with the controller's own gauge. If they differ by a steady amount, adjust **Correction**. A poor shared ground is a common cause.
+
+### CAN controller
+
+1. In the CAN settings, enable CAN read and write. Set the bitrate of the bus the controller is on to match the controller (500 kbps for FOME controllers).
+2. Select the controller type, burn, and power cycle the ECU.
+3. Set each channel's **bus** and **index** to match its controller.
+
+To use two FOME controllers, give them different indexes: connect only one, press **Set Index 0** or **Set Index 1**, then repeat with the other.
+
+:::warning
+The **Set Index** buttons change every controller that is connected. If no controller answers, the ECU raises a critical error, so check that the controller is powered first. Set indexes and update firmware with the engine stopped.
+:::
+
+:::note
+Power cycle the ECU after changing **Wideband controller type**. Changing from a CAN type to **Analog** can raise a critical error until you do.
+:::
+
+## Checking it works
+
+- With a CAN type, the **WBO 1 Alive** to **WBO 4 Alive** indicators light while messages are arriving. Alive doesn't mean the reading is valid.
+- Watch the **Lambda 1** gauge, and **Air/Fuel Ratio** for AFR on your fuel's scale. A reading of 0 means there is no valid reading.
+- In analog mode, **Raw: AFR** is the input voltage for **Lambda 1**.
+- A warm, well-tuned engine at idle and cruise should read close to the [target](/Fuel/Fuel-Settings/AFR-setting). During [deceleration fuel cut](/Fuel/Fuel-Settings/DFCO) the reading should go very lean, or to 0.
+
+FOME controllers also log these for each channel (shown for channel 1):
+
+| Channel | What to expect |
+| --- | --- |
+| WBO 1: Status code | 0 preheat, 1 warming up, 2 running, 3 failed to heat, 4 overheat, 5 underheat |
+| WBO 1: Temperature | Around 780 °C once running with an LSU 4.9 |
+| WBO 1: Nernst Voltage | Close to 0.45 V |
+| WBO 1: ESR | Sensor resistance, which the controller uses to judge temperature |
+| WBO 1: Heater duty / Pump duty | Drive levels for the heater and pump |
+| WBO 1: Time since comms | Seconds since the last message |
+
+A FOME controller only reports a valid reading once the sensor is at temperature, the Nernst voltage is within 0.1 V of 0.45 V and lambda is above 0.6.
+
+## If it fails
+
+A CAN reading becomes invalid while the sensor warms up, when the controller reports it isn't valid, or when messages stop arriving. An analog reading is only rejected if it works out below 0 or above 5 lambda, so an unplugged, unpowered or still warming controller can look like a real reading.
+
+A built-in or module FOME controller reads up to about 2.0 lambda. Leaner than that, it may either go off scale or stay at 2.0, so don't count on the number.
+
+While a reading is invalid:
+
+- The gauges, logs and CAN outputs show 0.
+- Closed loop correction for that bank pauses and holds its trim.
+- Lambda protection doesn't act (**Lambda 1** only), so the engine is unprotected.
+- Fuelling otherwise carries on from your tables.
+
+A FOME controller fault (status 3 to 5) switches the sensor heater off and logs P2900 for **Lambda 1**, or P2901 for the other channels. It tries again after the engine has stopped (unless **Force O2 sensor heating** is on), or after a power cycle.
+
+A FOME controller with incompatible firmware raises P2902, a critical error that stops the engine. Use **Update** to bring it up to date. See [Fault Codes](/Limits-And-Protections/Fault-Codes).
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| Reads 0, **Alive** indicator off | Controller unpowered, CAN wiring or termination, wrong **bus**, **index**, type or bitrate |
+| Reads 0 with **Alive** on | Engine not running, sensor still warming, controller fault, or mixture outside the measurable range |
+| No reading until well after start | Controller powered from the fuel pump supply or similar, so it starts late. Otherwise normal warm-up |
+| Status 3, failed to heat | Heater wiring, controller power supply or a dead sensor |
+| Status 4, overheat (more than 100 °C above target) | Exhaust too hot at the sensor. Check the mounting position, then mixture and ignition timing |
+| Status 5, underheat (more than 100 °C below target) | Heater or sensor wiring, or the sensor is being cooled |
+| High Nernst voltage, reading 0 or very rich | Engine running very rich |
+| Low Nernst voltage under normal running | Engine running very lean. Add fuel before loading it further |
+| Reads rich during fuel cut | Leaking injector, or oil getting into the exhaust (engine or turbo) |
+| Analog reading differs from the controller's gauge | Wrong preset or calibration, or ground offset |
+| Critical error on **Set Index** | No controller answered |
+
+## Related
+
+- [Wideband module hardware](/Hardware/Aux-Hardware/Wideband-Module)
+- [Target Lambda and AFR Tables](/Fuel/Fuel-Settings/AFR-setting)
+- [Closed Loop Fuel Correction](/Fuel/Fuel-Settings/Closed-Loop-Fuel)
+- [Lambda Protection](/Limits-And-Protections/Lambda-Protection)
+- [Air Fuel Ratio](/Fundamentals-Of-Tuning/AFR)

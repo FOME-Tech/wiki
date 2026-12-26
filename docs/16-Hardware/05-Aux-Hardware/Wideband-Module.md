@@ -55,7 +55,7 @@ When the green LED is off and the blue LED is flashing, this indicates an error.
 
 |Blinks|Meaning|
 |------|-------|
-|3|Sensor failed to heat up within 30 seconds|
+|3|Sensor failed to heat up within 60 seconds|
 |4|Sensor overheated after entering closed loop mode|
 |5|Sensor unexpectedly cold after entering closed loop mode (bad wiring?)|
 

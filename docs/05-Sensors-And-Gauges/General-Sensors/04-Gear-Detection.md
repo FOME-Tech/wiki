@@ -2,7 +2,7 @@
 
 Gear detection works out which gear the transmission is in by comparing engine speed with vehicle speed. The detected gear is available to the CAN dash outputs, Lua scripts, the torque model, traction control and the general purpose PWM tables. It needs a working [vehicle speed signal](/Sensors-And-Gauges/General-Sensors/VSS).
 
-Settings are under **Sensors > Speed sensor**, in the **Gear Detection** panel.
+Settings are under **Sensors > Vehicle speed sensor**, in the **Gear Detection** panel.
 
 ## How it works
 

@@ -1,14 +1,14 @@
 # Turbo Speed
 
-FOME can read the speed of a turbocharger from a speed sensor on the compressor, and report it in RPM. The turbo speed is for information only. No engine control feature uses it, but it is useful in logs for matching a turbo, and can drive a general purpose PWM output or a Lua script.
+FOME can read the speed of a turbocharger from a speed sensor on the compressor, and report it in RPM. It is useful in logs for matching a turbo, and can be read by a Lua script or used as a table axis. No engine control feature uses it unless you choose it as an axis.
 
 Settings are under **Sensors > Misc sensors**.
 
 ## How it works
 
-The sensor gives a pulse train, one pulse per blade pass or per target on the shaft. FOME counts the falling edge of each pulse and measures the time between edges to get a frequency. It multiplies that by **Turbo Speed Multiplier** and by 60 to get RPM. The result is smoothed by a filter.
+The sensor gives a pulse train, one pulse per blade pass or per target on the shaft. The ECU counts the falling edges, measures their frequency over **Turbo speed averaging window**, then multiplies by **Turbo Speed Multiplier** and by 60 to get RPM.
 
-The reading only updates as pulses arrive. If no pulse arrives for 500 ms the reading becomes invalid, so a stopped turbo shows 0.
+If pulses are further apart than the window, the ECU measures from the previous pulse instead. When the next pulse is late, the reading starts to fall, and after 2 seconds without one it reads 0. A stopped turbo therefore reads 0, which is a normal reading and not a fault.
 
 ## Settings
 
@@ -16,41 +16,41 @@ The reading only updates as pulses arrive. If no pulse arrives for 500 ms the re
 | --- | --- | --- |
 | Turbo Speed Sensor | - | Input pin the sensor is wired to. Leave unset if there is no sensor |
 | Turbo Speed Multiplier | mult | Shaft revolutions per input pulse |
-| turbochargerFilter | - | Smoothing of the reading. Smaller values smooth more. Found under **Controller > Experimental/Broken** |
+| Turbo speed averaging window | ms | Time the pulse frequency is averaged over. Longer is smoother but slower to respond |
 
 ### Turbo Speed Multiplier
 
-Set this to the number of turbo shaft revolutions for each pulse. For a sensor that gives 4 pulses per revolution, enter 0.25.
-
-### turbochargerFilter
-
-Values are limited to between 0.001 and 0.35 inside the ECU. The reading is averaged over about 1 divided by this many pulses, so the default of 0.01 is roughly 100 pulses.
+This is 1 divided by the pulses per shaft revolution. For a sensor that gives 4 pulses per revolution, enter 0.25. If the sensor or its interface divides the signal, include that division.
 
 ## Setup
 
-1. Choose the input pin in **Turbo Speed Sensor**. The input counts falling edges, so the signal must be a clean digital pulse train.
+1. Choose the input pin in **Turbo Speed Sensor**. The signal must be a clean digital pulse train.
 2. Set **Turbo Speed Multiplier** from the pulses per revolution.
-3. Burn, and check the reading against a known speed, if you have one.
+3. Burn, and check the reading against a known speed, if you have one. Raise the averaging window if the reading is noisy.
 
 ## Checking it works
 
-The gauge is **Turbocharger Speed**, and the log channel is the same. Both are in RPM, at 10 RPM resolution, and the gauge reads up to 300,000 RPM.
+The gauge and log channel are both **Turbocharger Speed**, in RPM, in steps of 10 RPM. The gauge reads up to 300,000 RPM.
 
 - With the engine off it should read 0.
 - With the engine running it should rise with boost.
 
+As a table axis, **Turbo speed kRPM** is in thousands of RPM, so a bin of 100 means 100,000 RPM.
+
 ## If it fails
 
-There is no fault code. If the input isn't configured, there are no pulses for 500 ms, or the signal is lost, the reading is invalid. **Turbocharger Speed** reads 0, general purpose PWM outputs using **Turbo speed** as an axis use their error duty, and the reading is nil in Lua. Nothing else depends on it.
+There is no fault code. A disconnected or dead sensor reads 0, the same as a stopped turbo, so a table that uses turbo speed as an axis sees 0. If no pin is set, the reading is invalid: **Turbocharger Speed** shows 0, a [General purpose PWM](/Outputs/GPPWM) output using it as an axis uses its **Duty if error** value, and Lua reads nil.
 
 ## Troubleshooting
 
 | Symptom | Likely cause |
 | --- | --- |
 | Always 0 | No pin chosen, sensor not connected, or the signal isn't a clean digital pulse train |
-| Reads a multiple or fraction of the correct speed | Wrong **Turbo Speed Multiplier**, or noise causing extra edges |
-| Reading jumps around | Noisy signal, or the filter value is too high |
+| Reads a multiple or fraction of the correct speed | Wrong **Turbo Speed Multiplier** |
+| Reading jumps upwards | Noise adding extra edges |
+| Reading is noisy | **Turbo speed averaging window** too short |
 
 ## Related
 
 - [Boost Control](/Air-Path/Boost-Control)
+- [General purpose PWM](/Outputs/GPPWM)

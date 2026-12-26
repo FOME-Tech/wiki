@@ -6,7 +6,7 @@ Settings are under **Cranking > After-start enrichment**, plus **Cranking > Afte
 
 ## How it works
 
-After-start enrichment is a fuel multiplier, applied to the running fuel along with the other corrections such as the warm-up [CLT Multiplier](/Fuel/Fuel-Settings/CLT-Multiplier). Its clock starts when cranking ends, the moment RPM passes the **Cranking RPM limit** (see [Cranking RPM Limit](/Cranking-Control/Cranking-RPM-Limit)). It doesn't apply while cranking.
+After-start enrichment is a fuel multiplier, applied to the running fuel along with the other corrections such as the warm-up [CLT Multiplier](/Fuel/Fuel-Settings/CLT-Multiplier). Its clock starts when cranking ends, the moment RPM passes the **Cranking RPM limit** (see [Cranking RPM Limit](/Cranking-Control/Cranking-RPM-Limit)). It doesn't apply while cranking. While it's active, [DFCO](/Fuel/Fuel-Settings/DFCO) won't cut fuel.
 
 There are two modes, chosen with **After start enrichment mode**.
 

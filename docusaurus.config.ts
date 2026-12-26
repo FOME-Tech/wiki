@@ -104,6 +104,54 @@ const config: Config = {
       {
         redirects: [
           {
+            from: '/r/ignition',
+            to: '/Ignition/Ignition-Settings/Ignition_Mode/',
+          },
+          {
+            from: '/r/dwell',
+            to: '/Ignition/Ignition-Settings/Dwell/',
+          },
+          {
+            from: '/r/coil-test',
+            to: '/Ignition/Ignition-Settings/Ignition-coil-testing/',
+          },
+          {
+            from: '/r/ign-advance',
+            to: '/Ignition/Ignition-Settings/Ignition-Advance-Table/',
+          },
+          {
+            from: '/r/ign-clt',
+            to: '/Ignition/Ignition-Settings/Ignition-Coolant-Correction/',
+          },
+          {
+            from: '/r/ign-iat',
+            to: '/Ignition/Ignition-Settings/IAT-Ignition-Adder/',
+          },
+          {
+            from: '/r/ign-trim',
+            to: '/Ignition/Ignition-Settings/Ignition-Cylinder-Trim/',
+          },
+          {
+            from: '/r/tps',
+            to: '/Sensors-And-Gauges/General-Sensors/TPS/',
+          },
+          {
+            from: '/r/vss',
+            to: '/Sensors-And-Gauges/General-Sensors/VSS/',
+          },
+          {
+            from: '/r/wideband',
+            to: '/Sensors-And-Gauges/Fuel-Sensors/Wideband/',
+          },
+          {
+            from: '/r/can-inputs',
+            to: '/CAN/CAN-Inputs/',
+          },
+          {
+            from: '/r/wifi',
+            to: '/Tools/Wi-Fi/',
+          },
+          {
             from: '/r/base-engine',
             to: '/Base-Engine/Base-Engine-Settings/',
           },
