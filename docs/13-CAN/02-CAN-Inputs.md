@@ -115,7 +115,7 @@ A virtual input returns to its **Default value** after its timeout.
 
 | Symptom | Likely cause |
 | --- | --- |
-| Nothing from CAN, **CAN: Rx** not counting | **CAN read enabled** off, no reboot since enabling it, wrong **Bitrate** or wiring |
+| Nothing from CAN, **CAN: Rx** not counting | **CAN read enabled** off or not burned, wrong **Bitrate** or wiring |
 | Critical error about duplicate sensor registration | Wired speed sensor **Input** still set. Turn **Enable CAN VSS** off, set **Input** to **NONE**, turn it on again and power cycle |
 | CAN received but no speed | Wrong **CAN VSS type**, or the wrong **Convert wheel to vehicle speed** choice for that type |
 | Speed consistently high or low | **CAN VSS scaling** |

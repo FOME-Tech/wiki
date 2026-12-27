@@ -76,13 +76,13 @@ With **Allow OpenBLT** on, a two-byte message with ID 0x667 restarts the ECU int
 
 :::
 
-Changes to **CAN read enabled**, **CAN write enabled**, **Bitrate** and the pins need a reboot. Burn, then power cycle the ECU when TunerStudio shows **Reboot required**. The other settings on this page don't.
+Changes to **CAN read enabled**, **CAN write enabled**, **Bitrate** and the pins restart the bus when you burn. Messages are lost for a moment while it restarts, including those from CAN wideband controllers. Changing one bus's **Bitrate** or pins doesn't interrupt the other bus.
 
 ## Setup
 
 1. Turn on **CAN read enabled** and **CAN write enabled**.
 2. Set **Bitrate** to match the other devices on that bus. OBD2 and most aftermarket devices use 500kbps.
-3. Burn and power cycle.
+3. Burn.
 4. For a dash, wire it to the primary CAN bus and pick **CAN dash type**.
 5. For the broadcast, turn on **Enable FOME CAN broadcast**, choose **FOME CAN data bus** (it sends nothing while this is **none**), and set **ECU base address**, **Address type** and **Data transmit period** to suit the receiver.
 
@@ -102,11 +102,10 @@ The dash and broadcast messages keep being sent when a sensor fails or isn't fit
 
 | Symptom | Likely cause |
 | --- | --- |
-| Nothing on the bus at all | **CAN write enabled** is off, or no reboot since turning it on |
+| Nothing on the bus at all | **CAN write enabled** is off, or the change isn't burned |
 | **CAN: Tx err** climbing, **CAN: Rx** still | Wrong **Bitrate**, CAN H and L swapped, wrong bus, missing 120 Ω termination (FOME ECUs terminate every CAN bus internally, so check the far end; other hardware running FOME may not), or no other device powered |
 | Dash does nothing, but transmit is fine | Wrong **CAN dash type**, or the dash is on the secondary bus |
 | FOME broadcast missing | **FOME CAN data bus** is **none** or the wrong bus, or the receiver expects a different **ECU base address** or **Address type** |
-| **Reboot required** showing | A bus setting changed. Power cycle the ECU |
 
 ## Related
 

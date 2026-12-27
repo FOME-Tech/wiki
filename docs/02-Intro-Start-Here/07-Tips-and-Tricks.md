@@ -2,7 +2,9 @@
 
 ## Settings Apply When You Burn
 
-Settings take effect as soon as you burn. You don't need to power cycle the ECU after changing them. A few settings only take effect after a restart, mostly the pins and hardware setup for H-bridges (electronic throttle and some idle steppers), CAN, SPI buses and onboard chips. TunerStudio tells you when a change needs one: it prompts you to power cycle after the burn, or shows a **Reboot required** indicator. Power cycle the ECU when it does.
+Settings take effect as soon as you burn. You don't need to power cycle the ECU after changing them. A few settings only take effect after a restart, mostly the pins and hardware setup for H-bridges (electronic throttle and some idle steppers), SPI buses and onboard chips. TunerStudio prompts you to power cycle after the burn when a change needs one.
+
+If TunerStudio shows **Reboot required**, a problem in the tune stopped the ECU from starting fully. Fix the problem, burn, then power cycle the ECU.
 
 ## Always Have a Main Relay
 
