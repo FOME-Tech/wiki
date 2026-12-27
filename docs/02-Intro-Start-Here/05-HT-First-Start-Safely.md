@@ -1,92 +1,141 @@
 # Performing a Safe First Start
 
-## Safety Considerations
+Most first-start trouble comes from wiring, sensors or timing, not the fuel table. This procedure checks each of them before there's any fuel in the engine. Finish [setting up the board](/Intro-Start-Here/HT-Set-Up) first.
 
-- Never perform the first start alone; have a second person monitor surroundings and assist in emergencies.
-- Keep a fire extinguisher rated for fuel and electrical fires within arm’s reach.
-- Ensure the workspace is clear of all flammable liquids, loose tools, and debris.
-- Ensure the workspace has proper ventilation.
-- Stop immediately if you detect strong fuel smells.
+## Safety
 
-## 1. Preparation
+- Don't do the first start alone. Have a second person watch the engine bay while you watch the laptop.
+- Keep a fire extinguisher rated for fuel and electrical fires within arm's reach. You need it for the output tests too.
+- Clear away flammable liquids, rags, loose tools and anything near the belts and fans.
+- Work outside or with good ventilation.
+- Put the car in neutral or park, put the parking brake on and chock the wheels.
+- Agree how you'll stop the engine: ignition off.
 
-- Sensor Verification: Ensure all sensors—MAP/MAF, CLT, IAT, TPS, and fuel pressure—are functional and correctly calibrated.
-- Cranking Readiness: Confirm the engine cranks robustly with a consistent speed; address any starter or battery issues beforehand.
-- Fuel System Check: Verify the fuel pump and pressure regulator are operational, and that there is sufficient fuel in the tank.
-- Injector and Ignition Setup: Ensure injectors and ignition coils are correctly wired and configured to the appropriate ECU channels.
-- Trigger Wheel Information: Obtain accurate details about your crank trigger wheel, including the number of teeth and TDC offset.
+:::warning
+If you smell strong fuel, see a leak, or hear knocking or grinding, stop straight away.
+:::
 
-## 2. Initial Steps
+## 1. Before you begin
 
-- Disable Fuel and Ignition: In TunerStudio, disable fuel injection and ignition to safely test the crank sensor.
-- Crank Sensor Verification: In TunerStudio, navigate to Diagnostics & High-Speed Logger → Tooth Logger. Use the high-speed logger to confirm that the crank sensor accurately reads the trigger wheel pattern.
-- TDC Confirmation: Set the cranking advance angle to zero. (Later on, you will need to use a timing light while cranking to verify the TDC position).
+- The battery is fully charged and the starter turns the engine briskly.
+- The engine has oil and coolant, and there's fresh fuel in the tank.
+- You know which mark on the crank pulley is TDC for cylinder 1, and you have a timing light.
+- The injectors and coils are wired to the outputs set in TunerStudio.
+- **The fuel pump fuse or relay is out.** The ECU runs the pump for a moment every time the ignition comes on. Pulling the fuse is the only sure way to keep fuel out of the rail during the first checks. If the rail is already under pressure, relieve it.
 
-## 3. Connect TunerStudio to Your ECU
+## 2. Check the sensors
 
-- Bring Your Dashboard to Life: Connect your FOME ECU to TunerStudio. Once connected, the dashboard should display sensor inputs and output values like ignition timing and dwell.
-- Verify Sensor Readings:
-  - Coolant Temperature (CLT): Should match the ambient temperature initially.
-  - Intake Air Temperature (IAT): Similar to CLT, depending on engine setup.
-  - Battery Voltage (BV): Should read 12.5V or higher.
-  - Manifold Air Pressure (MAP/MAF): For MAP-based setups, expect a reading near 100kPa at atmospheric pressure.
-  - Throttle Position Sensor (TPS): Push the throttle pedal and confirm a response on the dashboard. ( Check ETB calibration section if you have Electronic Throttle Body ETB)
-- Initial System Check:
-  - Look for any erratic sensor values or error codes.
-  - Ensure RPM displays "0" when the engine is not running.
+Switch the ignition on, but don't start the engine. Connect TunerStudio, and check these readings:
 
-## 4. Calibrate Throttle Pedal (TPS)
+| Reading | What to expect |
+| --- | --- |
+| **RPM - engine speed** | 0 |
+| **Battery** | About 12.5 V, close to a multimeter across the battery |
+| **Coolant temp** and **Intake air temp** | Both close to the outside air temperature on a cold engine |
+| **MAP** | Local air pressure: about 100 kPa at sea level, lower at altitude |
+| **Throttle position** | 0 % closed, 100 % wide open, moving smoothly in between |
 
-- In TunerStudio:
-  - Navigate to Tools → Calibrate TPS.
-  - Without touching the throttle, click Get Current for "Closed Throttle ADC Count."
-  - Fully depress the throttle pedal and click Get Current for "Full Throttle ADC Count."
-  - Save (Burn) the calibration to the ECU.
-- Verify the calibration by observing smooth TPS values as you operate the pedal.
+To calibrate the throttle position sensor (TPS) on a cable throttle:
 
-## 5. Test Outputs (Fuel, Spark, and More)
+1. Open **Tools > Calibrate TPS** in TunerStudio.
+2. With the throttle closed, capture the closed position.
+3. Hold the pedal to the floor and capture the full throttle position.
+4. Accept the values, then burn.
 
-- Fuel Pump Test:
-  - If your fuel pump is ECU-controlled, go to Controller → Bench Test & Commands in TunerStudio.
-  - Test the "Fuel Pump" output; you should hear the pump running.
-- Ignition Spark Test:
-  - **Only perform a spark test if necessary since it is dangerous!**
-  - Test spark outputs, starting with primary cylinders (e.g., Spark #1 and Spark #3 for a 4-cylinder engine).
-  - To visually confirm, connect a spark plug to the ignition coil, ground it, and observe the spark while testing. Handle with care—HIGH VOLTAGE don’t harm yourself.
-- Injector Test:
-  - Test injectors using the same menu. For sequential systems, test all injectors individually (e.g., Injector #1, Injector #2, etc.).
-  - Listen for a distinct clicking sound during testing.
-- Other Outputs:
-  - Test auxiliary outputs like the Check Engine Light, cooling fan, and AC-related controls if applicable.
-- Safety Reminder:
-  - Keep a fire extinguisher nearby during output testing.
-  - Ensure the engine bay is free from flammable materials.
+[Throttle Position Sensor](/Sensors-And-Gauges/General-Sensors/TPS) shows how to calibrate it from the sensor voltage instead. On a drive-by-wire car, calibrate both the [pedal](/Sensors-And-Gauges/Driver-Controls-And-Feedback/APP) and the [throttle](/Air-Path/ETB/ETB-TPS).
 
-## 6. Cranking and First Start
+The indicators below the gauges should show no critical error and no sensor errors. If one does, fix the cause before you go on. See [Fault Codes](/Limits-And-Protections/Fault-Codes).
 
-1. Reset the ECU:
-    1. Turn off the ignition and disconnect the USB cable to ensure a clean state.
-    1. Reconnect the USB cable and turn on the ignition. Wait for TunerStudio to establish a connection.
-    1. Make sure Fuel and Ignition are enabled in TunerStudio,
-1. Monitor During Cranking:
-    1. Start cranking the engine and observe RPM on the dashboard.
-    1. Typical cranking RPM is between 150–400 RPM.
-1. Initial Firing:
-    1. If RPMs are registering but the engine isn’t catching, continue cranking.
-    1. It may take several seconds for the ECU to synchronize with the VPS and determine crankshaft position.
-1. Adjust During Startup:
-    1. If the engine sputters, adjust throttle input slightly to help it catch.
-    1. Monitor RPM and listen to any abnormal noise closely.
-    1. STOP immediately if you detect any of the below:
-        1. Strong fuel smells
-        1. Rapid temperature rises
-    1. Unusual engine noises
-1. Post-Start Adjustments:
-    1. Once the engine starts, stabilize idle by monitoring coolant temperature, Intake Air temperature and RPM.
-    1. Allow the engine to warm up for few seconds while observing for leaks or abnormal behavior.
+## 3. Test the outputs
 
-## Final Notes
+Do these tests with the fuel pump fuse still out and the engine stopped.
 
-- If the engine does not start after several attempts, revisit your sensor calibration and outputs in TunerStudio.
-- Engage with the FOME community forums for troubleshooting support.
-- **CONGRATULATIONS**
+:::warning
+Coils make enough voltage to injure you. Don't hold a plug or lead during a test. If there's any fuel or fuel smell around, don't test spark.
+:::
+
+1. **Injectors.** Press each button in **Fuel > Injector test**, and check that the right injector clicks. See [Injector Testing](/Fuel/Injectors/Injector-testing).
+2. **Coils.** Read the safety notes in [Ignition Coil Test](/Ignition/Ignition-Settings/Ignition-coil-testing). Then press each button in **Ignition > Ignition coil test**, and check that the right cylinder sparks.
+3. **Everything else.** Use **Controller > Bench test** for the fans and the idle valve. See [Bench Test](/Tools/Bench-Test).
+
+## 4. Check the crank signal
+
+1. Turn off **Enabled** in **Fuel > Injection configuration** and in **Ignition > Ignition settings**.
+2. Burn. The **Injection OK** and **Ignition OK** indicators change to "setting disabled".
+3. Crank the engine for a few seconds and watch TunerStudio:
+   - **RPM - engine speed** should show a steady cranking speed, typically 150 to 400 RPM.
+   - **Trigger OK** should not change to **Trigger ERR**.
+
+If either is wrong, follow [Trigger Troubleshooting](/Base-Engine/Trigger/Trigger-Troubleshooting). It uses the **Trigger Logger**, on TunerStudio's **Diagnostics & High Speed Loggers** tab, to record the signal.
+
+On a new or rebuilt engine, use this cranking to build oil pressure too.
+
+## 5. Check the timing while cranking
+
+Do this before adding fuel. Badly wrong timing can make the engine kick back or backfire.
+
+1. Turn **Enabled** back on in **Ignition > Ignition settings**. Leave injection off and the pump fuse out.
+2. In the same dialog, set **Timing Mode** to **fixed**.
+3. Set **Fixed Timing** to a value you can read on your pulley marks, such as 10.
+4. In **Cranking > Cranking settings**, write down the present **Timing Advance mode** and **Fixed cranking advance**.
+5. Set **Timing Advance mode** to **Fixed (auto taper)**.
+6. Set **Fixed cranking advance** to the same value as **Fixed Timing**, then burn. The ECU now uses that one angle both while cranking and once running.
+7. Connect the timing light to cylinder 1 and crank the engine.
+8. If the marks don't agree with your value, correct **Trigger Angle Advance**. See [Trigger Setup](/Base-Engine/Trigger/Trigger-Setup#trigger-angle-advance).
+
+The mark moves around a little at cranking speed, so get it close for now. You set it accurately once the engine runs.
+
+## 6. Check for fuel leaks
+
+1. Switch the ignition off and refit the fuel pump fuse or relay.
+2. Switch the ignition on. The pump should run for a moment.
+3. Press **Fuel pump on** in **Controller > Bench test**. The pump now runs until you press **Fuel pump off**, even with the engine stopped.
+4. Check the fuel pressure.
+5. Look for leaks at every joint, hose and injector.
+6. Press **Fuel pump off**.
+
+## 7. Start the engine
+
+1. Turn **Enabled** back on in **Fuel > Injection configuration**, and burn.
+2. With the ignition on, check that **Injection OK** and **Ignition OK** both show OK.
+3. Start a [data log](/Tools/Data-Logging). If the engine doesn't start, the log helps you find out why.
+4. Crank for up to about 10 seconds at a time. Let the starter cool between attempts.
+5. If the engine catches but struggles, open the throttle slightly.
+6. If it doesn't catch after a few attempts, stop and use the [table below](#troubleshooting). More cranking just floods it.
+
+The ECU normally needs only a turn or two of the crank to find its position.
+
+## 8. Once it's running
+
+:::warning
+Don't drive the car or load the engine until the timing light agrees with the ECU and the fuelling is close to target.
+:::
+
+1. If there's no oil pressure within a few seconds, stop the engine.
+2. Check for fuel, oil and coolant leaks.
+3. Set the timing accurately with the timing light. See [Trigger Setup](/Base-Engine/Trigger/Trigger-Setup#setup).
+4. Set **Timing Mode** back to **dynamic**.
+5. Set **Timing Advance mode** and **Fixed cranking advance** back to the values you wrote down, then burn.
+6. Once the wideband has warmed up, watch **Lambda 1**. If the engine is very rich or lean, correct the fuelling before you let it idle for long.
+7. Watch **Coolant temp** while the engine warms up. It should climb steadily and level off, and the fans should come on at the temperature you set.
+8. Save the tune to your computer.
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| No RPM while cranking | Crank sensor wiring or input. See [Trigger Troubleshooting](/Base-Engine/Trigger/Trigger-Troubleshooting) |
+| RPM shows, but no spark or fuel | Read the reason on the **Injection OK** and **Ignition OK** indicators. See [Fuel and Ignition Cut Codes](/Limits-And-Protections/Clear-Reason-Codes) |
+| Spark and RPM are fine, no sign of firing | No fuel pressure, or far too little [cranking fuel](/Cranking-Control/Cranking-Fuel) |
+| Wet plugs, strong fuel smell | Flooded. Stop and let it air out. If **Enable flood clear** is on, crank with the pedal to the floor. This keeps the injectors off |
+| Kicks back or backfires | Timing or [firing order](/Base-Engine/Firing-Order) wrong, or a coil on the wrong cylinder. Go back to sections 3 and 5 |
+| Timing light looks right, but it runs badly or not at all | Timing a full crank turn out. See [Trigger Angle Advance](/Base-Engine/Trigger/Trigger-Setup#trigger-angle-advance) |
+| Fires, then dies | Not enough [after-start enrichment](/Cranking-Control/Cranking-Fuel/After-Start-Enrichment) or idle air |
+
+If you're still stuck, ask on the [FOME Discord](https://discord.gg/EEg2fbhQD4). Post your tune and a log of a start attempt.
+
+## Related
+
+- [Quick Start to fuel tuning](/Fundamentals-Of-Tuning/Quick-Start-to-fuel-tuning)
+- [Idle Tuning](/Idle-Control/Idle-Tuning)
+- [Main Relay](/Outputs/Main-Relay)

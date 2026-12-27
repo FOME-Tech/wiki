@@ -1,3 +1,5 @@
 # Where to Find Tunes
 
-Tunes and logs uploaded by the community can be found [on FOME's tuning portal](https://tunes.fome.tech).
+FOME users share their tunes and logs on [FOME's tuning portal](https://tunes.fome.tech).
+
+The firmware also has built-in presets for some engines. See [Popular vehicles](/Base-Engine/Base-Engine-Settings#popular-vehicles).

@@ -1,74 +1,76 @@
 # Updating the firmware
 
-Updating the firmware is easy to do, however it is important to do it correctly to prevent errors or board
-misconfiguration.  A guide to downloading FOME firmware and setting up TunerStudio can be found
-[on this page](../HT-Set-Up).
+Update the ECU with the **FOME console**, a program included in every firmware release. It restarts the ECU into its bootloader (the small program that installs firmware), writes the new firmware and starts it. TunerStudio then puts your tune back on the ECU.
 
-Updating firmware involves a process sometimes called "flashing" or even "programming" the ECU.  Generally, these all
-refer to the same thing: taking the compiled FOME firmware and loading it into the non-volatile flash memory on the ECU.
+If the console doesn't detect the ECU, or an update stopped part way, see [Flashing Software Notes](/Tools/Flashing-Software-Notes).
 
-## Updating the firmware with FOME console
+## Before you start
 
-After confirming the firmware to flash to the ECU, software to do so must be used.  FOME provides a utility, the **FOME
-console**, which is capable of flashing firmware to supported ECUs and is the recommended way to update FOME firmware.
-The FOME console is included with each firmware release, and bundles can be downloaded from [the release
-page](https://github.com/FOME-Tech/fome-fw/releases).
+- **Save your tune.** Connect TunerStudio to the ECU and save, so that your project has the latest tune. This matters most if you last tuned from another computer. Then use **File > Save Tune As** to keep a separate backup.
+- **Read the changelog.** It's `CHANGELOG.md` in the [firmware folder on GitHub](https://github.com/FOME-Tech/fome-fw/tree/master/firmware). Look for **Breaking Changes** in every release since the one on your ECU. They list the settings you may need to check or set again.
+- **Download the bundle for your board** from the [releases page](https://github.com/FOME-Tech/fome-fw/releases). The file name includes the board, for example `fome_bundle_proteus_f7.zip`. If a board comes with different processors, as Proteus does, each has its own bundle.
+- **Extract the whole zip.** Don't run the console from inside the zip or move it on its own, because it needs the other files. Don't rename the extracted folder, because the console uses the name to check that the firmware matches your ECU.
+- **Install Java 21 or newer** if you don't have it. On Windows, the console sends you to the download page if it can't find it.
 
-After extracting the bundle contents, navigate to the 'drivers/' directory and install the drivers. After, navigate to the `console/` directory and run the FOME console program (e.g.
-`fome_console.exe` if using Windows).  After first confirming **TunerStudio is not running**, connect the ECU to the
-computer.  FOME console will automatically detect the board and present similar to the display below.
+## Update the ECU
 
-![image](Updating-FW/fomeconsole.png)
+:::warning
 
-Next, choose the *Update Firmware* button and leave the board connected until the console notifies that the update was
-successful with a green display.  Only once the console has presented this success message, disconnected and re-connect
-the ECU to the computer to reboot it with the new firmware.
+Stop the engine before you update. The ECU stops controlling it as soon as the update starts.
 
-![image](Updating-FW/fwsuccess.png)
+:::
 
-If the update completes successfully, congratulations; proceed to [the Setting up TunerStudio
-section](#setting-up-tunerstudio).  If the update does not complete successfully, the firmware may need to be loaded by
-first forcing the board into bootloader or Device Firmware Update (DFU) mode, documented in the next section.
+1. Close TunerStudio. Only one program can use the ECU's USB connection at a time.
+2. Connect the ECU by USB. The automatic update doesn't work over Wi-Fi.
+3. Open the `console` folder from the bundle.
+4. Run `fome_console.exe`. On macOS or Linux, run `java -jar fome_console.jar` in that folder.
+5. Wait for the ECU to appear in the port list as **FOME ECU w/ BL**.
+6. Check that **Auto OpenBLT Update**, the default, is selected next to the **Update Firmware** button.
+7. Click **Update Firmware**.
+8. If the console warns that you have the wrong firmware, click **Cancel**. Then download the bundle for the board named in the warning.
+9. Leave the ECU connected and powered until the window turns green and says **Update completed successfully!**
 
-## Updating firmware via manual bootloader/DFU mode
+The ECU then restarts by itself. If it doesn't reconnect after a few seconds, switch off its power, unplug USB, and power it up again.
 
-In the event of a firmware update/flash failure, or some other firmware corruption issue, such that FOME console nor
-TunerStudio recognize the ECU when connected, the board needs to be first forced into bootloader mode before updating.
-In these situations, the FOME console cannot communicate with the firmware and so is unable to configure it into
-bootloader mode for updating.
+Windows 10 and 11 don't need any drivers for this.
 
-To enter bootloader mode, on the ECU you will need to access buttons or pins on the main board to force the processor
-into this mode.  Some boards use a momentary button, likely near to the reset button, to force this mode during
-power-up.  Others might use a set of pins or pads that need shorted to force this mode during power-up.  Press the
-button or short the pins with the ECU disconnected from the computer, then simultaneously connect the ECU into the
-computer.  Once connected, the button can be released or the short removed.
+If the list shows **FOME ECU** without **w/ BL**, the ECU doesn't have the bootloader yet. This is usual for firmware older than release 2312. See [ECUs without the bootloader](/Tools/Flashing-Software-Notes#ecus-without-the-bootloader).
 
-When a board has been successfully booted into bootloader/DFU mode, the FOME console will recognize this and display the
-manual DFU update selection.
+## Reconnect TunerStudio
 
-![image](Updating-FW/mandfu.png)
+After an update, the ECU has default settings, but your TunerStudio project still has your tune. TunerStudio converts your tune to the new firmware's format and writes it back to the ECU.
 
-Next, choose the *Update Firmware* button and leave the board connected until the console notifies that the update was
-successful with a green display.  Only once the console has presented this success message, disconnected and re-connect
-the ECU to the computer to reboot it with the new firmware.
+:::warning
+When TunerStudio compares the ECU with your project, keep the settings from your project. If you choose the ECU's settings, the defaults replace the tune in your project.
+:::
 
-## Setting up TunerStudio
+1. Close the FOME console.
+2. Open your project in TunerStudio and connect.
+3. When TunerStudio reports a signature mismatch, click **Update ECU Definition**. The project still has the old firmware's definition.
 
-With the ECU connected, open TunerStudio with the associated project.  TunerStudio will recognize that the project's ECU
-definition is out of date and display a prompt to update it.  Choose the *Update ECU Definition* button, which will
-attempt to automatically update the definition from official sources.  If an official definition cannot be found,
-manually load the `.ini` definition file associated with the firmware (i.e. from the downloaded bundle).
+   ![TunerStudio signature mismatch window](Updating-FW/ecudef.png)
 
-![image](Updating-FW/ecudef.png)
+4. If TunerStudio can't find the definition itself, load the `.ini` file from the top folder of the bundle.
+5. When TunerStudio shows the differences between the ECU and your project, choose the settings from your project.
+6. Burn the tune.
+7. Check the settings listed under **Breaking Changes**.
+8. Check that the sensors read correctly before you start the engine.
 
-Next, under the *Controller* tab, open the *Popular vehicles* menu and choose the top button (e.g. *Hellen NB1 36 wheel*
-as shown here) to load the preset for your vehicle (**not the button to *Reset firmware settings***).
+If you chose the ECU's settings by mistake, or you're using a new project, load your backup with **File > Load Tune (msq)**. Then continue from step 6.
 
-![image](Updating-FW/popularvehicles.png)
+## Troubleshooting
 
-Once the preset has been loaded, you can either start tuning or load your tune from the older firmware versions under
-*File > Load Tune (msq)*. After that, the update is complete!
+| Symptom | Likely cause |
+| --- | --- |
+| **No ports found!** | USB cable is charge-only or loose, the ECU has no power, or the firmware isn't running. If another cable and USB port don't help, see [Flashing Software Notes](/Tools/Flashing-Software-Notes) |
+| ECU is listed as **Unknown** | Another program, usually TunerStudio, is using the port. Close it, then unplug the ECU and plug it back in |
+| ECU is listed as **Unknown** on Linux | Your user can't open serial ports. Add it to the `dialout` group (the name can vary by distribution), then log out and back in |
+| **Couldn't find the OpenBLT bootloader after rebooting the ECU** | The computer was slow to detect the bootloader. If the ECU now shows as **OpenBLT Bootloader**, use **Manual OpenBLT Update**. If not, power cycle it and try again |
+| Update stopped part way | The bootloader is still there. Follow [Finish an interrupted update](/Tools/Flashing-Software-Notes#finish-an-interrupted-update) |
 
-## Troubleshooting and Other Notes
+When an update fails, the window turns red and the console copies its text to your clipboard. If you ask for help, paste that text into your message.
 
-See the [Flashing Software Notes](/Tools/Flashing-Software-Notes) page for troubleshooting and other flashing notes.
+## Related
+
+- [Flashing Software Notes](/Tools/Flashing-Software-Notes)
+- [First setup of a board](/Intro-Start-Here/HT-Set-Up)

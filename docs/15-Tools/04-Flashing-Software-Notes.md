@@ -13,7 +13,7 @@ Check that the bundle matches your board. In bootloader or DFU mode, the console
 
 :::
 
-After either one, [reload your tune](/Intro-Start-Here/HT-Updating-The-Firmware#reload-your-tune).
+After either one, [reconnect TunerStudio](/Intro-Start-Here/HT-Updating-The-Firmware#reconnect-tunerstudio) to put your tune back.
 
 ## Finish an interrupted update
 
