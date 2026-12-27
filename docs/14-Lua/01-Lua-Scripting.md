@@ -953,17 +953,17 @@ txCan(1, 0x203, 0, data) -- sends 0 bytes
 
 #### `setSparkSkipRatio(ratio)`
 
-:::info
-`setSparkSkipRatio` is only included in builds of FOME with launch control support enabled.
+Cuts a fraction of the engine's sparks to reduce torque. A value of 0 fires every spark, 0.25 skips one spark in four, and 1 skips every spark.
+
+The ECU picks which sparks to skip at random, and shares the cut equally between the cylinders. Fuel is still injected for a skipped spark.
+
+:::warning
+The unburned fuel from skipped sparks collects in the exhaust and can ignite there, which can damage the engine and the exhaust. Avoid long cuts.
 :::
-
-Sets how often the soft spark limiter skips a spark. A value of 0 fires every spark. The limiter never skips two sparks in a row, so the most it can do is skip every other spark, which happens at 0.5 and above.
-
-Below 0.5, sparks are skipped at random, and the share skipped is higher than the ratio: 0.1 skips about 17 % of sparks and 0.25 about 33 %.
 
 |parameter|type|description|
 |-:|--|:-|
-|`ratio`|float|The target spark-skip ratio, from 0.0 to 0.5. Higher values act the same as 0.5.|
+|`ratio`|float|The fraction of sparks to skip, from 0.0 to 1.0. Values outside this range act the same as the nearest limit.|
 
 ### Crankshaft Position Input
 
