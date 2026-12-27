@@ -79,19 +79,19 @@ This stops the ECU driving the throttle motors at all, so you can move the throt
 
 ## Setup
 
+:::warning
+Keep your fingers away from the throttle plate whenever the ignition is on. Auto calibrate and autotune move the throttle with no warning, and with the engine off the throttle follows the pedal.
+:::
+
 1. Wire the throttle motor to the H-bridge outputs and the two position sensors to analog inputs. Check your board's pinout. On boards without built-in H-bridges, set the pins and **Two-wire mode**, burn, and restart the ECU.
 2. Set **H-Bridge #1 function** to **Throttle 1** (and **H-Bridge #2 function** to **Throttle 2** for a second throttle). Burn.
 3. Set up the [accelerator pedal](/Sensors-And-Gauges/Driver-Controls-And-Feedback/APP), with both tracks.
 4. Set up and calibrate the [throttle position sensors](/Air-Path/ETB/ETB-TPS). If your throttle's second sensor only covers part of the range, see [Redundant Sensors](/Air-Path/ETB/Redundant-Sensors).
-5. Check the direction: with the engine off, press the pedal gently. The throttle should open and **Throttle position** should go up.
+5. Check the direction: with the engine off and **Disable ETB if engine is stopped** off, press the pedal gently. The throttle should open and **Throttle position** should go up.
 6. Set the [bias curve](/Air-Path/ETB/ETB-Bias-Table), then tune the [PID](/Air-Path/ETB/ETB-PID), starting with autotune.
 7. Shape the [pedal target](/Air-Path/ETB/ETB-Pedal-Target) table.
 8. Set the [idle range](/Air-Path/ETB/ETB-Idle).
 9. Leave jam detection on.
-
-:::warning
-Keep your fingers away from the throttle plate whenever the ignition is on. Auto calibrate and autotune move the throttle with no warning, and with the engine off the throttle follows the pedal.
-:::
 
 ## Checking it works
 

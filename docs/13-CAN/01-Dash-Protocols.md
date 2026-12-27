@@ -65,7 +65,7 @@ Some factory clusters need messages from other modules as well as the engine com
 
 | Setting | Units | Description |
 | --- | --- | --- |
-| Verbose Can / Verbose Can2 | - | Prints the bus's messages to the FOME console, for debugging |
+| Verbose Can / Verbose Can2 | - | Prints every message sent or received on this bus to the FOME console, for debugging |
 | Bitrate | - | Bus speed: 50, 83.33, 100, 125, 250, 500 kbps or 1 Mbps |
 | RX pin / TX pin | - | CAN pins. Proteus and Atlas set these themselves and hide them |
 | Allow OpenBLT | - | Lets a message on this bus restart the ECU into the bootloader, for firmware updates over CAN |

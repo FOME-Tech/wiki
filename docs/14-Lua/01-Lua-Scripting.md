@@ -32,7 +32,7 @@ For a basic introduction to the Lua language itself, see the [Lua reference manu
 ## Conventions
 
 - The Lua interpreter will trigger an error if there is a mistake in the program: check the FOME Console to see errors and script output. An error inside `onTick` or a CAN receive callback skips the rest of that call only, and the script keeps running. An error while the script is loading stops it from running at all.
-- Dividing by zero with `/` isn't an error by itself: it gives infinity, or NaN ("not a number") for `0/0`. Passing either one to a function that sets or adjusts something, such as `setTimingAdd`, `setFuelMult`, `setPwmDuty` or `setCalibration`, is the error `number must be finite`, and the previous value stays in effect. Check for a zero divisor before you divide.
+- Dividing by zero with `/` isn't an error by itself: it gives infinity, or NaN ("not a number") for `0/0`. Passing either one to a function that sets or adjusts something, such as `setTimingAdd`, `setFuelMult`, `setPwmDuty` or `setCalibration`, is the error `number must be finite`, and the previous value stays in effect. The lookup functions `table3d`, `curve` and `interpolate` reject them with the same error. Check for a zero divisor before you divide.
 - Very deeply nested code fails to load with the error `script too deeply nested`. Use `elseif` rather than `else if` for long chains of conditions, as each `else if` nests another level, and split very long `..` string concatenations across several statements.
 - Index conventions vary by function. Most `index` parameters (e.g. PWM channels, aux analog/digital, digital I/O) are 0-based, but tables, curves, Lua gauges, persistent values, and CAN bus channels are 1-based, matching their numbering in TunerStudio. Each function's documentation calls out the correct range.
 - Of Lua's standard libraries, only `math` is available. Functions such as `pairs`, `ipairs`, `type`, `tostring`, `string.format` and `table.insert` don't exist on the ECU, and calling one is an error. `print` is FOME's own version and takes a single value.
@@ -166,7 +166,8 @@ most eight bytes of input are read; the CRC is computed over the lesser of the t
 
 #### `interpolate(x1, y1, x2, y2, x)`
 
-Linearly interpolate a value `x` along the line defined by two points `(x1, y1)` and `(x2, y2)`.
+Linearly interpolate a value `x` along the line defined by two points `(x1, y1)` and `(x2, y2)`. It's an error if `x1`
+and `x2` are the same.
 
 |parameter|type|description|
 |-:|--|:-|
@@ -305,6 +306,8 @@ Call the methods below on your own controller, with a colon.
 ##### `pid:get(target, input)`
 
 Retrieves the PID controller's output given the target setpoint and the output of the process or system the PID is controlling.
+
+If `target` or `input` is NaN or infinity, the output is NaN and the controller resets, so it works normally again on the next call with good values.
 
 |parameter|type|description|
 |-:|--|:-|

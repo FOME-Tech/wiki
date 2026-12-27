@@ -1,35 +1,37 @@
 # NA6 Miata ECU Grounding
 
-When installing a standalone ECU on an NA6, there is one step that is often overlooked and not well-documented. This step is to ensure that the car sensors are grounded to the ECU instead of the chassis.
+When you install a standalone ECU in an NA6, ground the sensors to the ECU only, not to the chassis as well. The factory harness joins the two at the intake manifold, so you need to cut one wire. This step is often missed.
 
-Grounding sensors directly to the ECU rather than the chassis provides numerous benefits including reduced electrical noise, improved signal integrity, and better sensor performance. Eliminating factory ECU ground connections to the chassis becomes particularly important when swapping to a standalone ECU with additional sensors, as it ensures a centralized grounding system and avoids potential conflicts in sensor readings.
+## Why it matters
 
-## Instructions
+The ECU measures each sensor's voltage relative to its own ground. Current flowing through the engine and chassis makes the voltage there slightly different from the ECU's ground. If the sensor ground is also connected to the chassis, that difference adds noise and offsets to the sensor readings.
 
-There is a stud coming off the intake manifold below the fuel rail, holding a P clamp for the wire harness with a connector to the Cam Angle Sensor. This is where a pair of grounds meet on a round ring terminal: one being a chassis ground (black), the other being an ECU ground (black and green). The black and green wire must be cut from this ring terminal and isolated. The location of this wire is shown in the images below:
+## Cut the chassis connection
 
-![image](<NA6 ECU Gnding/Picture1.jpg>)
+1. Disconnect the battery.
+2. Find the stud on the intake manifold, below the fuel rail and near the rear of the engine. It holds a P clamp for the wiring harness.
 
-![image](<NA6 ECU Gnding/Picture2.jpg>)
+   ![Location of the stud on the intake manifold](<NA6 ECU Gnding/Picture1.jpg>)
 
-![image](<NA6 ECU Gnding/Picture3.jpg>)
+3. Find the ring terminal on the stud. It joins a black wire (chassis ground) and a black/green wire (ECU ground).
 
-Note: If your car's ground is different due to modifications, follow the harness from the passenger side firewall to the cam angle sensor, and the pair of grounds may have been relocated to another location. See the NA6 wiring diagram at the end of this guide for further information.
+   ![The black/green ground wire](<NA6 ECU Gnding/Picture2.jpg>)
 
-## Benefits
+4. Cut the black/green wire from the ring terminal. Leave the black wire connected.
+5. Insulate the cut end with tape or heat shrink, so it can't touch the engine or chassis.
 
-Sensor grounds play a critical role in ensuring accurate readings and proper functionality of various vehicle sensors. It is preferable to have sensor grounds connected to the ECU rather than the chassis. Eliminating a factory ECU ground connected to the chassis is important for several reasons:
+   ![The black/green wire after cutting](<NA6 ECU Gnding/Picture3.jpg>)
 
-- Noise and Interference Reduction: Grounding sensors directly to the ECU helps minimize electrical noise and interference that can affect sensor signals. The ECU acts as a central point for grounding, providing a cleaner and more stable electrical reference for sensor operation.
-- Signal Integrity: Grounding sensors to the ECU ensures consistent and reliable signal integrity. By eliminating ground loops and potential differences between sensor grounds and the ECU ground, accuracy and precision in sensor readings are maintained, leading to more reliable engine management and diagnostics.
-- Improved Sensor Performance: Sensors rely on stable ground connections to function optimally. By grounding sensors to the ECU, they benefit from a more controlled electrical environment, resulting in improved sensor performance, responsiveness, and accuracy.
-- Preventing Ground Offset Issues: When sensors are grounded to the chassis, there can be voltage potential differences between the sensor ground and the ECU ground. This can lead to ground offset issues, where sensor readings are skewed or erratic due to voltage differentials. By grounding sensors directly to the ECU, these issues are minimized or eliminated.
-Maintaining Factory ECU Grounding: Factory ECU ground connections to the chassis should be eliminated if aftermarket modifications are made to the vehicle's electrical system. This ensures that sensor grounds are centralized and routed through the ECU, maintaining a consistent electrical reference and preventing potential conflicts or inconsistencies in sensor readings.
+6. Reconnect the battery.
 
-## NA6 Wiring
+:::note
+On a modified car, the grounds may have been moved. To find them, follow the harness from the passenger side firewall to the crank angle sensor.
+:::
 
-If you are having difficulties tracing the correct wires to isolate, the wiring diagram below highlights the black and green ground wire and where it connects to on the car. By cutting the black and green wire from the engine block, you can see that the crank angle sensor is only wired to the ground on the ECU.
+## NA6 wiring
 
-![image](<NA6 ECU Gnding/Picture4.png>)
+If you have trouble finding the right wire, use the factory wiring information below. The black/green ground wire and the places it connects are highlighted. After the cut, the crank angle sensor is grounded only through the ECU.
 
-![image](<NA6 ECU Gnding/Picture5.png>)
+![Table of NA6 ground locations](<NA6 ECU Gnding/Picture4.png>)
+
+![NA6 engine wiring diagram, with the black/green ground wire highlighted](<NA6 ECU Gnding/Picture5.png>)

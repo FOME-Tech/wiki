@@ -78,7 +78,7 @@ Settings are under **Controller > CAN Virtual Input Pins**. The columns are the 
 
 ### Setting up a virtual input
 
-1. Find the message and bit, from a DBC file for the car or by watching the bus with **Verbose Can** on.
+1. Find the message and bit, from a DBC file for the car or by watching the bus in the FOME console with **Verbose Can** on (**Verbose Can2** for the secondary bus).
 2. Enter **CAN ID** (converted to decimal), **Byte** and **Bit**.
 3. Set **Timeout (sec)** to several times the message's repeat interval, for example 0.5 s for a message sent every 100 ms.
 4. Set **Default value** to the safe state for whatever the input controls.

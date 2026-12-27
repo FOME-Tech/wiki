@@ -102,6 +102,39 @@ When you create a pull request, your browser should open automatically, and you'
 - **Fundamentals of tuning:** explain why things are needed, for example why an engine needs certain AFRs, why timing is reduced, what knock is, and why fuel is added on acceleration. Leave how FOME implements each feature to that feature's own page, and link between the two. Keep these pages as short introductions, which also head off many common user questions.
 - **Hardware circuits:** describe the generic driver layouts, what each one is and the basics of how it works.
 
+## Writing style
+
+These rules apply to every page. They go part of the way towards [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/), the controlled English used in aircraft maintenance manuals, but not all the way. We borrow its rules for clear instructions, and skip its restricted dictionary and its ban on contractions.
+
+### Procedures
+
+Use a numbered list for anything the reader has to do in order. Don't bury steps in a paragraph.
+
+- **One action per step.** Start with the verb: "Set **Input channel** to the pin the sensor is wired to."
+- **Short steps.** Aim for 20 words or fewer. If a step needs explaining, put the explanation in a second sentence or outside the list.
+- **Condition first.** Write "If the timing marks don't line up, stop the engine", not "Stop the engine if the timing marks don't line up".
+- **Warnings first.** Put a warning before the step it applies to, so nobody reads it too late.
+- **Say who does what.** Write "Cut the black/green wire", not "The black/green wire must be cut".
+
+For example, instead of:
+
+> The black and green wire must be cut from this ring terminal and isolated.
+
+write:
+
+> 1. Cut the black/green wire from the ring terminal. Leave the black wire connected.
+> 2. Insulate the cut end.
+
+### Explanations
+
+Explanations can be looser than procedures, because the "why" often needs a longer sentence.
+
+- **Sentence length.** Aim for 25 words or fewer, and split a sentence that covers two ideas.
+- **One term per thing.** Pick one name for a part, setting or feature and use it throughout the page. For a setting, use the TunerStudio label.
+- **Active voice.** Prefer "the ECU cuts fuel" to "fuel is cut", unless it doesn't matter what does it.
+- **Plain words.** Write "use" rather than "utilize", and "before" rather than "prior to". Explain an abbreviation the first time it appears.
+- **No filler.** Leave out phrases like "it is important to note that", and don't make the same point twice.
+
 ## Feature page conventions
 
 Pages that document a firmware feature or sensor (the "how" pages) follow a common layout, so readers know where to find things. The Fundamentals of tuning pages are the "why" layer and don't follow it. Feature pages link to them instead of repeating the theory. [Coolant Temperature](/Sensors-And-Gauges/Temperature-Sensors/CLT) is a good example to copy.

@@ -30,7 +30,7 @@ The same works at idle: closed loop idle holds the RPM, so the setting that need
 
 ## MBT vs. Knock Limits
 
-Knock occurs when unburned air-fuel mixture ignites before the spark due to excessive pressure and temperature, which can damage the engine if uncontrolled. Advancing the timing increases engine torque up until MBT is reached however the timing is often set slightly retarded from MBT at higher loads to avoid knock. In most real-world cases, an engine will knock under load before reaching MBT but this can vary largely on the engine configuration.
+Knock occurs when the last of the unburned mixture ignites by itself, before the flame started by the spark reaches it. Excessive pressure and temperature cause it, and it can damage the engine. Mixture that ignites before the spark is a different problem, called pre-ignition. Advancing the timing increases engine torque up until MBT is reached however the timing is often set slightly retarded from MBT at higher loads to avoid knock. In most real-world cases, an engine will knock under load before reaching MBT but this can vary largely on the engine configuration.
 
 ## Timing vs. Boost
 

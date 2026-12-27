@@ -4,9 +4,9 @@ A MAF (Mass Air Flow) sensor measures how much air is entering the engine. The e
 
 ## TunerStudio Setup
 
-By default, most ECUs will be set to run on manifold absolute pressure (MAP) not MAF. Under **Base Engine>Base Engine Settings>Fuel strategy**, change it to **MAF air charge**. Under **Sensors>MAF Sensor**, ensure that the MAF ADC input is set to the correct pin on the ECU (it will likely be labelled as MAF). 
+By default, most ECUs will be set to run on manifold absolute pressure (MAP) not MAF. Under **Base Engine > Base engine**, set **Fuel strategy** to **MAF Air Charge**. Under **Sensors > MAF sensor**, set **MAF ADC input** to the correct pin on the ECU (it will likely be labelled as MAF).
 
-Next in the sensors tab, open the **MAF Transfer Function** setting. This graph represents the corporation between the MAF raw voltage and the actual MAF reading. If data is available for your specific MAF, that can simply be copied across and used (cautiously checking it when driving for the first few times). If MAF data is unavailable, it can be approximated which is detailed below.
+Next in the sensors tab, open the **MAF transfer function** setting. This graph shows the relationship between the MAF raw voltage and the actual MAF reading. If data is available for your specific MAF, that can simply be copied across and used (cautiously checking it when driving for the first few times). If MAF data is unavailable, it can be approximated which is detailed below.
 
 In MAF mode the VE table isn't used. Its place is taken by the **MAF Trim** table under **Fuel**. Before starting the engine for the first time, make sure it is filled with values of "100": a value of 100 means that the fuel calculation uses 100% of its measured air mass to decide on the fuel injection pulse. Tuning this table will adjust for dynamic airflow effects that happen in the inlet of an engine and will allow small (or large but hopefully not) corrections to the fuel injection which may be required to have the engine meet it's desired air/fuel target.
 The MAF Trim table should only be tuned if the engine is not meeting the desired air/fuel target under relatively steady state conditions (i.e. without any acceleration enrichment or overrun fuel cut). If a different air/fuel ratio is desired at a specific load or RPM then the AFR Table is the correct table to adjust instead.
@@ -17,31 +17,40 @@ Ideally, connect the MAF to a calibrated air flow bench and collect the transfer
 
 ### Preliminary Approximation
 
-1. Ensure the car is set to run on **Speed Density** in **Engine>Base Engine Settings>Fuel strategy** (**NOT MAF AIR CHARGE**) and has a drivable tune to run on the MAP sensor. This means the MAP line needs to be installed. Ideally have DFCO and closed loop fuel correction disabled. Also leave the VE table as set to run on MAP.
+This runs the engine on the MAP sensor, and compares the airflow the ECU calculates with the MAF voltage. You need a working MAP sensor and a drivable speed density tune.
 
-2. Connect the MAF sensor and ensure that the MAF ADC input is set to the correct pin on the ECU (it will likely be labelled as MAF). The MAP pin assignment is under **Sensors>MAF Sensor**.
+1. Under **Base Engine > Base engine**, set **Fuel strategy** to **Speed Density**.
+2. Turn off [DFCO](/Fuel/Fuel-Settings/DFCO) and [closed loop fuel correction](/Fuel/Fuel-Settings/Closed-Loop-Fuel).
+3. Connect the MAF sensor.
+4. Under **Sensors > MAF sensor**, set **MAF ADC input** to the pin the sensor is wired to. It will likely be labelled MAF.
+5. Start a log, on the laptop or the SD card.
+6. Drive at a range of engine loads.
+7. Open the log in MegaLogViewer, and go to the **Scatter Plots** tab.
+8. Plot **Raw: MAF** on the X axis, **Air: Flow estimate** on the Y axis and **Hits** on the Z axis. Older logs call the first channel **rawMaf**, as in the picture below.
+9. Copy the curve to **Sensors > MAF transfer function**. It only needs to be roughly right, as the next section refines it.
 
-3. Take the car out for a drive at different engine loads and ensure it is logging data either to the laptop or onboard SD card.
-
-4. After the drive, open the data log in Mega Log Viewer and under the scatter plots tab, create a plot of **rawMaf** on the X-axis, **Air: Flow Estimate** on the Y-axis, and **Hits** on the Z-axis. This will create a **preliminary** starting curve to use for calibrating the MAF. This curve is essentially plotting the derived MAF value on the Y-axis using the actual MAP data and other sensors vs the actual MAF sensor voltage. ![image](MAF/MAFcalibrationcurve.png)
-
-5. Copy the preliminary curve across to the **MAF transfer function** under **Sensors**. It only needs to be a rough approximation as it will be refined from here.
+![Scatter plot of MAF voltage against estimated airflow](MAF/MAFcalibrationcurve.png)
 
 ### Refined Approximation
 
-Now using the preliminary curve and the actual MAF readings, the transfer function will be improved.
+This runs the engine on the MAF, and corrects the curve using the wideband.
 
-1. Under **Base Engine>Base Engine Settings>Fuel strategy**, change it to **MAF air charge**. Ensure that DFCO and closed loop fuelling are also off.
+:::warning
+The preliminary curve can be wrong enough to run the engine lean. Start at light load, watch lambda, and only add load once the readings there are close to target. Lift off if lambda goes well above target, especially in boost. Keep your normal target lambda table: don't set it to 1.0 everywhere, as that's too lean for high load.
+:::
 
-2. Save/export your current VE table so as not to loose it if you want to switch back to MAP in the future. Now set all values in the **MAF Trim** table to 100. In the AFR/lambda target table, set all values to 14.7/1.0 respectively.
+1. Check that the load axes of your target lambda and ignition tables suit load in %. MAF mode uses that instead of MAP in kPa, and the wrong row can give too much ignition advance. See the setup steps in [MAF Air Charge](/Fuel/Fuel-Algorithms/MAF#setup).
+2. Set every cell of **Fuel > MAF Trim** to 100.
+3. Under **Base Engine > Base engine**, set **Fuel strategy** to **MAF Air Charge**. Leave DFCO and closed loop fuel correction off.
+4. Warm the engine up fully, so warm-up fuel doesn't affect the results.
+5. Start a log, and drive with smooth throttle inputs. Work up gradually from light load.
+6. Open the log in MegaLogViewer.
+7. Under **Calculated Fields > Custom Fields**, select **Add Custom Field**. Name it **Target_MAF** and enter `[MAF]*[Lambda 1]/[Fuel: target lambda]`. This is the airflow the MAF should have read, worked out from the measured lambda.
+8. Make a scatter plot with **Raw: MAF** on the X axis, **Target_MAF** on the Y axis and **Hits** on the Z axis.
+9. Copy the middle of the plotted band to **Sensors > MAF transfer function**.
+10. Take another careful drive, and check that lambda follows its target.
 
-3. While logging, take the car out for a drive being smooth with the throttle inputs and with a large range of engine loads.
-
-4. Open the log in Mega Log Viewer and load the log. Under **Calculated Fields>Custom Fields** select **Add Custom Field**. Name it **Target_MAF** and use the equation: [MAF]*[Lambda 1]/[Fuel: target lambda]. This equation calculates the corrected MAF value using the actual MAF value and the lambda sensor.
-
-5. Create a scatter plot with **rawMaf** (volts) on the X-axis, **Target_MAF** (Kg/h) on the Y-axis, and **Hits** on the Z-axis. The scatter plot should hopefully produce a relatively defined transfer function. Open the **MAF transfer function** and add the average points of the scatter plot transfer function to it.
-
-6. You should now have a reasonably calibrated MAF sensor. You can now reset the target lambda tables to its previous value and take the car out for a **careful** drive. The **MAF Trim** table should stay at 100, only changing slightly if the car cannot reach the AFR targets in a specific area. There will likely be some small inaccuracies left, which the MAF Trim table can absorb.
+Keep the **MAF Trim** table close to 100. Only change it to correct small errors that are left in specific areas.
 
 ## Intake manifold filter
 
