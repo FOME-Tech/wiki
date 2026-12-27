@@ -77,7 +77,7 @@ Too much dwell burns out coils and drivers. Smart coils (with a built-in igniter
 
 Leave these until the engine runs properly:
 
-- Boost control, VVT and launch control, under **Advanced**.
+- Boost control and VVT, under **Advanced**.
 - Closed-loop fuel, under **Fuel**.
 - [CAN](/CAN), logging and other extras, under **Controller**. Don't use **Experimental/Broken** unless you know exactly what a setting is for.
 

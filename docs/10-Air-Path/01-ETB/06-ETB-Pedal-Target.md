@@ -11,7 +11,7 @@ The table is looked up with the current engine speed and the pedal position, and
 The table output is then adjusted before it reaches the throttle:
 
 1. **Idle control.** The idle position is added by squeezing the table's range upward: a table value of 0 % becomes the idle throttle opening, and 100 % stays at 100 %. This is why a 0 % row in the table doesn't mean a fully closed throttle while idle control is active. See [ETB Idle](/Air-Path/ETB/ETB-Idle).
-2. **Lua adjustment.** A Lua script can add an offset. The offset is ignored if the script hasn't refreshed it within the last 0.2 seconds. While anti-lag is active, its ETB adder is added here too.
+2. **Lua adjustment.** A Lua script can add an offset. The offset is ignored if the script hasn't refreshed it within the last 0.2 seconds.
 3. **ETB #2 trim.** The throttle on H-bridge #2 gets its own trim from the [ETB #2 Trim](/Air-Path/ETB/ETB-2-Trim) table, limited to plus or minus 10 %.
 4. **ETB rev limiter.** If the soft limiter (**Electronic Throttle Limiting**, see [RPM Limit](/Limits-And-Protections/RPM-Limit)) is set, the target tapers to closed between its start RPM and the end of its range.
 5. **Position limits.** The result is held between **Minimum ETB position** and **Maximum ETB position**.

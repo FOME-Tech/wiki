@@ -63,8 +63,7 @@ The analog voltage inputs on FOME ECUs have weak pull-downs, so an unplugged or 
 | VE table with a TPS override | Uses 0 % |
 | Target AFR or ignition table with a TPS override | Uses 100 % |
 | Closed-loop idle, idle ignition and idle VE tables | Not used, as the engine doesn't count as idling |
-| DFCO, launch control | Disabled |
-| Anti-lag | Treats the throttle as closed |
+| DFCO | Disabled |
 | Cranking TPS multiplier | No correction |
 | Flood clear | Doesn't work |
 | Boost control | Falls back to the safe duty if it uses TPS (**No boost control below TPS** above 0, or a TPS table axis) |

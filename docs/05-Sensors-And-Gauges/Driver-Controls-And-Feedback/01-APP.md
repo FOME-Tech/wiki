@@ -8,7 +8,7 @@ Settings are under **Sensors > Accelerator pedal**. The menu item is only shown 
 
 Pedal sensors are potentiometer-style sensors with a linear voltage output. The ECU reads the voltage and scales it to 0 % at the pedal-up voltage and 100 % at the pedal-down voltage. Drive-by-wire pedals have two independent tracks. FOME reads both, and checks that they agree before it trusts the result. The redundancy rules, including partial redundancy for pedals whose second track only covers part of the range, are on the [Redundant Sensors](/Air-Path/ETB/Redundant-Sensors) page.
 
-The pedal position feeds the [ETB pedal target](/Air-Path/ETB/ETB-Pedal-Target) table, which decides where the throttle should be. While a pedal is configured, the same value is also what the rest of the ECU treats as the driver's throttle demand: DFCO, launch control, anti-lag, idle control and the idle ignition and VE blending all use it. With no pedal configured, they use [TPS](/Sensors-And-Gauges/General-Sensors/TPS) instead.
+The pedal position feeds the [ETB pedal target](/Air-Path/ETB/ETB-Pedal-Target) table, which decides where the throttle should be. While a pedal is configured, the same value is also what the rest of the ECU treats as the driver's throttle demand: DFCO, idle control and the idle ignition and VE blending all use it. With no pedal configured, they use [TPS](/Sensors-And-Gauges/General-Sensors/TPS) instead.
 
 ## Settings
 
@@ -78,7 +78,7 @@ What the engine does depends on the dependent features:
 | --- | --- |
 | Electronic throttle | Keeps running. The pedal is read as 0 %, so the throttle is driven to whatever the [pedal target](/Air-Path/ETB/ETB-Pedal-Target) table gives at 0 % for the current RPM, plus idle control. It does not go wide open, and it is not shut off or put into a fixed limp position. The engine idles, and the driver can't raise power |
 | Torque model throttle (if enabled) | Pedal is read as 0 %, so the driver demand is the 0 % pedal row |
-| Driver throttle demand (DFCO, launch, anti-lag, idle ignition and VE blends) | Invalid. DFCO and launch are disabled, and idle control assumes you are not idling. The idle ignition and VE blending are skipped, and anti-lag and flood-clear read 0 % |
+| Driver throttle demand (DFCO, idle ignition and VE blends) | Invalid. DFCO is disabled, and idle control assumes you are not idling. The idle ignition and VE blending are skipped, and flood-clear reads 0 % |
 | Cranking fuel | No throttle-based correction applied |
 | Air-fuel target using pedal as its axis | Uses 100 %, which gives a rich target |
 | CAN dash output | Reports 0 % pedal |

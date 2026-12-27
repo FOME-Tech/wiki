@@ -23,7 +23,7 @@ state and configuration. At a high level, the interface is organized into these 
 - Sensor reading and Lua-controlled sensors; see the [Sensors](#sensors) reference.
 - Engine controller state, calibration, and per-cycle adjustments; see the [Firmware State and Control](#firmware-state-and-control) reference.
 - CAN bus communication; see the [CAN Bus](#can-bus) reference.
-- Subsystem-specific hooks for [Launch Control](#launch-control), [Boost Control](#boost-control), [Crankshaft Position Input](#crankshaft-position-input), and [Vehicle Speed](#vehicle-speed).
+- Subsystem-specific hooks for [Torque Reduction](#torque-reduction), [Boost Control](#boost-control), [Crankshaft Position Input](#crankshaft-position-input), and [Vehicle Speed](#vehicle-speed).
 
 For examples, see the files in FOME's [`lua/examples/` directory](https://github.com/FOME-Tech/fome-fw/tree/master/firmware/controllers/lua/examples/).
 
@@ -533,8 +533,8 @@ Returns the (floating point) value of a "channel" from FOME, given its name.  Va
 #### `setClutchUpState(isUp)`
 
 Use `setClutchUpState` to tell FOME about a CAN-based clutch pedal. It acts as a clutch up switch, so it feeds the
-[clutch state](/Sensors-And-Gauges/Driver-Controls-And-Feedback/Clutch#clutch-state) used by gear detection, DFCO and
-launch control. It takes effect from the first call, and only when no physical **Clutch Up** pin is configured. A
+[clutch state](/Sensors-And-Gauges/Driver-Controls-And-Feedback/Clutch#clutch-state) used by gear detection and
+DFCO. It takes effect from the first call, and only when no physical **Clutch Up** pin is configured. A
 clutch position sensor, if fitted, takes priority over it.
 
 |parameter|type|description|
@@ -949,7 +949,7 @@ data[8] = 50
 txCan(1, 0x203, 0, data) -- sends 0 bytes
 ```
 
-### Launch Control
+### Torque Reduction
 
 #### `setSparkSkipRatio(ratio)`
 

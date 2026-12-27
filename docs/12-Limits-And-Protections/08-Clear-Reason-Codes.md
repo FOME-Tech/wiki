@@ -22,7 +22,7 @@ Fuel and spark are tracked separately, so the two codes can differ. Many protect
 | 6 | oil pressure | Fuel | [Oil pressure protection](/Limits-And-Protections/Min-Oil-Pressure): no oil pressure within 5 seconds of starting, or pressure below the minimum for longer than the timeout |
 | 7 | stop requested | Fuel | The engine was asked to stop: the start/stop button pressed while running, the **Stop Engine** bench test button, or the Lua `stopEngine()` function. Fuel stays cut for 5 seconds |
 | 8 | ETB problem | - | Not used for fuel or spark. An electronic throttle problem shows as code 4 |
-| 9 | launch control | Fuel or spark | Launch control is holding RPM |
+| 9 | unused | - | Not used |
 | 10 | max injector duty | Fuel | Injector duty went over the instant limit, or over the sustained limit for longer than its timeout. Fuel comes back once duty would be under 20%, so the driver has to lift. See [Injector Duty Cut](/Limits-And-Protections/Injector-Duty-Cut) |
 | 11 | flood clear | Fuel | [Flood clear](/Cranking-Control/Cranking-Fuel#flood-clear) is enabled and the pedal (or the TPS, without a pedal sensor) is above 90% while the engine isn't running |
 | 12 | engine sync | Fuel and spark | Waiting for cam sync. Engines that can't fire without knowing engine phase wait for it: symmetrical crank wheels such as the Miata NB and Nissan VQ/MR, V-twins phased by MAP, and any setup with **Require cam/VVT sync for ignition** on |
@@ -36,8 +36,8 @@ Fuel and spark are tracked separately, so the two codes can differ. Many protect
 
 Only one code is shown at a time. A fatal error always wins. Otherwise the code is the first of the active cuts, in this order:
 
-- **Fuel:** setting disabled, ign off, ACR, RPM limit, fault RPM limit, Lambda Prot, boost cut, engine sync, oil pressure, stop requested, max injector duty, flood clear, launch control.
-- **Spark:** setting disabled, ign off, Lua, RPM limit, engine sync, launch control.
+- **Fuel:** setting disabled, ign off, ACR, RPM limit, fault RPM limit, Lambda Prot, boost cut, engine sync, oil pressure, stop requested, max injector duty, flood clear.
+- **Spark:** setting disabled, ign off, Lua, RPM limit, engine sync.
 
 For example, a boost cut that happens while the rev limiter is cutting fuel shows as RPM limit. Clear the cause that's shown, then check the code again.
 

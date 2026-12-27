@@ -8,7 +8,7 @@ The curve is under **Ignition > Ign CLT correction**.
 
 The ECU reads the **Warmup timing correction** curve at the current coolant temperature and adds the value to the [ignition advance](/Ignition/Ignition-Settings/Ignition-Advance-Table). Positive values advance and negative values retard. Below the first point or above the last, the end value is used.
 
-The correction also applies on top of the idle ignition table and launch retard. It is not applied:
+The correction also applies on top of the idle ignition table. It is not applied:
 
 - with **Timing Mode** set to **fixed**,
 - while cranking, unless **Use Advance Corrections for cranking** (under **Cranking > Cranking settings > Advanced**) is on.

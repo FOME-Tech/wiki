@@ -136,7 +136,6 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 - [OBD2](CAN/OBD2)
 - [Cylinder Angle Offset](Base-Engine/Cylinder-Angle-Offset)
 - [Knock sensing](Ignition/Knock-Control)
-- [Launch Control](Air-Path/Launch-Control)
 - [Lua Scripting](Lua/Lua-Scripting)
 - [MAP sampling angle](Sensors-And-Gauges/Pressure-Sensors/MAP-Sampling-Angle)
 - [Override Table Axis](Fuel/Fuel-Settings/Override-Table-Axis)

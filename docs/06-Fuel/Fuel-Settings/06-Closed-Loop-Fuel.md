@@ -39,7 +39,7 @@ Correction is **paused** when any of these is true. The trim stops changing, but
 - The lambda sensor for that bank has no valid reading.
 - Measured lambda is below **Minimum lambda for correction** or above **Maximum lambda for correction**.
 - DFCO is active, or ended less than **Inhibit closed loop fuel after cut** ago. That setting is in the [DFCO](/Fuel/Fuel-Settings/DFCO) dialog and only shows when DFCO is enabled.
-- Any other fuel or spark cut was active in the last 2 seconds, for example the rev limiter, launch control, boost cut, lambda protection or injector duty cut.
+- Any other fuel or spark cut was active in the last 2 seconds, for example the rev limiter, boost cut, lambda protection or injector duty cut.
 
 There is no separate pause for acceleration enrichment or fast throttle changes. The lambda window is the only thing that keeps transients out, so set it tight enough to reject the excursions your acceleration enrichment causes.
 

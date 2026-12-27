@@ -12,15 +12,14 @@ The load axis is normally the load from the fuel strategy: MAP in kPa with speed
 
 The final spark angle is built up in this order:
 
-1. The main table, plus the anti-lag retard (when anti-lag is active) and any blend tables.
+1. The main table, plus any blend tables.
 2. When idling, the [idle ignition table](/Idle-Control/Idle-Ignition-Table), if enabled, takes over from step 1.
-3. When [launch control](/Air-Path/Launch-Control) timing retard is active, it takes over from, or blends away from, the result so far.
-4. The [coolant](/Ignition/Ignition-Settings/Ignition-Coolant-Correction) and [IAT](/Ignition/Ignition-Settings/IAT-Ignition-Adder) corrections and [closed-loop idle timing](/Idle-Control/Idle-Settings#closed-loop-idle-timing) are added, and [DFCO](/Fuel/Fuel-Settings/DFCO) timing retard is subtracted.
-5. Lua timing adjustments and torque reduction retard are applied.
-6. [Cylinder trim](/Ignition/Ignition-Settings/Ignition-Cylinder-Trim) is added and [knock](/Ignition/Knock-Control) retard is subtracted.
-7. The result is limited to between **Minimum timing advance** and **Maximum timing advance**.
+3. The [coolant](/Ignition/Ignition-Settings/Ignition-Coolant-Correction) and [IAT](/Ignition/Ignition-Settings/IAT-Ignition-Adder) corrections and [closed-loop idle timing](/Idle-Control/Idle-Settings#closed-loop-idle-timing) are added, and [DFCO](/Fuel/Fuel-Settings/DFCO) timing retard is subtracted.
+4. Lua timing adjustments and torque reduction retard are applied.
+5. [Cylinder trim](/Ignition/Ignition-Settings/Ignition-Cylinder-Trim) is added and [knock](/Ignition/Knock-Control) retard is subtracted.
+6. The result is limited to between **Minimum timing advance** and **Maximum timing advance**.
 
-While cranking, [cranking ignition settings](/Cranking-Control/Adv-Cranking) replace steps 1 to 3.
+While cranking, [cranking ignition settings](/Cranking-Control/Adv-Cranking) replace steps 1 and 2.
 
 ### Blend tables
 
@@ -76,7 +75,7 @@ If the MAP sensor fails on speed density with no load override, the table is rea
 
 | Symptom | Likely cause |
 | --- | --- |
-| Timing doesn't match the table | A correction, idle table, blend, launch retard or knock retard is active. Check the log channels above |
+| Timing doesn't match the table | A correction, idle table, blend, torque reduction or knock retard is active. Check the log channels above |
 | Timing won't go above or below a certain value | **Maximum timing advance** or **Minimum timing advance** |
 | Timing never changes when running | **Timing Mode** is **fixed** |
 | Cursor sits on the wrong row | Load axis doesn't suit the fuel strategy or the override |

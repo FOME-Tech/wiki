@@ -1,6 +1,6 @@
 # Vehicle Speed Sensor
 
-FOME reads road speed either from a pulse sensor wired to the ECU or from the car's CAN bus. You need it for gear detection, for DFCO, idle, fan and launch settings that depend on road speed, and for a speedometer output.
+FOME reads road speed either from a pulse sensor wired to the ECU or from the car's CAN bus. You need it for gear detection, for DFCO, idle and fan settings that depend on road speed, and for a speedometer output.
 
 Settings are under **Sensors > Vehicle speed sensor**, in the **Speed sensor** and **CAN Vehicle Speed** panels. Use one source only.
 
@@ -89,7 +89,6 @@ There is no fault code. A wired sensor that is unplugged or dead reads 0, the sa
 
 | Feature | Effect |
 | --- | --- |
-| Launch control in **Always Active(Disabled By Speed)** mode | Treats the car as below **Speed Threshold**, so the launch limit can apply while driving |
 | [DFCO](/Fuel/Fuel-Settings/DFCO) with vehicle speed limits set | Never activates |
 | Idle control with **Max vehicle speed** set | Can treat a coasting car as idling |
 | [Gear detection](/Sensors-And-Gauges/General-Sensors/Gear-Detection) | Reports gear 0 |

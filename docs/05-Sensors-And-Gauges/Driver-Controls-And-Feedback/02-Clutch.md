@@ -1,6 +1,6 @@
 # Clutch
 
-FOME can read the clutch pedal with on/off switches (clutch down and clutch up), with an analog position sensor, or with both. Whatever is fitted is combined into one clutch state: engaged, slipping or released. Gear detection, **Disable fuel cut on clutch** and clutch-activated launch control all use that state. All the inputs are optional.
+FOME can read the clutch pedal with on/off switches (clutch down and clutch up), with an analog position sensor, or with both. Whatever is fitted is combined into one clutch state: engaged, slipping or released. Gear detection and **Disable fuel cut on clutch** both use that state. All the inputs are optional.
 
 Switch settings are under **Sensors > Misc sensors**. The position sensor is under **Sensors > Clutch position sensor**.
 
@@ -49,7 +49,6 @@ A Lua script can stand in for the clutch up switch with `setClutchUpState`. It o
 ### What uses it
 
 - **Disable fuel cut on clutch** blocks [DFCO](/Fuel/Fuel-Settings/DFCO) whenever the clutch is known not to be fully engaged: slipping, released, or "slipping or released" from an up switch alone. A down switch alone blocks it only with the pedal on the floor.
-- Launch control in the **Clutch pressed** activation mode needs the clutch known to be released: the position sensor above the released threshold, or the down switch on. An up switch alone can't activate it. See [Launch Control](/Air-Path/Launch-Control).
 - Gear detection holds the current gear through a shift while the clutch is in, instead of flickering through other gears as the revs change. With a single switch it assumes the switch trips where the clutch starts or stops driving the wheels. If the clutch reading doesn't match what the car is doing, for example the clutch reads pressed while engine speed clearly follows road speed, gear detection stops trusting it and goes by the gear ratio alone. It trusts the clutch again after a full clean cycle: pedal in with the engine free-revving, then pedal out in gear.
 
 ## Settings
@@ -84,7 +83,6 @@ The two thresholds must have the applied value below the released value. If they
 1. Set the pin, then set **Mode** and **inverted** to suit the wiring (see above).
 2. Press the pedal and watch the **Clutch down** or **Clutch Up** indicator. Swap **inverted** if it is backwards.
 3. To use the clutch with DFCO, tick **Disable fuel cut on clutch** in the coasting fuel cut settings. That option only appears once a clutch switch or the position sensor is set.
-4. To use it for launch, set the launch **Activation Mode** to **Clutch pressed**. This needs a clutch down switch or the position sensor.
 
 For gear detection, the closer each switch trips to where the clutch actually starts and stops driving the wheels, the better. An up switch that turns off within the pedal's free play can make gear detection distrust the clutch, for example when you drive with your foot resting on the pedal.
 
@@ -103,7 +101,7 @@ The combined clutch state is logged as three channels: **Clutch: may be engaged*
 
 ## If it fails
 
-If the position sensor fails, the clutch state falls back to the switches. With no switches it becomes unknown. An unknown clutch doesn't block DFCO, doesn't activate launch, and gear detection goes by the gear ratio alone.
+If the position sensor fails, the clutch state falls back to the switches. With no switches it becomes unknown. An unknown clutch doesn't block DFCO, and gear detection goes by the gear ratio alone.
 
 ## Troubleshooting
 
@@ -113,11 +111,9 @@ If the position sensor fails, the clutch state falls back to the switches. With 
 | Indicator is random or flickers | **Mode** is **DEFAULT** with a floating input. Use **PULLUP** or **PULLDOWN** to suit the wiring |
 | Warning that the clutch up and down switches are both on | One switch has **inverted** set wrong, or a wiring fault |
 | DFCO never activates | **Disable fuel cut on clutch** is ticked and the clutch never reads fully engaged. Check the up switch, or that **Clutch applied (engaged) below** is above the released-pedal reading |
-| Launch never activates in **Clutch pressed** mode | No clutch down switch or position sensor, or **Clutch released (disengaged) above** is higher than the pedal reaches |
 | **Clutch position** is backwards | The released and pressed voltages are swapped |
 
 ## Related
 
 - [Brake](/Sensors-And-Gauges/Driver-Controls-And-Feedback/Brake)
 - [DFCO](/Fuel/Fuel-Settings/DFCO)
-- [Launch Control](/Air-Path/Launch-Control)
