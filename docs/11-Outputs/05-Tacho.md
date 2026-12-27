@@ -2,7 +2,7 @@
 
 FOME can drive an external tachometer by producing a pulse train that follows engine speed. Use it for a factory or aftermarket tach that takes an ignition-style pulse signal.
 
-Settings are under **Outputs > Tachometer output**.
+Settings are under **Base Engine > Outputs > Tachometer output**.
 
 ## How it works
 

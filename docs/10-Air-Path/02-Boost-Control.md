@@ -74,7 +74,7 @@ Some boards come with **Output** already set to the pin intended for a boost sol
 | Enable closed loop above | kPa | Below this MAP, there's no closed loop correction and the PID is reset |
 | P Gain | - | % of output per kPa of error |
 | I Gain | - | % of output per kPa of error per second |
-| D Gain | - | % of output per kPa/s change in error |
+| D Gain | - | % of output per kPa/s of MAP rise or fall |
 | Min adjustment | % | Most the correction can take away from the open loop value |
 | Max adjustment | % | Most the correction can add to the open loop value |
 
@@ -82,7 +82,7 @@ The error is target minus MAP, so it is positive when boost is below target. The
 
 - **P** reacts to the error right now. With **P Gain** at 0.2 and boost 20 kPa below target, it adds 0.2 × 20 = 4 %.
 - **I** builds up for as long as an error remains, which removes a steady offset. With **I Gain** at 0.1 and boost 10 kPa below target for 2 seconds, it adds 0.1 × 10 × 2 = 2 %, and keeps growing while the error lasts. On its own it is limited to ±20 %, whatever the adjustment limits are.
-- **D** reacts to how fast the error is changing. With **D Gain** at 0.2 and boost rising towards the target at 10 kPa/s, it takes away 0.2 × 10 = 2 %, which slows the approach. It also reacts to steps in the target.
+- **D** reacts to how fast MAP is changing. With **D Gain** at 0.2 and boost rising towards the target at 10 kPa/s, it takes away 0.2 × 10 = 2 %, which slows the approach. A change in target alone doesn't affect it. The exception is when the ECU has no fast MAP reading, because it then uses the change in error instead.
 
 For example, with **Max adjustment** at 20, even a very high gain or a very large error can't take the output above the open loop value + 20 %.
 

@@ -152,6 +152,30 @@ const config: Config = {
             to: '/Tools/Wi-Fi/',
           },
           {
+            from: '/r/bench-test',
+            to: '/Tools/Bench-Test/',
+          },
+          {
+            from: '/r/data-logging',
+            to: '/Tools/Data-Logging/',
+          },
+          {
+            from: '/r/console',
+            to: '/Tools/FOME-Console/',
+          },
+          {
+            from: '/r/gppwm',
+            to: '/Outputs/GPPWM/',
+          },
+          {
+            from: '/r/check-engine',
+            to: '/Outputs/Check-Engine-Light/',
+          },
+          {
+            from: '/r/speedometer',
+            to: '/Outputs/Speedometer/',
+          },
+          {
             from: '/r/base-engine',
             to: '/Base-Engine/Base-Engine-Settings/',
           },

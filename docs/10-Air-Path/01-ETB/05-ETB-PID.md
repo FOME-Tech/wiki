@@ -1,6 +1,6 @@
 # ETB PID and Autotune
 
-The PID is the closed-loop part of throttle control. It compares the target position with the measured throttle position and adjusts the motor duty to close the gap, on top of the [bias curve](/Air-Path/ETB/ETB-Bias-Table). FOME can work out a set of starting gains for you with autotune. For PID control in general, see the [Guide to Tuning the ETB and VVT PIDs](/Intro-Start-Here/HT-PID-ETB-And-VVT).
+The PID is the closed-loop part of throttle control. It compares the target position with the measured throttle position and adjusts the motor duty to close the gap, on top of the [bias curve](/Air-Path/ETB/ETB-Bias-Table). FOME can work out a set of starting gains for you with autotune. For PID control in general, see the [PID Tuning guide](/Intro-Start-Here/HT-PID-ETB-And-VVT).
 
 Settings are under **Advanced > Electronic throttle body**, in the **PID settings** and **PID Autotune** panels. They appear once an H-bridge is set to a throttle function.
 
@@ -12,7 +12,7 @@ The PID runs 500 times a second. The error is the target minus the measured posi
 - **I** builds up duty for as long as an error remains, which removes a steady offset. It is limited by **iTermMin** and **iTermMax**.
 - **D** reacts to how fast the error is changing, which damps overshoot.
 
-The sum of the three is limited by **pid min** and **pid max**, then added to the bias curve's output. Both throttles use the same gains. The PID's state is reset whenever you change P, I or D.
+The sum of the three is limited by **pid min** and **pid max**, then added to the bias curve's output. Both throttles use the same gains. The PID's state is reset on every **Burn**.
 
 ## Settings
 
@@ -89,7 +89,7 @@ A good tune follows a step in the pedal quickly with little overshoot, holds wit
 
 ## Related
 
-- [Guide to Tuning the ETB and VVT PIDs](/Intro-Start-Here/HT-PID-ETB-And-VVT)
+- [PID Tuning](/Intro-Start-Here/HT-PID-ETB-And-VVT)
 - [ETB Bias Curve](/Air-Path/ETB/ETB-Bias-Table)
 - [ETB Throttle Position Sensors](/Air-Path/ETB/ETB-TPS)
 - [Electronic Throttle Body](/Air-Path/ETB/ETB-Setup)

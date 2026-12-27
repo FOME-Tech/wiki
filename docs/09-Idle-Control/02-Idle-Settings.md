@@ -55,7 +55,7 @@ The A/C adders follow the A/C request (the A/C button, and the A/C pressure swit
 
 The closed loop controller compares **Idle: Target RPM** with the engine speed and adjusts the position to close the gap. It runs only in the idling phase, only in **Open Loop + Closed Loop** mode, and only while the throttle position (or pedal) sensor is working. In every other phase its output is zero, so that it can't hold the engine up and stop it returning to idle.
 
-When the engine leaves idle, the I-term is cleared if it was removing air. If it was adding air, it is kept for the next return to idle, unless **Always reset PID leaving idle** is on. The controller is also reset when the engine stops and when you change the PID gains.
+When the engine leaves idle, the I-term is cleared if it was removing air. If it was adding air, it is kept for the next return to idle, unless **Always reset PID leaving idle** is on. The controller is also reset when the engine stops.
 
 ### Dashpot air and return to idle
 

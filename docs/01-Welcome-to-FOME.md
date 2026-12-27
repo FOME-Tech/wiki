@@ -20,10 +20,10 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 - [How to setup a board for first use](Intro-Start-Here/HT-Set-Up)
 - [Updating the firmware](Intro-Start-Here/HT-Updating-The-Firmware)
 - [Performing a safe first start](Intro-Start-Here/HT-First-Start-Safely)
-- [How to test inputs and outputs](Intro-Start-Here/HT-Test-IO)
+- [How to test inputs and outputs](Tools/Bench-Test)
 - [Tips and Tricks](Intro-Start-Here/Tips-and-Tricks)
 - [How to pick the right fueling method](Intro-Start-Here/Which-Fuel-Method-For-Me)
-- [Guide to ETB and VVT PIDs](Intro-Start-Here/HT-PID-ETB-And-VVT)
+- [PID tuning](Intro-Start-Here/HT-PID-ETB-And-VVT)
 
 ---
 
@@ -95,10 +95,13 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 - [Boost control](Air-Path/Boost-Control)
 - [Cylinder Bank Selection](Fuel/Injectors/Cylinder-Bank-Selection)
 - [Data Logging Settings](Tools/Data-Logging)
+- [FOME Console](Tools/FOME-Console)
 - [Wi-Fi](Tools/Wi-Fi)
 - [Fan Control](Outputs/Fan-Control)
 - [Fuel pump relay control](Outputs/Fuel-Pump-Relay)
 - [GPPWM General purpose PWM](Outputs/GPPWM)
+- [Check engine light](Outputs/Check-Engine-Light)
+- [Speedometer output](Outputs/Speedometer)
 - [Main Relay control](Outputs/Main-Relay)
 
 #### Cranking Control

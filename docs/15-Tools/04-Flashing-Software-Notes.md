@@ -1,89 +1,110 @@
----
-sidebar_position: 3
----
-
 # Flashing Software Notes
 
-:::note
+Use this page to rescue an ECU that the normal update can't reach. For normal updates, follow [Updating the firmware](/Intro-Start-Here/HT-Updating-The-Firmware).
 
-Some boards, notably those with processors utilizing certain dual bank memory layout, like the STM32F7, suffer from an
-issue such that flashing does not succeed correctly, due to an error with the erasure mechanism.  For these situations,
-manually erase the flash memory before flashing; i.e. perform a full/mass erase procedure first.
+Try these in order:
+
+1. If the FOME console lists the ECU as **OpenBLT Bootloader**, [finish the update](#finish-an-interrupted-update).
+2. If the console doesn't detect the ECU at all, [use DFU mode](#dfu-mode).
+
+:::warning
+
+Check that the bundle matches your board. In bootloader or DFU mode, the console can't tell which board is connected, so it can't warn you about the wrong firmware.
 
 :::
 
-While the FOME console is the recommended and officially supported way to update FOME firmware on supported boards,
-other mechanisms exist to flash firmware to board supporting FOME.  These tools are also useful in odd situations, like
-the event of a firmware update/flash failure, or some other firmware corruption issue, such that FOME console nor
-TunerStudio recognize the ECU when connected.
+After either one, [reload your tune](/Intro-Start-Here/HT-Updating-The-Firmware#reload-your-tune).
 
-For the ECU, you will need to access buttons or pins on the main board to force the processor into bootloader/DFU mode.
-Some boards use a momentary button, likely near to the reset button, to force this mode during power-up.  Others might
-use a set of pins or pads that need shorted to force this mode during power-up.  Press the button or short the pins with
-the ECU disconnected from the computer, then simultaneously connect the ECU into the computer.  Once connected, the
-button can be released or the short removed.
+## Finish an interrupted update
 
-## STM32CubeProgrammer
+If an update stops part way, the ECU stays in its bootloader and its status LEDs flash together. The update doesn't change the bootloader, so you can try again.
 
-STM32CubeProgrammer is an officially STMicroelectronics supported tool to flash STM32 processors.  Information about
-and how to download and install the tool can be found on [the STM
-wiki](https://wiki.st.com/stm32mpu/wiki/STM32CubeProgrammer).
+1. Unplug the ECU and plug it back in.
+2. Open the FOME console.
+3. Select the port marked **OpenBLT Bootloader**.
+4. Select **Manual OpenBLT Update** and click **Update Firmware**.
 
-In STM32CubeProgrammer, select the *USB* tab on the right and refresh the port in the right side menu until a DFU is
-detected. Click *Connect* to connect the ECU to the programmer. Click the *Read* button to read the device memory and to
-validate that the ECU is connected.
+On Atlas, you can also update from the SD card:
 
-Once validated, choose the *Open File* button and load the file marked *fome.bin* within the firmware bundle downloaded
-earlier. This is a binary file containing the ECU firmware. Now choose the *Download* button to write this firmware to
-the ECU. Give it up to several minutes to download and once the status console confirms successful download, disconnect
-from the programmer then unplug the ECU and plug it back in. The ECU should now connect to the computer and TS normally
-again.
+1. Copy `fome_update.srec` from the bundle to the top folder of the SD card.
+2. Insert the card and power up the ECU.
 
-## dfu-util
+The ECU deletes the file once the update succeeds.
 
-dfu-util is a free software tool to flash Device Firmware Upgrade (DFU) compatible devices, including STM32 processors.
-It supports most popular operating systems, including MacOS and Linux.  Information about dfu-util can be found on [the
-dfu-util website](https://dfu-util.sourceforge.net/).
+## DFU mode
 
-Updating with dfu-util is as straight-forward as invoking it like so:
+DFU (device firmware update) mode is built into the processor. It works even if the ECU's memory is blank or corrupt.
+
+### Enter DFU mode
+
+1. Disconnect the ECU from USB and power.
+2. Find the board's DFU or boot button. Some boards have a pair of pins or pads to short together instead.
+3. Hold the button, or short the pins, while you plug in USB.
+4. Let go.
+
+If the firmware still runs, you don't need the button. Instead, use **Switch to DFU Mode** in the console, or **Reset to DFU** in TunerStudio's [bench test commands](/Tools/Bench-Test).
+
+To leave DFU mode, power cycle the ECU.
+
+### Flash from the console (Windows)
+
+1. Open the FOME console. It should say **DFU device detected**.
+2. If the board has an STM32F7 processor, select **Full Chip Erase** and click **Erase Chip**. This also erases the tune. Without it, the update can fail with **Data mismatch found at address**.
+3. Select **Manual DFU Update** and click **Update Firmware**.
+4. When the window turns green, power cycle the ECU.
+
+### Windows DFU driver
+
+Unlike the normal update, DFU mode needs a driver. If the console doesn't detect the ECU or reports `ConfigManagerErrorCode=28`, install the driver:
+
+1. Run `silent_st_drivers2.exe` from the bundle's `drivers` folder to extract the driver files.
+2. With the ECU in DFU mode, open Device Manager and find **STM32 BOOTLOADER**. It may be under **Other devices**.
+3. Right-click it and select **Update driver**.
+4. Select **Browse my computer for drivers**, and choose the extracted `silent_st_drivers` folder.
+5. Unplug the ECU and [enter DFU mode](#enter-dfu-mode) again.
+6. Try the update again.
+
+If Device Manager shows **STM32 BOOTLOADER** without an error, but the console still can't use it, use STM32CubeProgrammer instead.
+
+### STM32CubeProgrammer
+
+[STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) is ST's own tool, for Windows, macOS and Linux.
+
+1. With the ECU in DFU mode, select **USB** as the connection type.
+2. Refresh the port list until the device appears, then click **Connect**.
+3. If the board has an STM32F7 processor, do a full chip erase.
+4. Open `fome.bin` from the bundle.
+5. Check that the start address is `0x08000000`.
+6. Click **Download** and wait for it to finish.
+7. Disconnect, then power cycle the ECU.
+
+### dfu-util
+
+[dfu-util](https://dfu-util.sourceforge.net/) is a command line tool, useful on macOS and Linux. On Linux, you may need to run it with `sudo`.
+
+If the board has an STM32F7 processor, erase the chip first:
 
 ```sh
-dfu-util -v -d 0483:df11 -a 0 -D fome.dfu -s :leave
+dfu-util -d 0483:df11 -a 0 -s :mass-erase:force
 ```
 
-Note that the `:leave` option does not always work, which would otherwise automatically instruct the processor to leave
-DFU mode and load the firmware; the board must be manually reset to load the flashed firmware.
-
-To erase a device, use the following invocation:
+Then write the firmware from the bundle folder:
 
 ```sh
-dfu-util -v -d 0483:df11 -a 0 -s :mass-erase:force
+dfu-util -d 0483:df11 -a 0 -s 0x08000000:leave -D fome.bin
 ```
 
-## Troubleshooting updates prior to release FOME 2312
+`:leave` should start the new firmware, but it doesn't always work. If the ECU doesn't reconnect, power cycle it.
 
-If an error occurs during the DFU update for release 2312 a manual driver update may be required. This may be the case if the ECU is not yet using the OpenBLT bootloader implementation.
+## ECUs without the bootloader
 
-When FOME console prompts with a "ConfigManagerErrorCode=28", proceed by opening Device Manager. Look for the device named "STM32 BOOTLOADER"; it may be under "Other Devices".
+Firmware older than release 2312 usually doesn't include the bootloader that the normal update uses. These ECUs need one DFU update, which installs the bootloader. After that, use the normal update.
 
-![image](Flashing-Notes/stm32drivererror.png)
+1. Save your tune.
+2. On Windows, select **Auto DFU Update** in the console and click **Update Firmware**. If it reports a driver error, [install the DFU driver](#windows-dfu-driver).
+3. On macOS or Linux, use **Switch to DFU Mode** in the console. Then flash with [dfu-util](#dfu-util) or [STM32CubeProgrammer](#stm32cubeprogrammer).
 
-Right click the STM32 BOOTLOADER device and select "Update driver" from the context menu.
+## Related
 
-![image](Flashing-Notes/updatedriver.png)
-
-Select "Browse my computer for drivers" and proceed to browse and have Windows update the drivers for STM32 BOOTLOADER by directing it to "../drivers/silent_st_drivers/" directory, which is extracted from the ".../drivers/silent_st_drivers2.exe" archive.
-
-Then, unplug the ECU and retry the firmware udpate from FOME console.
-
-Other DFU update errors may occur, such as "Data mismatch found at address" or "looks like ECU didn't reboot to OpenBLT."
-
-![image](Flashing-Notes/datamismatcherror.png)
-
-Again, unplug the ECU and retry the firmware update. At this point, FOME console should have detected the ECU as "OpenBLT Bootloader". Proceed by updating the firmware via "Manual OpenBLT Update."
-
-![image](Flashing-Notes/openblt.png)
-
-If prompted with "Update completed successfully!", proceed by power cycling the ECU. From this release onwards the ECU can be updated using OpenBLT and should not require any manual driver installs.
-
-![image](Flashing-Notes/openbltsuccess.png)
+- [Updating the firmware](/Intro-Start-Here/HT-Updating-The-Firmware)
+- [Bench Test & Commands](/Tools/Bench-Test)

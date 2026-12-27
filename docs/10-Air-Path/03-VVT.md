@@ -178,7 +178,7 @@ A non-zero target with an output duty of 0 means control is being held off. Chec
 ## Related
 
 - [Cam Sync](/Base-Engine/Trigger/Cam-Sync)
-- [Guide to Tuning the ETB and VVT PIDs](/Intro-Start-Here/HT-PID-ETB-And-VVT)
+- [PID Tuning](/Intro-Start-Here/HT-PID-ETB-And-VVT)
 - [Miata VVT Setup and Tuning](/Vehicle-Specific/Mazda-MX5-Miata/Miata-VVT)
 - [General Purpose PWM (GPPWM)](/Outputs/GPPWM)
 - [Lua Scripting](/Lua/Lua-Scripting)

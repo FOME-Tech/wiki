@@ -10,6 +10,7 @@ When the ignition is switched on with the engine stopped, FOME waits for **Primi
 
 The pulse is skipped if any of these is true:
 
+- Injection is off (**Enabled** under **Fuel > Injection configuration**).
 - The engine is already turning when the ignition comes on.
 - **Enable flood clear** is on and the accelerator pedal (or the TPS, if there's no pedal sensor) reads above 90% when the ignition comes on (see [Cranking Fuel](/Cranking-Control/Cranking-Fuel#flood-clear)).
 - The ignition is switched off again before the delay is up.
@@ -48,7 +49,7 @@ If the coolant sensor has failed, the priming pulse is skipped. The engine may t
 
 | Symptom | Likely cause |
 | --- | --- |
-| No priming pulse | Curve value 0 at this temperature, coolant sensor failed, or the key has been cycled without starting |
+| No priming pulse | Injection is off, curve value 0 at this temperature, coolant sensor failed, or the key has been cycled without starting |
 | Slow to start the first time after sitting, fine after | Too little priming fuel at that temperature |
 | Wet plugs or a fuel smell after several key cycles | Too much priming fuel. Every eleventh key cycle still primes |
 | Priming pulse seems to have no effect | Fuel pressure not built yet: **Priming delay** too short |

@@ -29,7 +29,7 @@ On microRusEFI the relay is hard wired, so this dialog shows a message instead o
 ## Checking it works
 
 - The **Main relay on** indicator shows the relay is being commanded on.
-- **Bench Test** has a **Main Relay** button on boards where the ECU controls the relay. See [Bench Test](/Tools/Bench-Test). It changes the relay for about a second, so use it with care, because the ECU may lose power.
+- **Bench Test** has a **Main Relay** button on boards where the ECU controls the relay. See [Bench Test](/Tools/Bench-Test). It holds the relay on for about a second.
 - Turn the ignition off and check that the ECU stays powered for about a second before shutting down.
 
 ## If it fails

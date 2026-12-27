@@ -1,35 +1,98 @@
-# Bench Test & Commands  
+# Bench Test & Commands
 
-The bench testing menu under __Controller>Bench Test__ is a useful way of testing a range of engine outputs and commands.
+Test every input and output before the first start, and after any wiring change. The bench test buttons switch relays, valves and lights, so you can check the wiring without running the engine. For inputs, compare the TunerStudio gauges with values you know.
 
-## Engine outputs
+The buttons are under **Controller > Bench test**. Injectors and coils have their own pages: [Injector Testing](/Fuel/Injectors/Injector-testing) and [Ignition Coil Test](/Ignition/Ignition-Settings/Ignition-coil-testing).
 
-The solenoids and relays will operate for the number of cycles set on the count setting. Each output pulse will stay on for the set on time and off for the set off time.
+:::warning
+Most of these buttons work even with the engine running. Before you press one:
 
-Below is a list of the bench test engine outputs and what to look out for when testing:
+- Stop the engine and put the car in neutral or park.
+- Check that nobody is working on the car.
+- Keep clear of fans, belts and the starter.
 
-- Transmission control unit (TCU) solenoids: This controls the gear selection in an automatic transmission vehicle. Listen for a clicking sound as each solenoid is triggered.
-- Main relay: This controls power to vital engine components like the fuel pump and ignition system. Listen for a click.
-- Fuel pump: turning this on should make a whirring sound as fuel is pumped.
-- Cooling fans: this will enable the cooling fans.
-- A/C relay: this will enable the A/C relay, listen for a click.
-- Check engine light: this will enable the check engine light on the dash.
-- Idle air valve: this will pulse the idle air valve. Listen for a series of clicks as it is pulsed.
-- High-Pressure Fuel Pump (HPFP) valve: this is only for direct injection vehicles such as a diesel. Listen for a click.
-- Starter relay: listen for a click indicating the starter motor has engaged with the flywheel.
+:::
+
+## Testing outputs
+
+Before you start:
+
+- Assign the output in its own settings dialog and burn. A button for an unassigned output does nothing.
+- Give the ECU, relays and valves 12 V. USB alone powers the ECU, but not the devices it switches.
+- Run one test at a time. If you press another button during a test, some tests wait for the first one to finish.
+
+:::warning
+**Starter Relay** cranks the engine for up to 6 seconds, and doesn't check for neutral or the clutch. Put the car in neutral or park first. To stop it early, press **Abort test**.
+:::
+
+| Button | What it does |
+| --- | --- |
+| Main Relay | Turns the main relay on for 1 second. With the ignition on it's already on, so test it with the ignition off and the ECU on USB. If the board doesn't control the main relay, the button turns the output off for 1 second instead |
+| Fuel pump on | Runs the pump until you press **Fuel pump off** or the ECU restarts, even with the ignition off |
+| Fuel pump off | Cancels **Fuel pump on**. It doesn't stop the pump while it primes or while the engine runs |
+| Cooling Fan, Cooling Fan 2 | Runs the fan for 3 seconds. A PWM fan runs at the duty from its table, so if the table gives 0 %, it doesn't turn |
+| A/C Relay | Turns the relay on for 3 seconds. Only works with the engine stopped |
+| Check Engine | Blinks the [check engine light](/Outputs/Check-Engine-Light) for 16 seconds, half a second on and half a second off |
+| Idle Air Valve | Drives the idle solenoid, or both solenoids if there are two, for 3 seconds. Uses the position that idle control asks for. Doesn't move a stepper. See [Idle Hardware](/Idle-Control/Idle-Hardware) |
+| HPFP Valve | Pulses the valve of the high-pressure fuel pump (direct injection) for 20 ms at a time. **Iterations** and **Off time** in the **Injector test** dialog set the number of pulses and the gap between them |
+| Starter Relay | Turns the starter output on for 6 seconds, or until the engine starts. Only works with the engine stopped |
+
+**Abort test** stops the running test and turns its output off. It has no effect on the fuel pump, fan, main relay or idle valve buttons.
+
+There are no buttons for the tachometer, boost, VVT or [GPPWM](/Outputs/GPPWM) outputs. To check the tachometer, use its [startup sweep](/Outputs/Tacho#startup-sweep).
+
+## Testing inputs
+
+Switch the ignition on, but don't start the engine. Then check each sensor you have fitted:
+
+| Input | What to do | What good looks like |
+| --- | --- | --- |
+| Battery | Measure at the battery with a multimeter | **Battery** agrees within a few tenths of a volt |
+| [Coolant](/Sensors-And-Gauges/Temperature-Sensors/CLT) and [intake air](/Sensors-And-Gauges/Temperature-Sensors/IAT) temperature | Let the engine sit overnight | **Coolant temp** and **Intake air temp** both close to the outside air temperature |
+| [MAP](/Sensors-And-Gauges/Pressure-Sensors/MAP) | Nothing, engine stopped | Local air pressure: about 100 kPa at sea level, less at altitude |
+| [Throttle](/Sensors-And-Gauges/General-Sensors/TPS) and [pedal](/Sensors-And-Gauges/Driver-Controls-And-Feedback/APP) | Move slowly from closed to wide open | About 0 % to 100 %, with no jumps |
+| [Brake](/Sensors-And-Gauges/Driver-Controls-And-Feedback/Brake), [clutch](/Sensors-And-Gauges/Driver-Controls-And-Feedback/Clutch) and [A/C](/Outputs/Air-Conditioning-Settings) switches | Operate each one | The **Brake down**, **Clutch Up**, **Clutch down** or **AC Switch on** indicator changes |
+| Crank and cam | Crank with fuel and ignition disabled | Steady RPM and no **Trigger ERR**. See [Trigger Troubleshooting](/Base-Engine/Trigger/Trigger-Troubleshooting) |
+
+If an analog sensor reads wrong, look at its raw voltage. The gauges are in the **Sensors - Raw** category, and the log channels start with **Raw:**.
+
+| Raw voltage | Likely cause |
+| --- | --- |
+| Doesn't change when the sensor does | Wrong input channel |
+| Stuck near 5 V | Temperature sensor unplugged, or a signal shorted to 5 V |
+| Stuck near 0 V | Signal shorted to ground. For a pressure or position sensor, also unplugged or missing its 5 V supply |
+| Changes correctly, but the gauge is wrong | Calibration |
 
 ## Commands
 
-The commands section allows for up to 8 LUA scripts to be triggered on the engine. See the [section on LUA scripting for more information](/Lua/Lua-Scripting).
+The same dialog has some buttons that aren't tests. You rarely need them.
 
-## Additional Settings
+| Button | What it does |
+| --- | --- |
+| Stop Engine | Cuts fuel for 5 seconds |
+| Write Config | Don't use this with the engine running, because the ECU can freeze while it writes. Saves the ECU's present settings to its memory immediately. A normal burn does this for you, and on most ECUs it waits for the engine to stop first |
+| Force resync | Makes the ECU assume that it knows which stroke the engine is on, without a cam signal. Use it only for bench tests with the [ECU stimulator](/Base-Engine/Trigger/Trigger-Troubleshooting#ecu-stimulator). On a real engine, the ECU can be a full crank turn out |
+| Reset ECU | Restarts the ECU. You lose any changes you haven't burned, and a running engine stops |
+| Reset to DFU | Restarts into the processor's built-in recovery mode. See [Flashing Software Notes](/Tools/Flashing-Software-Notes) |
+| Reset to OpenBLT | Restarts into the firmware update mode. The FOME console's [normal update](/Intro-Start-Here/HT-Updating-The-Firmware) does this for you |
+| No flash Burn mode | Until the next restart, a burn applies your changes but doesn't save them. You lose them when the ECU restarts |
 
-Additional settings are as follows:
+## Troubleshooting
 
-- Stop engine: in the case the engine is running, this stops it.
-- Force resync: this forces the trigger to attempt to resync.
-- Write config: this writes the current TS settings to the ECU.
-- Reset ECU: this forces the ECU to restart or reboot.
-- Reset to DFU: DFU mode is used only to load the ECU firmware in the case that the standard firmware upload program fails.
-- Reset to OpenBLT: This initiates the firmware update mode using the OpenBLT bootloader.
-- No flash burn mode:
+| Symptom | Likely cause |
+| --- | --- |
+| Nothing happens on any button | No 12 V supply to the relays |
+| One output does nothing | Output not assigned, wrong pin, blown fuse, or a wiring fault |
+| Output is on when it should be off, and goes off during the test | Wrong **Output mode** (inverted) |
+| Relay clicks but the device doesn't run | Fault on the switched side of the relay: fuse, relay contacts, ground or the device |
+| Injector, coil, A/C or starter test does nothing, but other relays work | The ECU doesn't see the engine as stopped. Check that RPM is 0 and the ECU stimulator is off |
+
+## Related
+
+- [Injector Testing](/Fuel/Injectors/Injector-testing)
+- [Ignition Coil Test](/Ignition/Ignition-Settings/Ignition-coil-testing)
+- [Performing a Safe First Start](/Intro-Start-Here/HT-First-Start-Safely)
+- [Fuel Pump Control](/Outputs/Fuel-Pump-Relay)
+- [Fan Settings](/Outputs/Fan-Control)
+- [Main Relay](/Outputs/Main-Relay)
+- [Check Engine Light](/Outputs/Check-Engine-Light)
