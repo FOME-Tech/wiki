@@ -19,12 +19,22 @@ For each injection, the ECU works out how much fuel will come off the film and h
 
 ### Basic and advanced models
 
-**Wall fueling model type** chooses where tau and beta come from:
+**Wall fueling model type** chooses where tau and beta come from. New tunes use **Advanced (tables)**. The basic model is kept for tunes that already use it, and doesn't account for temperature.
 
 - **Basic (constants)**: tau is **evaporation time constant / tau**, and beta is **added to wall coef / beta**, whatever the conditions.
-- **Advanced (tables)**: tau is the **Evap time vs. CLT** value multiplied by the **Evap time vs. MAP** multiplier, and beta is the **Impact fraction vs. CLT** value multiplied by the **Impact fraction vs. MAP** multiplier, limited to 0 to 1. The MAP multipliers are only used if a MAP sensor is set up.
+- **Advanced (tables)**: tau is the **Evap time vs. CLT** value multiplied by the **Evap time vs. MAP** multiplier, and beta is the **Impact fraction vs. CLT** value multiplied by the **Impact fraction vs. MAP** multiplier, limited to 0 to 0.9. The MAP multipliers are only used if a MAP sensor is set up. The four **Amount** and **Duration** settings then scale beta and tau, see [Amount and duration](#amount-and-duration).
 
 A cold engine has more fuel on the walls, and it evaporates more slowly, so both CLT curves normally rise as temperature falls. Fuel evaporates more readily at low manifold pressure, so both MAP multipliers are normally lower at low MAP, rising to around 1 at high load.
+
+### Amount and duration
+
+In the advanced model, four percentages scale the curves without changing them point by point:
+
+- **Amount** scales beta, and **Duration** scales tau.
+- The **cold** values apply at 20 °C (68 °F) coolant and below, and the **warm** values at 80 °C (176 °F) and above. In between, the ECU blends the two.
+- 100% leaves the curves as they are, and is the default.
+
+These are the easiest way to tune the advanced model. Edit the curves only if the scaling can't get it right at every temperature.
 
 ## Settings
 
@@ -33,6 +43,8 @@ A cold engine has more fuel on the walls, and it evaporates more slowly, so both
 | Wall fueling model type | - | **Basic (constants)** or **Advanced (tables)** |
 | evaporation time constant / tau | Seconds | Tau, in the basic model |
 | added to wall coef / beta | Fraction | Beta, in the basic model. 0 turns wall wetting off |
+| Amount, cold / Amount, warm | % | Scales beta, in the advanced model |
+| Duration, cold / Duration, warm | % | Scales tau, in the advanced model |
 | Evap time vs. CLT | seconds vs C | Tau by coolant temperature, in the advanced model |
 | Evap time vs. MAP | mult vs kPa | Multiplier on tau by MAP |
 | Impact fraction vs. CLT | fraction vs C | Beta by coolant temperature, in the advanced model |
@@ -45,18 +57,18 @@ The two CLT curves share their temperature points, and the two MAP curves share 
 1. Get the steady-state fuelling right first, so lambda is on target at steady speed and load.
 2. If you're on MAF fuelling, set **MAF filter parameter** from a measurement first (see [Intake manifold filter](/Sensors-And-Gauges/General-Sensors/MAF#intake-manifold-filter)). A wrong value causes its own tip-in and lift-off errors, which you'd otherwise end up tuning into the wall model.
 3. Turn [TPS based acceleration enrichment](/Fuel/Acceleration/TPS-Based) off, or make it small, while you tune, so that only the wall model is correcting.
-4. With the engine fully warm, choose **Basic (constants)** and start with modest values, for example a tau of a few tenths of a second and a beta of 0.2 to 0.3.
-5. Log **Lambda 1**, **Fuel: target lambda**, **MAP**, **RPM**, **TPS**, **Fuel: Wall amount** and **Fuel: Wall correction** at the fastest log rate. In gear at a steady RPM, make tip-ins and lift-offs, holding the new throttle for a few seconds each time. Repeat each one a few times.
-6. Read lambda allowing for the sensor's delay: a wideband shows the result of an injection a few tenths of a second later. Adjust one value at a time, using the table below.
-7. When it's right warm, switch to **Advanced (tables)**. Set the CLT curves to your warm values at operating temperature, rising towards cold, and set the MAP multipliers to 1. Tune the colder points from tip-ins while the engine warms up, as the weather allows.
+4. Choose **Advanced (tables)**, and leave the curves at their defaults with all four **Amount** and **Duration** settings at 100%. A tune made on older firmware has evaporation times about twice as long as the current defaults, so set **Duration, cold** and **Duration, warm** to 50% if its **Evap time vs. CLT** curve was never changed.
+5. With the engine fully warm, log **Lambda 1**, **Fuel: target lambda**, **MAP**, **RPM**, **TPS**, **Fuel: Wall amount** and **Fuel: Wall correction** at the fastest log rate. In gear at a steady RPM, make tip-ins and lift-offs, holding the new throttle for a few seconds each time. Gentle ones are best to start with. Repeat each one a few times.
+6. Read lambda allowing for the sensor's delay: a wideband shows the result of an injection a few tenths of a second later. Start with **Amount, warm**, and change **Duration, warm** only if the error changes direction partway through. The table below shows which.
+7. When it's right warm, do the same with **Amount, cold** and **Duration, cold** on a cold engine, as the weather allows.
 8. Bring back TPS based enrichment only if very fast throttle snaps still need it.
 
 | Lambda during the transient | Change |
 | --- | --- |
-| Lean on tip-in and rich after lift-off | Raise beta |
-| Rich on tip-in and lean after lift-off | Lower beta |
-| Right at first, then a lean tail after tip-in, or a rich tail after lift-off | Raise tau |
-| Right at first, then a rich tail after tip-in, or a lean tail after lift-off | Lower tau |
+| Lean on tip-in and rich after lift-off | Raise amount (beta) |
+| Rich on tip-in and lean after lift-off | Lower amount (beta) |
+| Right at first, then a lean tail after tip-in, or a rich tail after lift-off | Raise duration (tau) |
+| Right at first, then a rich tail after tip-in, or a lean tail after lift-off | Lower duration (tau) |
 
 ## Checking it works
 

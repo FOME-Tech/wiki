@@ -6,7 +6,7 @@ Settings are under **Sensors > MAP sampling**, with a few more under **Sensors >
 
 ## How it works
 
-For each cylinder, FOME opens a window at the **MAP Sampling Start Angle** for that cylinder, collects every valid reading while the window is open, and averages them when it closes. The start angle is measured in crank degrees after each cylinder's top dead centre on its compression stroke, the same zero that ignition timing uses. Each cylinder's window is therefore offset by its position in the firing order, including any odd-fire [cylinder angle offset](/Base-Engine/Cylinder-Angle-Offset), so the windows follow the firing order. Each average is then passed to the "fast MAP":
+For each cylinder, FOME opens a window at the **MAP Sampling Start Angle** for that cylinder, collects every valid reading while the window is open, and averages them when it closes. The start angle is measured in crank degrees after each cylinder's top dead centre on its compression stroke, the same zero that ignition timing uses. That cylinder's own intake stroke therefore runs from 360 to 540 degrees. Each cylinder's window is therefore offset by its position in the firing order, including any odd-fire [cylinder angle offset](/Base-Engine/Cylinder-Angle-Offset), so the windows follow the firing order. Each average is then passed to the "fast MAP":
 
 - The fast MAP is the lowest of the last few window averages. How many is set by **Cylinder count to sample MAP**.
 - Readings outside the sensor's valid range (the MAP low and high thresholds) are left out of the average. If a window ends with no valid readings, it produces no result.
@@ -29,7 +29,7 @@ Above **MAP cylinder balance min RPM**, each cylinder's window average is correc
 | Setting | Units | Description |
 | --- | --- | --- |
 | isMapAveragingEnabled | - | Turns the sampling on or off. When off, MAP is always the slow value |
-| MAP Sampling Start Angle | deg | Crank degrees after each cylinder's top dead centre at which its window opens, by RPM |
+| MAP Sampling Start Angle | deg | Crank degrees after each cylinder's compression top dead centre at which its window opens, by RPM |
 | MAP Sampling Duration | deg | Length of each window in crank degrees, by RPM |
 | Measure Map Only In One Cylinder | - | Take one window per engine cycle, at the first cylinder, instead of one per cylinder |
 | Cylinder count to sample MAP | count | How many recent windows are compared. The lowest is used |
@@ -48,7 +48,7 @@ Use 1 on a single-throttle engine. On individual throttle bodies, use your numbe
 These are starting points. The right values depend on the manifold, cam and cylinder count, so confirm them in a log.
 
 1. Leave **isMapAveragingEnabled** on.
-2. Start with a flat start angle curve and a window of roughly 50 degrees at all RPM. A start angle of 100 to 130 degrees, close to the firmware's default curve, is a reasonable first guess. Then use the log comparison below to find where the reading is steadiest.
+2. Start with a flat start angle curve and a window of roughly 50 degrees at all RPM. A start angle of 460 to 490 degrees, the default for new tunes, is a reasonable first guess. It puts the window late in each cylinder's own intake stroke. Tunes made on older firmware default to 100 to 130 degrees, which is that cylinder's power stroke. On most engines with an even number of cylinders this still lands on another cylinder's intake stroke, so MAP is the same and only the per-cylinder readings are labelled wrong. Add 360 to every angle to correct it. Then use the log comparison below to find where the reading is steadiest.
 3. Set **Cylinder count to sample MAP** as described above.
 4. Log the engine at a steady part-throttle point, then at several RPM points, and compare as described below.
 5. Move the start angle in steps of 10 to 20 degrees. Make the window longer if the reading is noisy and the sample count is low. Make it shorter if the reading looks biased by the window reaching into a different part of the cycle.

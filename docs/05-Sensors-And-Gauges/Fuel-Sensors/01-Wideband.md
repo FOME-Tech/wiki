@@ -78,17 +78,14 @@ Install the sensor in the exhaust as the sensor and controller makers direct. A 
 ### CAN controller
 
 1. In the CAN settings, enable CAN read and write. Set the bitrate of the bus the controller is on to match the controller (500 kbps for FOME controllers).
-2. Select the controller type, burn, and power cycle the ECU.
+2. Select the controller type.
 3. Set each channel's **bus** and **index** to match its controller.
+4. Burn.
 
 To use two FOME controllers, give them different indexes: connect only one, press **Set Index 0** or **Set Index 1**, then repeat with the other.
 
 :::warning
 The **Set Index** buttons change every controller that is connected. If no controller answers, the ECU raises a critical error, so check that the controller is powered first. Set indexes and update firmware with the engine stopped.
-:::
-
-:::note
-Power cycle the ECU after changing **Wideband controller type**. Changing from a CAN type to **Analog** can raise a critical error until you do.
 :::
 
 ## Checking it works
