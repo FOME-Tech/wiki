@@ -208,6 +208,10 @@ const config: Config = {
             to: '/Outputs/Air-Conditioning-Settings/',
           },
           {
+            from: '/r/alternator',
+            to: '/Air-Path/Smart-Alternator/',
+          },
+          {
             from: '/r/can',
             to: '/CAN/',
           },

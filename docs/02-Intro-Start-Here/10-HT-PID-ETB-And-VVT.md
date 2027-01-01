@@ -10,7 +10,7 @@ A PID (proportional, integral, derivative) controller holds something at a targe
 | Electric wastegate position | % position | % motor duty | None | [Boost Control](/Air-Path/Boost-Control#electric-wastegate) |
 | Idle air | RPM | % idle position | Open loop idle position | [Idle Tuning](/Idle-Control/Idle-Tuning) |
 | Idle timing | RPM | degrees of timing | Ignition table | [Idle Tuning](/Idle-Control/Idle-Tuning) |
-| Alternator | V | % duty | **offset** only | [Smart Alternator](/Air-Path/Smart-Alternator) |
+| Alternator | V | % duty | **offset** only | [Alternator Control](/Air-Path/Smart-Alternator) |
 
 ## How it works
 

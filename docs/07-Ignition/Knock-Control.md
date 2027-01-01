@@ -52,7 +52,7 @@ One table per cylinder, against RPM and ignition load, in dB. The value is added
 
 ### Knock frequency
 
-With **Override knock filter frequency** at 0, the ECU uses 1140 ÷ bore (mm) kHz. That's 14.6 kHz for a 78 mm bore and 13.3 kHz for 86 mm. This already includes the "second harmonic" doubling that some guides tell you to do by hand, so in most cases you only need to enter the bore. Use the override if you've measured the engine's knock frequency, for example from a spectrogram of a knocking engine.
+With **Override knock filter frequency** at 0, the ECU uses 1140 ÷ bore (mm) kHz. That's 14.6 kHz for a 78 mm bore and 13.3 kHz for 86 mm. This already includes the "second harmonic" doubling that some guides tell you to do by hand, so in most cases you only need to enter the bore. Use the override if you've measured the engine's knock frequency, for example with the console's [Knock Spectrogram](/Tools/FOME-Console#knock-spectrogram).
 
 If the override is 0, a bore of 0 leaves knock sensing doing nothing, with no error. A bore outside 10 to 200 mm is a critical error, and the engine won't run until you fix it.
 
@@ -135,7 +135,7 @@ The ECU doesn't pull timing to make up for a dead sensor. Knock control simply h
 | One cylinder always reads much louder or quieter | Sensor placement. Even it out with that cylinder's **Knock gain** table |
 | Timing stays retarded for a long time after knock | **Retard reapply rate** set low |
 
-For deeper analysis, a spectrogram shows the frequency content of the engine noise and of knock. You can record one by wiring a 3.5 mm plug to the knock sensor and connecting it to a laptop's microphone input.
+For deeper analysis, use the [Knock Spectrogram](/Tools/FOME-Console#knock-spectrogram) tab in the FOME console. It shows the frequency content of the engine noise and of knock, and which filter frequency separates them best.
 
 ## Related
 

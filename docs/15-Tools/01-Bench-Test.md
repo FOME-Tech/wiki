@@ -73,7 +73,7 @@ The same dialog has some buttons that aren't tests. You rarely need them.
 | Write Config | Don't use this with the engine running, because the ECU can freeze while it writes. Saves the ECU's present settings to its memory immediately. A normal burn does this for you, and on most ECUs it waits for the engine to stop first |
 | Force resync | Makes the ECU assume that it knows which stroke the engine is on, without a cam signal. Use it only for bench tests with the [ECU stimulator](/Base-Engine/Trigger/Trigger-Troubleshooting#ecu-stimulator). On a real engine, the ECU can be a full crank turn out |
 | Reset ECU | Restarts the ECU. You lose any changes you haven't burned, and a running engine stops |
-| Reset to DFU | Restarts into the processor's built-in recovery mode. See [Flashing Software Notes](/Tools/Flashing-Software-Notes) |
+| Reset to DFU | Restarts into the processor's built-in recovery mode. See [Rescuing an ECU](/Tools/Rescuing-An-ECU) |
 | Reset to OpenBLT | Restarts into the firmware update mode. The FOME console's [normal update](/Intro-Start-Here/HT-Updating-The-Firmware) does this for you |
 | No flash Burn mode | Until the next restart, a burn applies your changes but doesn't save them. You lose them when the ECU restarts |
 

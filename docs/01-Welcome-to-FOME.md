@@ -139,7 +139,7 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 - [Lua Scripting](Lua/Lua-Scripting)
 - [MAP sampling angle](Sensors-And-Gauges/Pressure-Sensors/MAP-Sampling-Angle)
 - [Override Table Axis](Fuel/Fuel-Settings/Override-Table-Axis)
-- [Smart Alternator](Air-Path/Smart-Alternator)
+- [Alternator Control](Air-Path/Smart-Alternator)
 
 #### ETB
 
@@ -206,7 +206,7 @@ The first page to view should probably be [the FOME Overview page](Intro-Start-H
 
 ### Software
 
-- [Flashing Software Notes](Tools/Flashing-Software-Notes)
+- [Rescuing an ECU](Tools/Rescuing-An-ECU)
 
 #### Hardware Circuits
 

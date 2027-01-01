@@ -1,33 +1,112 @@
-# Smart Alternator Control  
+# Alternator Control
 
-FOME ECUs have the ability to control the alternator voltage which is useful for some vehicles like the NB2 Miata where the voltage is controlled through the ECU rather than directly on the alternator (like the NA Miata).
+Some cars have no voltage regulator in the alternator, and rely on the ECU to control the charging voltage. The Mazda NB Miata is one example. FOME can do this job with a PWM output. If your alternator has its own regulator, as on the NA Miata, leave this feature off.
 
-## How to Tune the Alternator Control
+Settings are under **Base Engine > Battery and alternator**, in the **Alternator Settings** panel.
 
-As a quick warning, mis-tuning the battery voltage controller can lead to voltage spikes or droops and damage to the vehicle electronics if not done correctly. If you don't know what you're doing, either use the base map provided for your vehicle or take it slowly with the controller setting configuration.
+## How it works
 
-If you are not familiar with PID controllers, it is recommended to familiarize yourself with their inter-workings. RC Model Reviews has a fantastic video on [what PIDs do and how they do it](https://www.youtube.com/watch?v=0vqWyramGy8).
+The ECU compares the battery voltage with **Target**. A [PID controller](/Intro-Start-Here/HT-PID-ETB-And-VVT) then sets the duty of the alternator output. More duty should make the alternator charge harder.
 
-### Basic Setup
+Control only runs while RPM is above **Cranking RPM limit** (see [Cranking RPM Limit](/Cranking-Control/Cranking-RPM-Limit)). Below it, or with **Enabled** off, the duty is 0% and the PID starts again from scratch. This also keeps the alternator from loading the engine while it cranks.
 
-Next, under the _Base Engine_ settings, open the _Battery and Alternator Settings_ menu. The vBatt ADC input will need to be set to the analogue to digital (ADC) converter input pin that reads the battery voltage. By right clicking a gauge on the TS dashboard, it will open the gauges menu where the _Battery - VBattGauge_ under _Sensors-Basic_ can be selected. With the car off, measure the voltage at the battery with a multimeter and compare the voltage to the battery voltage gauge. Modify the _Battery Input Divider Coefficient_ until the gauge voltage matches the multimeter voltage.
+The ECU only reacts to the voltage. It doesn't know in advance that a fan, the headlights or the A/C is about to switch on, so a small dip when a load comes on is normal.
 
-Under the alternator settings, set _Enabled_ to true and the _Target(Volts)_ to 14-14.2V which is the nominal alternator output voltage when the car is running.
+## Settings
 
-The _Control output_ should be set to ECU pin that controls the alternator duty cycle. The _Control output mode_ should be left at default nominally **unless** you later realize the battery voltage controller is correcting the wrong way in which case change it to default inverted. Open collector is not required unless using a transistor or MOSFET to control the alternator duty cycle input.
+| Setting | Units | Description |
+| --- | --- | --- |
+| Enabled | - | Turns alternator control on |
+| Target | V | Battery voltage to hold |
+| Control output | - | Pin wired to the alternator's control terminal |
+| Control output mode | - | The inverted modes swap the on and off parts of the signal. Use one if more duty lowers the voltage |
+| PWM frequency | Hz | Switching frequency of the output. Use the figure for your alternator. At 0, the output doesn't run |
+| offset | % | Fixed duty added to the PID terms |
+| P factor | %/V | Duty added for each volt below the target |
+| I factor | %/V/s | Duty added every second for each volt below the target |
+| D factor | %/(V/s) | Duty added for each V/s that the voltage falls |
+| Min, Max | % | Limits on the final duty |
 
-The _PWM frequency(Hz)_ should be set to the manufacturer recommended value for the specific alternator. If in doubt, google what other tuners have used.
+## Setup
 
-### PID Tuning
+:::warning
+Too much voltage can damage the battery and every electronic module in the car. Have a multimeter on the battery during the whole procedure. If the voltage goes above 15 V, switch the engine off.
+:::
 
-Turn off the car's AC, headlights, fan, and any other high current accessories. In TS, open a high speed logger tab with values for the battery voltage, alternator PID output, error, Pterm, Iterm and Dterm. In the alternator settings, set the _A/C duty adder(%), P factor, I factor, D factor, and Min_ to 0. Set _offset_ to 1-5 and _Max_ to 90. 
+Start from the tune for your car if there is one. It should need only small changes.
 
-Now start the car and watch the battery voltage, it will likely be lower than 14V in which case, increase the _offset_ until ~14V is reached. Now turn on the A/C and increase the _A/C duty cycle adder_ until ~14V is reached. Turn the A/C back off. 
+### Check the battery reading
 
-To tune the PIDs, the general idea is to have the P/proportional gain as high as possible without inducing a lot of overshoot then using the D term to damp it and the I term to keep the output voltage tracking the voltage setpoint. This is difficult to achieve in all scenarios as the error and response will vary depending on the engine load. 
+1. Turn the ignition on, with the engine off.
+2. Measure the voltage at the battery with a multimeter.
+3. Compare it with the **Battery** gauge. They should agree within about 0.2 V. If they don't, check the ECU's power and ground wiring for voltage drop.
 
-To start tuning the P factor, start with a value of 1 and turn on/off the headlights or fans to change the alternator load. Watch the battery voltage and Pterm logs to observe the effect of the proportional gain. Increase the P term until there is less than 0.5V of overshoot and the nominal alternator voltage is starting to oscillate. Next, slowly increase the D factor in increments of 0.1 to damp the proportional gain which should reduce the overshoot and oscillations. Don't increase the D factor too high or it can become too reactive and increase the oscillations. Lastly, increase the I factor until the voltage is able to quickly settle at ~14V when a load is applied or taken off. It is not uncommon for the I factor to be the largest integer, followed by the P term (also in the integer range) then the D factor in the decimal range. If you want to be safer, a lower P factor can be used to induce less voltage overshoot however this will also increase the response time for the controller so it is ideal to find a balance between acceptable amount of overshoot and response time. 
+### Set the output
 
-The ideal controller should quickly increase duty cycle when load is applied and settle on a relatively stable value such that there is little fluctuation in the alternator voltage. The voltage range should also stay between 13-15V ideally. This is easier to achieve for the A/C as the controller knows to increase the duty cycle a fixed amount when turned on but is harder to achieve for turning on headlights, fans, or other accessories that don't tell the ECU when they're on. 
+1. With the engine off, set **Control output**, **Control output mode** and **PWM frequency**.
+2. Set **Target** to between 14.0 and 14.2 V.
+3. Set **P factor**, **I factor**, **D factor** and **Min** to 0.
+4. Set **offset** to 5 and **Max** to 90.
+5. Set **Enabled** to true and burn.
 
-After settling on reasonably responsive and well tracking PID values, experiment with difference combinations of accessories turned on/off to test the robustness of the controller in all scenarios. Also observe the response when the engine is revved or the throttle is held at different positions. All of these will change the response of the controller and as long as the controller doesn't spike the voltage largely in all tested conditions and can settle the voltage reasonably quickly, it should be alright.
+### Find the offset
+
+With the gains at 0, the duty stays fixed at **offset**, and nothing limits the voltage if RPM rises. Stay at idle for these steps.
+
+1. Turn off the A/C, lights, fans and anything else that draws a lot of current.
+2. Start the engine and let it idle.
+3. Raise **offset** a few percent at a time. The voltage should rise. If it falls, switch the engine off and change **Control output mode** to the inverted version.
+4. Stop when the battery voltage is about 0.5 V below **Target**.
+
+### Tune the PID
+
+To make a step in the load, switch the headlights or the blower fan on and off. Log the battery voltage and the alternator PID channels listed below.
+
+1. Set **P factor** to 5, then raise it in steps until the voltage starts to oscillate.
+2. Halve it.
+3. Raise **I factor** slowly from 1, until the voltage settles on **Target** in a second or two after a load change. Keep it as low as you can (see [Windup](#windup)).
+4. If the voltage still overshoots, raise **D factor** in steps of 0.1 or less. If the duty gets jittery, reduce it.
+5. Raise the engine speed slowly, and watch the voltage. Then try quick revs.
+6. Test with combinations of loads, including the A/C and the fans, at idle and at higher RPM.
+7. Burn.
+
+See [PID Tuning](/Intro-Start-Here/HT-PID-ETB-And-VVT) for more about what each term does.
+
+### Windup
+
+At idle with many loads on, the alternator may not be able to reach **Target** even at **Max**. The I term then keeps growing, and there's no setting to limit it. When RPM rises and the alternator can charge fully again, the voltage overshoots until the I term has come back down.
+
+To test for this, idle with every load on for 30 seconds, then raise the RPM and switch the loads off. If the voltage goes more than about 0.5 V over the target, reduce **I factor**. A good **offset** helps too, because the I term then has less to do. Stopping the engine clears the I term.
+
+## Checking it works
+
+Log **VBatt** and these channels:
+
+| Channel | What it shows |
+| --- | --- |
+| alternatorStatus_output | Duty sent to the alternator, in % |
+| alternatorStatus_error | Target minus battery voltage |
+| alternatorStatus_pTerm, alternatorStatus_iTerm, alternatorStatus_dTerm | Each part of the duty, before **offset** and the limits |
+
+The same values are available as gauges in the **Alternator Control** category.
+
+With a good tune, the voltage stays between 13 and 15 V through any load change, and returns to **Target** within a few seconds. In steady conditions the duty is steady too, and is below **Max**.
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| No charging, output at 0 | **Enabled** off, or RPM below **Cranking RPM limit** |
+| No charging, output at **Max** | Wrong **Control output**, wiring fault, **Control output mode** backwards, or a faulty alternator |
+| Voltage far too high, output at **Min** | **Control output mode** backwards, or the control wire is shorted |
+| Voltage settles below **Target** | **I factor** too low, or the output is at **Max** |
+| Voltage below **Target** at idle only, output at **Max** | The alternator can't supply the load at that speed. Raise the idle speed |
+| Lights flicker, voltage swings quickly | **P factor** or **D factor** too high |
+| Voltage swings slowly around **Target** | **I factor** too high |
+| Voltage spikes when RPM rises after a long idle | [Windup](#windup) |
+
+## Related
+
+- [PID Tuning](/Intro-Start-Here/HT-PID-ETB-And-VVT)
+- [Cranking RPM Limit](/Cranking-Control/Cranking-RPM-Limit)
+- [Air Conditioning](/Outputs/Air-Conditioning-Settings)

@@ -2,7 +2,7 @@
 
 Update the ECU with the **FOME console**, a program included in every firmware release. It restarts the ECU into its bootloader (the small program that installs firmware), writes the new firmware and starts it. TunerStudio then puts your tune back on the ECU.
 
-If the console doesn't detect the ECU, or an update stopped part way, see [Flashing Software Notes](/Tools/Flashing-Software-Notes).
+If the console doesn't detect the ECU, or an update stopped part way, see [Rescuing an ECU](/Tools/Rescuing-An-ECU).
 
 ## Before you start
 
@@ -34,7 +34,7 @@ The ECU then restarts by itself. If it doesn't reconnect after a few seconds, sw
 
 Windows 10 and 11 don't need any drivers for this.
 
-If the list shows **FOME ECU** without **w/ BL**, the ECU doesn't have the bootloader yet. This is usual for firmware older than release 2312. See [ECUs without the bootloader](/Tools/Flashing-Software-Notes#ecus-without-the-bootloader).
+If the list shows **FOME ECU** without **w/ BL**, the ECU doesn't have the bootloader yet. This is usual for firmware older than release 2312. See [ECUs without the bootloader](/Tools/Rescuing-An-ECU#ecus-without-the-bootloader).
 
 ## Reconnect TunerStudio
 
@@ -62,15 +62,15 @@ If you chose the ECU's settings by mistake, or you're using a new project, load 
 
 | Symptom | Likely cause |
 | --- | --- |
-| **No ports found!** | USB cable is charge-only or loose, the ECU has no power, or the firmware isn't running. If another cable and USB port don't help, see [Flashing Software Notes](/Tools/Flashing-Software-Notes) |
+| **No ports found!** | USB cable is charge-only or loose, the ECU has no power, or the firmware isn't running. If another cable and USB port don't help, see [Rescuing an ECU](/Tools/Rescuing-An-ECU) |
 | ECU is listed as **Unknown** | Another program, usually TunerStudio, is using the port. Close it, then unplug the ECU and plug it back in |
 | ECU is listed as **Unknown** on Linux | Your user can't open serial ports. Add it to the `dialout` group (the name can vary by distribution), then log out and back in |
 | **Couldn't find the OpenBLT bootloader after rebooting the ECU** | The computer was slow to detect the bootloader. If the ECU now shows as **OpenBLT Bootloader**, use **Manual OpenBLT Update**. If not, power cycle it and try again |
-| Update stopped part way | The bootloader is still there. Follow [Finish an interrupted update](/Tools/Flashing-Software-Notes#finish-an-interrupted-update) |
+| Update stopped part way | The bootloader is still there. Follow [Finish an interrupted update](/Tools/Rescuing-An-ECU#finish-an-interrupted-update) |
 
 When an update fails, the window turns red and the console copies its text to your clipboard. If you ask for help, paste that text into your message.
 
 ## Related
 
-- [Flashing Software Notes](/Tools/Flashing-Software-Notes)
+- [Rescuing an ECU](/Tools/Rescuing-An-ECU)
 - [First setup of a board](/Intro-Start-Here/HT-Set-Up)

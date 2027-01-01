@@ -1,6 +1,6 @@
-# Flashing Software Notes
+# Rescuing an ECU
 
-Use this page to rescue an ECU that the normal update can't reach. For normal updates, follow [Updating the firmware](/Intro-Start-Here/HT-Updating-The-Firmware).
+Use this page if a firmware update failed or stopped part way, or if the FOME console can't find the ECU. For normal updates, follow [Updating the firmware](/Intro-Start-Here/HT-Updating-The-Firmware).
 
 Try these in order:
 
